@@ -1722,6 +1722,7 @@ async function loadSiteContent() {
 
   // Repeatable components
   renderGivingOptionsBuilder();
+  faqsData = parseFaqsFromCache();
   renderFaqsBuilder();
   renderHighlightsBuilder();
 }
@@ -1966,27 +1967,38 @@ on('saveGivingOptionsBtn', 'click', async () => {
 
 /* -------------------------------------------------------------------------
    Repeatable UI: FAQS
-   faqs: [{ question, answer }]
+   Stored in site_content key "faqs" as JSON: [{ question, answer }]
    ------------------------------------------------------------------------- */
 let faqsData = [];
 
 function parseFaqsFromCache() {
-  if (siteContentCache.faqs) {
-    try {
-      const parsed = typeof siteContentCache.faqs === 'string' ? JSON.parse(siteContentCache.faqs) : siteContentCache.faqs;
-      if (Array.isArray(parsed)) return parsed;
-    } catch (e) {}
+  if (!siteContentCache.faqs) return [];
+  try {
+    const parsed = typeof siteContentCache.faqs === 'string'
+      ? JSON.parse(siteContentCache.faqs)
+      : siteContentCache.faqs;
+    if (Array.isArray(parsed)) {
+      return parsed
+        .map(f => ({
+          question: (f && (f.question || f.q) || '').toString().trim(),
+          answer: (f && (f.answer || f.a) || '').toString().trim()
+        }))
+        .filter(f => f.question || f.answer);
+    }
+  } catch (e) {
+    console.warn('[admin] faqs parse failed', e);
   }
-  return [
-    { question: 'What time are your Sunday services?', answer: 'Sunday services hold weekly at each branch — check the Events section or contact your nearest branch for the exact time.' },
-    { question: 'How do I become a member?', answer: 'Tap "Join Our Family" or "Register Now" anywhere on this site to fill out our membership form and receive your digital membership ID.' }
-  ];
+  return [];
 }
 
 function renderFaqsBuilder() {
-  faqsData = parseFaqsFromCache();
   const c = $('faqsContainer');
   if (!c) return;
+
+  if (!faqsData.length) {
+    c.innerHTML = '<p class="text-sm text-ink/50 italic py-2">No FAQs yet. Click “Add FAQ” to create a question and answer.</p>';
+    return;
+  }
 
   c.innerHTML = faqsData.map((faq, idx) => `
     <div class="border border-royal/15 rounded-xl p-4 bg-lavender/30 space-y-3" data-faq-idx="${idx}">
@@ -2004,15 +2016,17 @@ function renderFaqsBuilder() {
       </div>
       <div>
         <label class="block text-[11px] font-semibold uppercase text-ink/60 mb-1">Answer</label>
-        <textarea rows="2" class="field text-sm" data-faq="answer" placeholder="Detailed response…">${esc(faq.answer || '')}</textarea>
+        <textarea rows="3" class="field text-sm" data-faq="answer" placeholder="Detailed response…">${esc(faq.answer || '')}</textarea>
       </div>
     </div>
   `).join('');
 
   c.querySelectorAll('[data-act]').forEach(btn => {
-    btn.onclick = (e) => {
-      const idx = parseInt(e.target.closest('[data-faq-idx]').dataset.faqIdx, 10);
-      const act = e.target.dataset.act;
+    btn.addEventListener('click', () => {
+      const row = btn.closest('[data-faq-idx]');
+      if (!row) return;
+      const idx = parseInt(row.dataset.faqIdx, 10);
+      const act = btn.dataset.act;
       syncFaqsState();
       if (act === 'faq-del') {
         faqsData.splice(idx, 1);
@@ -2026,14 +2040,16 @@ function renderFaqsBuilder() {
         faqsData.splice(idx + 1, 0, item);
         renderFaqsBuilder();
       }
-    };
+    });
   });
 }
 
 function syncFaqsState() {
   const c = $('faqsContainer');
   if (!c) return;
-  faqsData = Array.from(c.querySelectorAll('[data-faq-idx]')).map(row => ({
+  const rows = Array.from(c.querySelectorAll('[data-faq-idx]'));
+  if (!rows.length) return; // keep faqsData when empty-state message is showing
+  faqsData = rows.map(row => ({
     question: (row.querySelector('[data-faq="question"]') || {}).value || '',
     answer:   (row.querySelector('[data-faq="answer"]') || {}).value || ''
   }));
@@ -2043,14 +2059,24 @@ on('addFaqBtn', 'click', () => {
   syncFaqsState();
   faqsData.push({ question: '', answer: '' });
   renderFaqsBuilder();
+  // Focus the new question field
+  const c = $('faqsContainer');
+  const inputs = c ? c.querySelectorAll('[data-faq="question"]') : [];
+  if (inputs.length) inputs[inputs.length - 1].focus();
 });
 
 on('saveFaqsBtn', 'click', async () => {
   syncFaqsState();
+  // Drop fully empty rows before save
+  const cleaned = faqsData
+    .map(f => ({ question: (f.question || '').trim(), answer: (f.answer || '').trim() }))
+    .filter(f => f.question || f.answer);
+  faqsData = cleaned;
   try {
-    const json = JSON.stringify(faqsData);
-    await upsertSiteContent('faqs', json);
-    toast('FAQs saved');
+    await upsertSiteContent('faqs', JSON.stringify(cleaned));
+    siteContentCache.faqs = JSON.stringify(cleaned);
+    renderFaqsBuilder();
+    toast(cleaned.length ? 'FAQs saved — live on the website' : 'FAQs cleared');
     stampSaved();
   } catch (err) {
     toast(err.message || 'Failed to save FAQs', true);
