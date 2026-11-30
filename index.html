@@ -833,6 +833,7 @@
       <a href="events.html" class="nav-link" data-section="events">Events</a>
       <a href="giving.html" class="nav-link" data-section="giving">Giving</a>
       <a href="branches.html" class="nav-link" data-section="branches">Branches</a>
+      <a href="gallery.html" class="nav-link" data-section="gallery">Gallery</a>
       <button id="searchBtn" aria-label="Search the site" class="btn-hover nav-icon-btn">
         <i data-feather="search" class="w-4 h-4"></i>
       </button>
@@ -860,6 +861,7 @@
       <a href="events.html" class="mobile-link nav-link" data-section="events">Events</a>
       <a href="giving.html" class="mobile-link nav-link" data-section="giving">Giving</a>
       <a href="branches.html" class="mobile-link nav-link" data-section="branches">Branches</a>
+      <a href="gallery.html" class="mobile-link nav-link" data-section="gallery">Gallery</a>
       <a href="index.html#faq" class="mobile-link nav-link" data-section="faq">FAQ</a>
       <a href="register.html" class="mobile-link text-teal font-semibold">Register Now →</a>
     </div>
@@ -1050,7 +1052,7 @@
 
 <!-- ============================== TEASERS ============================== -->
 <section class="py-20 sm:py-28 px-5 sm:px-8 bg-cream dark:bg-[#0B1416]">
-  <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+  <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 sm:gap-8">
     <a href="sermons.html" class="reveal glow-card rounded-2xl shadow-md p-7 text-center block lift-hover">
       <div class="w-12 h-12 mx-auto rounded-full bg-teal-soft flex items-center justify-center"><i data-feather="headphones" class="text-teal w-5 h-5"></i></div>
       <h3 class="mt-5 font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Sermons</h3>
@@ -1073,6 +1075,12 @@
       <div class="w-12 h-12 mx-auto rounded-full bg-teal-soft flex items-center justify-center"><i data-feather="map-pin" class="text-teal w-5 h-5"></i></div>
       <h3 class="mt-5 font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Branches</h3>
       <p class="mt-2 text-sm text-ink/60 dark:text-white/50">Find a Gracious Word location near you.</p>
+      <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-teal tracking-wide uppercase">View all →</span>
+    </a>
+    <a href="gallery.html" class="reveal glow-card rounded-2xl shadow-md p-7 text-center block lift-hover">
+      <div class="w-12 h-12 mx-auto rounded-full bg-teal-soft flex items-center justify-center"><i data-feather="image" class="text-teal w-5 h-5"></i></div>
+      <h3 class="mt-5 font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Gallery</h3>
+      <p class="mt-2 text-sm text-ink/60 dark:text-white/50">Photos, videos and church news from our family.</p>
       <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-teal tracking-wide uppercase">View all →</span>
     </a>
   </div>
@@ -1892,13 +1900,40 @@ document.addEventListener('keydown', (e) => {
     }
   });
 
+
+  function slideNews(n) {
+    const cover = safeUrl(n.cover_url || '');
+    const title = n.title || 'Church News';
+    const excerpt = n.excerpt || '';
+    return `
+      <div class="hero-slide" data-slide="news">
+        <div class="hero-slide-bg">
+          ${cover ? `<img src="${escapeHtml(cover)}" alt="" loading="lazy" />` : ''}
+          <div class="hero-slide-overlay"></div>
+        </div>
+        <div class="hero-slide-inner text-white">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-lime mb-3">
+            <i data-feather="book-open" class="w-3.5 h-3.5"></i> Latest news
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl max-w-3xl leading-tight">${escapeHtml(title)}</h2>
+          ${excerpt ? `<p class="mt-4 text-white/75 max-w-xl text-sm sm:text-base">${escapeHtml(excerpt)}</p>` : ''}
+          <div class="mt-8">
+            <a href="gallery.html" class="btn-hover bg-teal hover:bg-lime text-[#041619] font-semibold px-8 py-3.5 rounded-full shadow-lg shadow-teal/20 inline-flex items-center gap-2">
+              Read in Gallery <i data-feather="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>`;
+  }
+
   window.__gwgmHero = {
-    setData({ event, giving, live, custom }) {
+    setData({ event, giving, live, custom, news }) {
       const list = [];
       // 1. Main slide — highest priority
       list.push({ key: 'main', html: slideMain() });
       // 2. Featured / upcoming event — second priority
       if (event) list.push({ key: 'event', html: slideEvent(event) });
+      if (news) list.push({ key: 'news', html: slideNews(news) });
       // 3. NEW: Weekly Services slide — right after event
       list.push({ key: 'weekly-services', html: slideWeeklyServices() });
       // 4. Live service
@@ -2173,7 +2208,7 @@ async function loadSiteContent() {
   }
 }
 
-function feedHeroFromCache() {
+async function feedHeroFromCache() {
   if (!window.__gwgmHero) return;
   const map = siteContentCache || {};
   const live = {
@@ -2196,7 +2231,18 @@ function feedHeroFromCache() {
   }
   const evList = window.__gwgmEvents || [];
   const featured = evList.find(e => e.is_featured) || evList[0] || null;
-  window.__gwgmHero.setData({ event: featured, giving, live, custom });
+  let news = null;
+  if (gwgmClient) {
+    try {
+      const { data: newsRows } = await gwgmClient.from('news_posts')
+        .select('id, title, excerpt, cover_url, published_at')
+        .eq('status', 'published')
+        .order('published_at', { ascending: false })
+        .limit(1);
+      if (newsRows && newsRows[0]) news = newsRows[0];
+    } catch (e) { console.warn('[GWGM] news hero', e); }
+  }
+  window.__gwgmHero.setData({ event: featured, giving, live, custom, news });
 }
 
 /* =========================================================================
@@ -2867,7 +2913,8 @@ observeAllReveals();
     'events', 'events.html',
     'giving', 'giving.html',
     'branches', 'branches.html',
-    'register', 'register.html'
+    'register', 'register.html',
+    'gallery', 'gallery.html'
   ]);
   const isUnknownPath = !knownFiles.has(file);
   if (params.has('404') || isUnknownPath) {
@@ -2892,6 +2939,7 @@ observeAllReveals();
     'events.html': 'events',
     'giving.html': 'giving',
     'branches.html': 'branches',
+    'gallery.html': 'gallery',
   };
   const section = map[path];
   if (!section) return;
