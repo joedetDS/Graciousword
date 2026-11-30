@@ -2315,12 +2315,9 @@ function renderFaqs() {
     } catch (err) { console.warn('[GWGM] faqs parse failed:', err); }
   }
   if (!faqs.length) {
-    faqs = [
-      { question: 'What time are your Sunday services?', answer: 'Sunday services hold weekly at each branch — check the Events section above or contact your nearest branch for the exact time.' },
-      { question: 'How do I become a member?', answer: 'Tap "Join Our Family" or "Register Now" anywhere on this site to fill out our membership form and receive your digital membership ID.' },
-      { question: 'Can I give online from outside Nigeria?', answer: 'Yes — use the "Give online now" link in the Online Giving section, which accepts international cards.' },
-      { question: 'Where can I listen to past sermons?', answer: 'Visit the Sermons & Media Library section and tap "View all sermons" to play any MP3 message, or join our Telegram group for every message ever shared.' },
-    ];
+    list.innerHTML = '';
+    empty.classList.remove('hidden');
+    return;
   }
   empty.classList.add('hidden');
   list.innerHTML = faqs.map(f => `
