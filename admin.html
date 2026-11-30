@@ -11,7 +11,12 @@
 <meta http-equiv="X-Frame-Options" content="DENY" />
 <meta name="referrer" content="no-referrer" />
 <title>GWGM Admin — Gracious Word Global Mission</title>
-<style id="anti-clickjack">html{display:none !important}</style>
+<style id="anti-clickjack">html{display:none !important}
+  .slash-item{ display:block; width:100%; text-align:left; padding:.45rem .65rem; border-radius:.5rem; color:var(--text); background:transparent; border:none; cursor:pointer; font-size:.85rem; }
+  .slash-item:hover{ background:rgba(0,255,207,.12); color:#041619; }
+  #newsEditor:empty:before{ content:attr(data-placeholder); color:var(--text-muted); pointer-events:none; }
+  .gal-subtab.active{ border-color:#00FFCF; color:#041619; background:rgba(0,255,207,.15); }
+</style>
 <script>
   /* Anti-clickjacking: only render if not framed */
   if (self === top) {
@@ -173,6 +178,11 @@
     .sidebar{ position:fixed; inset:0 auto 0 0; width:260px; transform:translateX(-100%); transition:transform .3s ease; z-index:100; }
     .sidebar.open{ transform:translateX(0); }
   }
+
+  .slash-item{ display:block; width:100%; text-align:left; padding:.45rem .65rem; border-radius:.5rem; color:var(--text); background:transparent; border:none; cursor:pointer; font-size:.85rem; }
+  .slash-item:hover{ background:rgba(0,255,207,.12); color:#041619; }
+  #newsEditor:empty:before{ content:attr(data-placeholder); color:var(--text-muted); pointer-events:none; }
+  .gal-subtab.active{ border-color:#00FFCF; color:#041619; background:rgba(0,255,207,.15); }
 </style>
 </head>
 
@@ -251,6 +261,7 @@
       <div class="nav-item" data-panel="panelSiteContent"><i data-feather="layout" class="w-4 h-4"></i> Site Content &amp; Links</div>
       <div class="nav-item" data-panel="panelSermons"><i data-feather="headphones" class="w-4 h-4"></i> Sermons</div>
       <div class="nav-item" data-panel="panelEvents"><i data-feather="calendar" class="w-4 h-4"></i> Events</div>
+      <div class="nav-item" data-panel="panelGallery"><i data-feather="image" class="w-4 h-4"></i> Gallery &amp; News</div>
       <div class="nav-item" data-panel="panelPastors"><i data-feather="users" class="w-4 h-4"></i> Pastors &amp; Leaders</div>
       <div class="nav-item" data-panel="panelSubscribers"><i data-feather="mail" class="w-4 h-4"></i> Subscribers</div>
       <div class="nav-item" data-panel="panelRegistrations"><i data-feather="clipboard" class="w-4 h-4"></i> Registrations</div>
@@ -621,6 +632,118 @@
       </section>
 
       <!-- ==================== PASTORS ==================== -->
+      
+      <!-- ==================== GALLERY & NEWS ==================== -->
+      <section id="panelGallery" class="panel space-y-6">
+        <div class="flex flex-wrap gap-2 mb-2">
+          <button type="button" class="btn btn-ghost !py-2 !text-xs gal-subtab active" data-gsub="albums">Photo / Video albums</button>
+          <button type="button" class="btn btn-ghost !py-2 !text-xs gal-subtab" data-gsub="news">News editor</button>
+        </div>
+
+        <!-- Albums -->
+        <div id="galAlbumsWrap" class="space-y-6">
+          <div class="card p-6 sm:p-7">
+            <h2 class="font-display font-semibold text-lg text-royal-deep">New album / service highlight</h2>
+            <p class="text-sm text-ink/60 mt-1">Upload a cover plus multiple images or videos. Visitors open the cover to browse the full set.</p>
+            <form id="albumForm" class="mt-5 grid sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Title</label>
+                <input id="albumTitle" class="field" required placeholder="e.g. Resurrection Sunday 2026" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Summary (shown on hover)</label>
+                <textarea id="albumSummary" rows="2" class="field" placeholder="Short description of this highlight…"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Category</label>
+                <select id="albumCategory" class="field">
+                  <option value="photos">Photos</option>
+                  <option value="videos">Videos</option>
+                  <option value="mixed">Mixed</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Service / event date</label>
+                <input id="albumDate" type="date" class="field" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Cover image</label>
+                <input id="albumCover" type="file" accept="image/*" class="field" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">More media (multi-select)</label>
+                <input id="albumMedia" type="file" accept="image/*,video/*" multiple class="field" />
+              </div>
+              <div class="sm:col-span-2 flex items-center gap-2">
+                <input type="checkbox" id="albumPublished" checked />
+                <label for="albumPublished" class="text-sm">Published on gallery page</label>
+              </div>
+              <p id="albumError" class="hidden text-sm text-red-600 sm:col-span-2"></p>
+              <div class="sm:col-span-2">
+                <button type="submit" class="btn btn-primary"><i data-feather="upload-cloud" class="w-4 h-4"></i> Publish album</button>
+              </div>
+            </form>
+          </div>
+          <div class="card p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display font-semibold text-lg text-royal-deep">Albums</h3>
+              <span id="albumCount" class="text-xs text-ink/50"></span>
+            </div>
+            <div id="albumAdminList" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- News -->
+        <div id="galNewsWrap" class="hidden space-y-6">
+          <div class="card p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h2 class="font-display font-semibold text-lg text-royal-deep">News title</h2>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="newsSaveDraft" class="btn btn-ghost !py-2 !text-xs">Save draft</button>
+                <button type="button" id="newsPublish" class="btn btn-primary !py-2 !text-xs"><i data-feather="send" class="w-3.5 h-3.5"></i> Publish</button>
+              </div>
+            </div>
+            <input type="hidden" id="newsEditId" value="" />
+            <input id="newsTitleInput" class="field text-xl font-display font-semibold !border-0 !shadow-none !px-0 mb-3" placeholder="News title…" />
+            <input id="newsExcerpt" class="field mb-3" placeholder="Short excerpt for cards &amp; hero (optional)" />
+            <div class="mb-3">
+              <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Cover image</label>
+              <input id="newsCoverFile" type="file" accept="image/*" class="field" />
+              <input id="newsCoverUrl" type="hidden" />
+              <img id="newsCoverPreview" src="" alt="" class="hidden mt-2 max-h-40 rounded-lg object-cover" />
+            </div>
+            <p class="text-[11px] text-ink/50 mb-2">Type <kbd class="px-1 rounded bg-lavender">/</kbd> for blocks · select text for bold/italic tips</p>
+            <div class="relative">
+              <div id="newsEditor" class="field min-h-[220px] !py-4 prose max-w-none" contenteditable="true" data-placeholder="Start writing… Type / for commands"></div>
+              <div id="slashMenu" class="hidden absolute z-20 w-64 max-h-72 overflow-y-auto rounded-xl border border-royal/10 bg-white dark:bg-[#141414] shadow-xl p-1.5 text-sm">
+                <p class="px-2 py-1 text-[10px] uppercase tracking-wide text-ink/40 font-semibold">Suggested</p>
+                <button type="button" class="slash-item" data-cmd="h1">Heading 1</button>
+                <button type="button" class="slash-item" data-cmd="h2">Heading 2</button>
+                <button type="button" class="slash-item" data-cmd="h3">Heading 3</button>
+                <button type="button" class="slash-item" data-cmd="p">Text</button>
+                <button type="button" class="slash-item" data-cmd="ul">Bullet list</button>
+                <button type="button" class="slash-item" data-cmd="ol">Numbered list</button>
+                <button type="button" class="slash-item" data-cmd="quote">Quote</button>
+                <button type="button" class="slash-item" data-cmd="hr">Divider</button>
+                <button type="button" class="slash-item" data-cmd="code">Code block</button>
+                <button type="button" class="slash-item" data-cmd="img">Image</button>
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button type="button" class="btn btn-ghost !py-1.5 !px-3 !text-xs" data-fmt="bold"><b>B</b></button>
+              <button type="button" class="btn btn-ghost !py-1.5 !px-3 !text-xs" data-fmt="italic"><i>I</i></button>
+              <button type="button" class="btn btn-ghost !py-1.5 !px-3 !text-xs" data-fmt="underline"><u>U</u></button>
+              <button type="button" class="btn btn-ghost !py-1.5 !px-3 !text-xs" id="newsNewBtn">New article</button>
+            </div>
+            <p id="newsError" class="hidden text-sm text-red-600 mt-3"></p>
+          </div>
+          <div class="card p-6 sm:p-7">
+            <h3 class="font-display font-semibold text-lg text-royal-deep mb-4">All news</h3>
+            <div id="newsAdminList" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
       <section id="panelPastors" class="panel space-y-6">
         <div class="card p-6 sm:p-7">
           <h2 class="font-display font-semibold text-lg text-royal-deep">Add a pastor / leader</h2>
@@ -3209,6 +3332,307 @@ on('adminForm', 'submit', async (e) => {
     if (btn) btn.disabled = false;
   }
 });
+
+/* =========================================================================
+   GALLERY ALBUMS + NEWS EDITOR
+   ========================================================================= */
+(function galleryNewsModule() {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+  // Subtabs
+  document.querySelectorAll('.gal-subtab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.gal-subtab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const g = btn.dataset.gsub;
+      $('galAlbumsWrap').classList.toggle('hidden', g !== 'albums');
+      $('galNewsWrap').classList.toggle('hidden', g !== 'news');
+      if (g === 'news') loadNewsAdmin();
+      if (g === 'albums') loadAlbumsAdmin();
+    });
+  });
+
+  // ----- Albums -----
+  async function loadAlbumsAdmin() {
+    if (!sb) return;
+    const { data, error } = await sb.from('gallery_albums')
+      .select('*, gallery_media(id)')
+      .order('created_at', { ascending: false });
+    if (error) { console.error(error); return; }
+    const list = data || [];
+    $('albumCount').textContent = list.length + ' album' + (list.length === 1 ? '' : 's');
+    $('albumAdminList').innerHTML = list.map(a => `
+      <div class="list-item">
+        <div class="min-w-0 flex-1">
+          <p class="font-medium text-royal-deep truncate">${esc(a.title)}</p>
+          <p class="text-xs text-ink/50">${esc(a.category)} · ${(a.gallery_media||[]).length} media · ${a.is_published ? 'Published' : 'Hidden'}</p>
+        </div>
+        <button type="button" class="btn btn-danger !py-1.5 !px-3 !text-xs" data-del-album="${esc(a.id)}">Delete</button>
+      </div>
+    `).join('') || '<p class="text-sm text-ink/50 italic">No albums yet.</p>';
+    $('albumAdminList').querySelectorAll('[data-del-album]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('Delete this album and all its media?')) return;
+        await sb.from('gallery_albums').delete().eq('id', btn.dataset.delAlbum);
+        toast('Album deleted');
+        loadAlbumsAdmin();
+      });
+    });
+  }
+
+  const albumForm = $('albumForm');
+  if (albumForm) albumForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = $('albumError');
+    err.classList.add('hidden');
+    try {
+      if (!sb) throw new Error('Not connected');
+      const title = $('albumTitle').value.trim();
+      if (!title) throw new Error('Title is required');
+      let coverUrl = null;
+      const coverFile = $('albumCover').files[0];
+      if (coverFile) coverUrl = await uploadFile(GWGM_CONFIG.buckets.media, coverFile, 'gallery');
+      const { data: album, error } = await sb.from('gallery_albums').insert({
+        title,
+        summary: $('albumSummary').value.trim() || null,
+        category: $('albumCategory').value,
+        service_date: $('albumDate').value || null,
+        cover_url: coverUrl,
+        is_published: $('albumPublished').checked
+      }).select().single();
+      if (error) throw error;
+      const files = Array.from($('albumMedia').files || []);
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        const url = await uploadFile(GWGM_CONFIG.buckets.media, f, 'gallery');
+        const media_type = f.type.startsWith('video/') ? 'video' : 'image';
+        await sb.from('gallery_media').insert({ album_id: album.id, url, media_type, sort_order: i, caption: f.name });
+      }
+      if (!coverUrl && files[0]) {
+        const firstUrl = (await sb.from('gallery_media').select('url').eq('album_id', album.id).order('sort_order').limit(1)).data;
+        if (firstUrl && firstUrl[0]) await sb.from('gallery_albums').update({ cover_url: firstUrl[0].url }).eq('id', album.id);
+      }
+      albumForm.reset();
+      $('albumPublished').checked = true;
+      toast('Album published');
+      stampSaved();
+      loadAlbumsAdmin();
+    } catch (ex) {
+      err.textContent = ex.message || 'Failed';
+      err.classList.remove('hidden');
+    }
+  });
+
+  // ----- News editor -----
+  const editor = $('newsEditor');
+  const slashMenu = $('slashMenu');
+  let slashActive = false;
+
+  function slugify(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) || ('news-' + Date.now());
+  }
+
+  function placeSlashMenu() {
+    const sel = window.getSelection();
+    if (!sel.rangeCount) return;
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    const host = editor.getBoundingClientRect();
+    slashMenu.style.left = Math.max(0, rect.left - host.left) + 'px';
+    slashMenu.style.top = (rect.bottom - host.top + editor.scrollTop + 6) + 'px';
+  }
+
+  if (editor) {
+    editor.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey) {
+        setTimeout(() => {
+          slashActive = true;
+          slashMenu.classList.remove('hidden');
+          placeSlashMenu();
+        }, 0);
+      }
+      if (e.key === 'Escape') {
+        slashMenu.classList.add('hidden');
+        slashActive = false;
+      }
+    });
+    editor.addEventListener('input', () => {
+      if (!slashActive) return;
+      const sel = window.getSelection();
+      if (!sel.rangeCount) return;
+      const text = sel.anchorNode && sel.anchorNode.textContent ? sel.anchorNode.textContent : '';
+      if (!text.includes('/')) {
+        slashMenu.classList.add('hidden');
+        slashActive = false;
+      }
+    });
+  }
+
+  function execBlock(cmd) {
+    // remove trailing /
+    const sel = window.getSelection();
+    if (sel.rangeCount) {
+      const node = sel.anchorNode;
+      if (node && node.nodeType === 3 && node.textContent.endsWith('/')) {
+        node.textContent = node.textContent.slice(0, -1);
+      }
+    }
+    document.execCommand('defaultParagraphSeparator', false, 'p');
+    if (cmd === 'h1') document.execCommand('formatBlock', false, 'h1');
+    else if (cmd === 'h2') document.execCommand('formatBlock', false, 'h2');
+    else if (cmd === 'h3') document.execCommand('formatBlock', false, 'h3');
+    else if (cmd === 'p') document.execCommand('formatBlock', false, 'p');
+    else if (cmd === 'ul') document.execCommand('insertUnorderedList');
+    else if (cmd === 'ol') document.execCommand('insertOrderedList');
+    else if (cmd === 'quote') document.execCommand('formatBlock', false, 'blockquote');
+    else if (cmd === 'hr') document.execCommand('insertHorizontalRule');
+    else if (cmd === 'code') document.execCommand('formatBlock', false, 'pre');
+    else if (cmd === 'img') {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.onchange = async () => {
+        const f = input.files[0];
+        if (!f) return;
+        try {
+          const url = await uploadFile(GWGM_CONFIG.buckets.media, f, 'news');
+          document.execCommand('insertHTML', false, `<img src="${url}" alt="" style="max-width:100%;border-radius:12px;margin:12px 0" />`);
+        } catch (err) { toast(err.message || 'Image upload failed', true); }
+      };
+      input.click();
+    }
+    slashMenu.classList.add('hidden');
+    slashActive = false;
+    editor.focus();
+  }
+
+  slashMenu?.querySelectorAll('.slash-item').forEach(btn => {
+    btn.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      execBlock(btn.dataset.cmd);
+    });
+  });
+
+  document.querySelectorAll('[data-fmt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.execCommand(btn.dataset.fmt);
+      editor?.focus();
+    });
+  });
+
+  async function saveNews(status) {
+    const err = $('newsError');
+    err.classList.add('hidden');
+    try {
+      if (!sb) throw new Error('Not connected');
+      const title = $('newsTitleInput').value.trim();
+      if (!title) throw new Error('News title is required');
+      let cover = $('newsCoverUrl').value || null;
+      const file = $('newsCoverFile').files[0];
+      if (file) {
+        cover = await uploadFile(GWGM_CONFIG.buckets.media, file, 'news');
+        $('newsCoverUrl').value = cover;
+      }
+      const body_html = editor.innerHTML.trim();
+      const payload = {
+        title,
+        slug: slugify(title),
+        excerpt: $('newsExcerpt').value.trim() || null,
+        cover_url: cover,
+        body_html,
+        status,
+        published_at: status === 'published' ? new Date().toISOString() : null,
+        updated_at: new Date().toISOString()
+      };
+      const id = $('newsEditId').value;
+      if (id) {
+        const { error } = await sb.from('news_posts').update(payload).eq('id', id);
+        if (error) throw error;
+      } else {
+        const { data, error } = await sb.from('news_posts').insert(payload).select('id').single();
+        if (error) throw error;
+        $('newsEditId').value = data.id;
+      }
+      toast(status === 'published' ? 'News published' : 'Draft saved');
+      stampSaved();
+      loadNewsAdmin();
+    } catch (ex) {
+      err.textContent = ex.message || 'Save failed';
+      err.classList.remove('hidden');
+    }
+  }
+
+  $('newsSaveDraft')?.addEventListener('click', () => saveNews('draft'));
+  $('newsPublish')?.addEventListener('click', () => saveNews('published'));
+  $('newsNewBtn')?.addEventListener('click', () => {
+    $('newsEditId').value = '';
+    $('newsTitleInput').value = '';
+    $('newsExcerpt').value = '';
+    $('newsCoverUrl').value = '';
+    $('newsCoverFile').value = '';
+    $('newsCoverPreview').classList.add('hidden');
+    editor.innerHTML = '';
+  });
+  $('newsCoverFile')?.addEventListener('change', () => {
+    const f = $('newsCoverFile').files[0];
+    if (!f) return;
+    const url = URL.createObjectURL(f);
+    const img = $('newsCoverPreview');
+    img.src = url;
+    img.classList.remove('hidden');
+  });
+
+  async function loadNewsAdmin() {
+    if (!sb) return;
+    const { data, error } = await sb.from('news_posts').select('*').order('updated_at', { ascending: false });
+    if (error) { console.error(error); return; }
+    $('newsAdminList').innerHTML = (data || []).map(n => `
+      <div class="list-item">
+        <div class="min-w-0 flex-1">
+          <p class="font-medium text-royal-deep truncate">${esc(n.title)}</p>
+          <p class="text-xs text-ink/50">${esc(n.status)}${n.published_at ? ' · ' + new Date(n.published_at).toLocaleDateString() : ''}</p>
+        </div>
+        <button type="button" class="btn btn-ghost !py-1.5 !px-3 !text-xs" data-edit-news="${esc(n.id)}">Edit</button>
+        <button type="button" class="btn btn-danger !py-1.5 !px-3 !text-xs" data-del-news="${esc(n.id)}">Delete</button>
+      </div>
+    `).join('') || '<p class="text-sm text-ink/50 italic">No articles yet.</p>';
+    $('newsAdminList').querySelectorAll('[data-edit-news]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const n = (data || []).find(x => x.id === btn.dataset.editNews);
+        if (!n) return;
+        $('newsEditId').value = n.id;
+        $('newsTitleInput').value = n.title || '';
+        $('newsExcerpt').value = n.excerpt || '';
+        $('newsCoverUrl').value = n.cover_url || '';
+        editor.innerHTML = n.body_html || '';
+        if (n.cover_url) {
+          $('newsCoverPreview').src = n.cover_url;
+          $('newsCoverPreview').classList.remove('hidden');
+        }
+        document.querySelector('.gal-subtab[data-gsub="news"]')?.click();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+    $('newsAdminList').querySelectorAll('[data-del-news]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('Delete this article?')) return;
+        await sb.from('news_posts').delete().eq('id', btn.dataset.delNews);
+        toast('Deleted');
+        loadNewsAdmin();
+      });
+    });
+  }
+
+  // Load when panel opens
+  document.querySelectorAll('.nav-item[data-panel]').forEach(item => {
+    item.addEventListener('click', () => {
+      if (item.dataset.panel === 'panelGallery') {
+        loadAlbumsAdmin();
+      }
+    });
+  });
+})();
+
 </script>
 
 </body>
