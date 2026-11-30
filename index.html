@@ -921,6 +921,9 @@
   .vmp-panel.is-active .vmp-icon.purpose {
     background: rgba(0,255,207,.18); color: #66FFE1;
   }
+  .vmp-panel.is-active .vmp-icon.beliefs {
+    background: rgba(153,255,0,.15); color: #99FF00;
+  }
   .vmp-panel h3 {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 700;
@@ -931,6 +934,10 @@
     color: rgba(255,255,255,.78);
     line-height: 1.7;
     font-size: 1.05rem;
+  }
+  .vmp-panel .vmp-beliefs {
+    font-size: 0.92rem;
+    line-height: 1.45;
   }
   .vmp-panel .vmp-num {
     margin-left: auto;
@@ -1303,6 +1310,27 @@
           </div>
           <p class="vmp-body">We believe that commitment to the Great Commandment and the Great Commission will grow a great church — disciples who know Christ, walk in grace, and fulfil God’s purpose.</p>
         </article>
+        <article class="vmp-panel" data-vmp="3">
+          <div class="flex items-center gap-3">
+            <span class="vmp-icon beliefs"><i data-feather="book" class="w-4 h-4"></i></span>
+            <h3>Our Beliefs</h3>
+            <span class="vmp-num">04</span>
+          </div>
+          <ul class="vmp-body vmp-beliefs space-y-2.5 mt-4 text-sm sm:text-base list-none pl-0">
+            <li class="flex gap-2.5 items-start"><span class="text-teal shrink-0 mt-0.5">•</span><span>Jesus is the Son of God <span class="text-white/50">(John 3:16)</span></span></li>
+            <li class="flex gap-2.5 items-start"><span class="text-teal shrink-0 mt-0.5">•</span><span>Scripture is inspired <span class="text-white/50">(2 Timothy 3:16)</span></span></li>
+            <li class="flex gap-2.5 items-start"><span class="text-teal shrink-0 mt-0.5">•</span><span>The Holy Spirit is divine <span class="text-white/50">(John 14:16)</span></span></li>
+            <li class="flex gap-2.5 items-start"><span class="text-teal shrink-0 mt-0.5">•</span><span>All need salvation <span class="text-white/50">(Romans 3:23)</span></span></li>
+            <li class="flex gap-2.5 items-start"><span class="text-teal shrink-0 mt-0.5">•</span><span>Salvation is provided for all <span class="text-white/50">(Titus 2:11)</span></span></li>
+            <li class="flex gap-2.5 items-start"><span class="text-teal shrink-0 mt-0.5">•</span><span>God wills Spirit-filled believers <span class="text-white/50">(Acts 1:4)</span></span></li>
+            <li class="flex gap-2.5 items-start"><span class="text-teal shrink-0 mt-0.5">•</span><span>Healing is in redemption <span class="text-white/50">(Isaiah 53:5)</span></span></li>
+            <li class="flex gap-2.5 items-start"><span class="text-teal shrink-0 mt-0.5">•</span><span>The Church is Christ’s body <span class="text-white/50">(Acts 4:32)</span></span></li>
+            <li class="flex gap-2.5 items-start"><span class="text-teal shrink-0 mt-0.5">•</span><span>There will be resurrection <span class="text-white/50">(1 Corinthians 15:42)</span></span></li>
+            <li class="flex gap-2.5 items-start"><span class="text-teal shrink-0 mt-0.5">•</span><span>Jesus will return <span class="text-white/50">(Matthew 16:27)</span></span></li>
+            <li class="flex gap-2.5 items-start"><span class="text-teal shrink-0 mt-0.5">•</span><span>Baptism by immersion <span class="text-white/50">(Matthew 28:19)</span></span></li>
+            <li class="flex gap-2.5 items-start"><span class="text-teal shrink-0 mt-0.5">•</span><span>The Lord’s Supper <span class="text-white/50">(1 Corinthians 11:24)</span></span></li>
+          </ul>
+        </article>
       </div>
     </div>
   </div>
@@ -1326,9 +1354,7 @@
 
       <article class="svc-card reveal">
         <div class="svc-card-media">
-          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-royal to-[#0A2A2F]">
-            <i data-feather="feather" class="w-12 h-12 text-teal"></i>
-          </div>
+          <img src="gospelofgrace.jpg" alt="Gospel of Grace – finished work of Christ" class="w-full h-full object-cover" loading="lazy" decoding="async" />
           <span class="svc-card-num">01</span>
         </div>
         <div class="svc-card-body">
@@ -1339,9 +1365,7 @@
 
       <article class="svc-card reveal">
         <div class="svc-card-media">
-          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-royal to-[#0A2A2F]">
-            <i data-feather="book-open" class="w-12 h-12 text-teal"></i>
-          </div>
+          <img src="biblicalteaching.jpg" alt="Biblical Teaching rooted in Scripture" class="w-full h-full object-cover" loading="lazy" decoding="async" />
           <span class="svc-card-num">02</span>
         </div>
         <div class="svc-card-body">
@@ -1352,9 +1376,7 @@
 
       <article class="svc-card reveal">
         <div class="svc-card-media">
-          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-royal to-[#0A2A2F]">
-            <i data-feather="heart" class="w-12 h-12 text-teal"></i>
-          </div>
+          <img src="lovingcommunity.jpg" alt="Loving Community and church family" class="w-full h-full object-cover" loading="lazy" decoding="async" />
           <span class="svc-card-num">03</span>
         </div>
         <div class="svc-card-body">
@@ -1365,9 +1387,7 @@
 
       <article class="svc-card reveal">
         <div class="svc-card-media">
-          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-royal to-[#0A2A2F]">
-            <i data-feather="wind" class="w-12 h-12 text-teal"></i>
-          </div>
+          <img src="freedomofworship.jpg" alt="Freedom of Worship in spirit and truth" class="w-full h-full object-cover" loading="lazy" decoding="async" />
           <span class="svc-card-num">04</span>
         </div>
         <div class="svc-card-body">
@@ -1378,9 +1398,7 @@
 
       <article class="svc-card reveal">
         <div class="svc-card-media">
-          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-royal to-[#0A2A2F]">
-            <i data-feather="trending-up" class="w-12 h-12 text-teal"></i>
-          </div>
+          <img src="spiritualgrowth.jpg" alt="Spiritual Growth and discipleship" class="w-full h-full object-cover" loading="lazy" decoding="async" />
           <span class="svc-card-num">05</span>
         </div>
         <div class="svc-card-body">
@@ -1391,9 +1409,7 @@
 
       <article class="svc-card reveal">
         <div class="svc-card-media">
-          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-royal to-[#0A2A2F]">
-            <i data-feather="users" class="w-12 h-12 text-teal"></i>
-          </div>
+          <img src="placetobelong.jpg" alt="A Place to Belong in the church family" class="w-full h-full object-cover" loading="lazy" decoding="async" />
           <span class="svc-card-num">06</span>
         </div>
         <div class="svc-card-body">
@@ -1828,7 +1844,7 @@ setTimeout(() => document.getElementById('pageLoader').classList.add('done'), 25
 const STATIC_SEARCH_INDEX = [
   { title: 'Home / Welcome', anchor: 'index.html#welcome', keywords: 'home welcome about church family' },
   { title: "Today's Grace Card", anchor: 'index.html#grace-card', keywords: 'grace card daily word kids' },
-  { title: 'Our Vision, Mission & Purpose', anchor: 'index.html#vision', keywords: 'vision mission purpose' },
+  { title: 'Our Vision, Mission, Purpose & Beliefs', anchor: 'index.html#vision', keywords: 'vision mission purpose beliefs' },
   { title: 'Sermons & Media Library', anchor: 'sermons.html', keywords: 'sermon message preach audio mp3 media library telegram' },
   { title: 'Events & Programs', anchor: 'events.html', keywords: 'event calendar program youth conference countdown register' },
   { title: 'Online Giving', anchor: 'giving.html', keywords: 'giving tithe offering donate bank transfer seed' },
@@ -2790,13 +2806,20 @@ loadPastors();
    14. MINISTRIES (border-only rotating gradient on hover)
    ========================================================================= */
 const ministries = [
-  { name: 'Music', icon: 'music' }, { name: 'Protocol', icon: 'shield' },
-  { name: 'Security', icon: 'lock' }, { name: 'Hospitality', icon: 'coffee' },
-  { name: 'Dance & Drama', icon: 'star' }, { name: 'Administration', icon: 'clipboard' },
-  { name: 'Missions', icon: 'globe' }, { name: 'Publicity', icon: 'volume-2' },
-  { name: 'Media', icon: 'camera' }, { name: 'Technical', icon: 'settings' },
-  { name: 'Children', icon: 'smile' }, { name: 'Youth', icon: 'zap' },
-  { name: 'Women', icon: 'heart' }, { name: 'Prayer', icon: 'sunrise' },
+  { name: 'Music', image: 'music.jpg' },
+  { name: 'Protocol', image: 'protocol.jpg' },
+  { name: 'Security', image: 'security.jpg' },
+  { name: 'Hospitality', image: 'hospitality.jpg' },
+  { name: 'Dance & Drama', image: 'danceanddrama.jpg' },
+  { name: 'Administration', image: 'administration.jpg' },
+  { name: 'Missions', image: 'missions.jpg' },
+  { name: 'Publicity', image: 'publicity.jpg' },
+  { name: 'Media', image: 'media.jpg' },
+  { name: 'Technical', image: 'technical.jpg' },
+  { name: 'Children', image: 'children.jpg' },
+  { name: 'Youth', image: 'youth.jpg' },
+  { name: 'Women', image: 'women.jpg' },
+  { name: 'Prayer', image: 'prayer.jpg' },
 ];
 
 const ministriesGrid = document.getElementById('ministriesGrid');
@@ -2806,9 +2829,7 @@ ministries.forEach((m, i) => {
   const num = String(i + 1).padStart(2, '0');
   wrap.innerHTML = `
     <div class="svc-card-media">
-      <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-royal to-[#0A2A2F]">
-        <i data-feather="${m.icon}" class="w-12 h-12 text-teal"></i>
-      </div>
+      <img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)} ministry at Gracious Word Global Mission" class="w-full h-full object-cover" loading="lazy" decoding="async" />
       <span class="svc-card-num">${num}</span>
     </div>
     <div class="svc-card-body">
