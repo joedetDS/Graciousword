@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Gracious Word Global Mission">
+<meta name="theme-color" content="#041619">
+<title>Gallery &amp; News — Gracious Word Global Mission</title>
+<meta name="description" content="Photos, videos and church news from Gracious Word Global Mission — service highlights, moments of worship, and stories from our family.">
+<meta name="keywords" content="Gracious Word Global Mission, GWGM, church in Uyo, church Akwa Ibom, Gospel of Grace, Pastor Georgewealth, Port Harcourt church, Eket church">
+<link rel="canonical" href="https://gwgm.vercel.app/gallery">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gracious Word Global Mission">
+<meta property="og:title" content="[Page-specific title]">
+<meta property="og:description" content="[Page-specific description]">
+<meta property="og:url" content="https://gwgm.vercel.app/[page]">
+<meta property="og:image" content="https://gwgm.vercel.app/logo.png"> <!-- better: create a 1200×630 OG image -->
+<meta property="og:locale" content="en_NG">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[same as og:title]">
+<meta name="twitter:description" content="[same as og:description]">
+<meta name="twitter:image" content="https://gwgm.vercel.app/logo.png">
+
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Church",
+    "name": "Gracious Word Global Mission",
+    "alternateName": "GWGM",
+    "url": "https://gwgm.vercel.app",
+    "logo": "https://gwgm.vercel.app/logo.png",
+    "description": "Christ-centred church teaching the Gospel of Grace, raising disciples and helping people discover God's purpose. Branches in Uyo, Port Harcourt, Eket and AKSU.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Uyo",
+      "addressRegion": "Akwa Ibom",
+      "addressCountry": "NG"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": " 5.0563",
+      "longitude": "7.9379"
+    },
+    "telephone": "+2349112599268",
+    "sameAs": [
+      "https://t.me/graciouswordglobal",
+      "https://www.facebook.com/profile.php?id=61577426519345",
+      "https://www.instagram.com/thegeorgewealth"
+    ]
+  }
+</script>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What time are your Sunday services?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sunday services hold weekly at each branch — check the Events section or contact your nearest branch for the exact time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I become a member?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tap Register or Join Our Family on the website to fill out the membership form and receive your digital membership ID."
+        }
+      }
+      {
+        "@type": "Question",
+        "name": "Where do I listen to past sermons?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Visit the Sermons & Media Library section and tap "View all sermons" to play any MP3 message, or join our Telegram group for every message ever shared."
+        }
+      }
+      // add the rest of your real FAQs
+    ]
+  }
+</script>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          royal: { DEFAULT: '#041619', deep: '#041619', light: '#0A2A2F' },
+          teal:  { DEFAULT: '#00FFCF', light: '#66FFE1', deep: '#00C9A3', soft: '#DFFFF6' },
+          lime:  { DEFAULT: '#99FF00', light: '#C0FF66', deep: '#78CC00', soft: '#F0FFDE' },
+          crimson: { DEFAULT: '#DD040D' },
+          cream: '#FBF8F3',
+          lavender: '#F4EEFB',
+          ink: '#241B33',
+        },
+        fontFamily: {
+          display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          body: ['"Plus Jakarta Sans"', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root{
+    --royal:#041619; --teal:#00FFCF; --teal-light:#66FFE1;
+    --lime:#99FF00; --lime-light:#C0FF66; --crimson:#DD040D;
+    --crimson-deep:#8B0209; --crimson-soft:#FF5A61;
+    /* Theme tokens — light mode: near-white throughout */
+    --page-bg: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --text: #0F1416;
+    --text-muted: rgba(15,20,22,0.68);
+    --border: #E8EBEB;
+    --logo-bg: #FFFFFF;
+    --nav-bg: #FFFFFF;
+    --nav-text: #0F1416;
+    --section-alt: #F7F9F9;
+    --section-soft: #F4F7F7;
+  }
+  html.dark {
+    /* Dark palette matches footer (royal-deep #041619) */
+    --page-bg: #041619;
+    --card-bg: #0A2A2F;
+    --text: #FFFFFF;
+    --text-muted: rgba(255,255,255,0.65);
+    --border: rgba(255,255,255,0.12);
+    --logo-bg: #041619;
+    --nav-bg: #041619;
+    --nav-text: #FFFFFF;
+    --section-alt: #062025;
+    --section-soft: #051C20;
+  }
+
+  html { scroll-padding-top: 5.5rem; }
+  @media (min-width:768px){ html{ scroll-behavior:smooth; } }
+
+  body{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    color: var(--text);
+    background-color: var(--page-bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  body.no-scroll{ overflow:hidden !important; }
+  h1,h2,h3,.font-display{ font-family:'Plus Jakarta Sans',sans-serif; }
+
+  /* ---------- Signature "arch window" card ---------- */
+  .arch-card{
+    border-radius: 9999px 9999px 1rem 1rem / 3.2rem 3.2rem 1rem 1rem;
+    position:relative; overflow:hidden;
+  }
+  @media (max-width:480px){
+    .arch-card{ border-radius: 9999px 9999px .75rem .75rem / 2.2rem 2.2rem .75rem .75rem; }
+  }
+
+  .ray-divider{
+    height:2px;
+    background:linear-gradient(90deg,transparent,var(--teal) 20%,var(--lime) 50%,var(--teal) 80%,transparent);
+    opacity:.9;
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
+    html{ scroll-behavior:auto; }
+    .ministry-card, .hero-float, .hero-track{ animation:none !important; transition:none !important; }
+  }
+
+  /* ---------- Nav — matches page background ---------- */
+  #navbar{
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  #navbar.scrolled{
+    box-shadow: 0 6px 24px -8px rgba(0,0,0,.12);
+  }
+  html.dark #navbar.scrolled{ box-shadow: 0 6px 24px -8px rgba(0,0,0,.55); }
+
+  /* Active nav link: brand border-top */
+  #navbar .nav-link{
+    position: relative;
+    color: var(--nav-text);
+    opacity: 0.85;
+    transition: color .2s ease, opacity .2s ease;
+    padding-top: 2px;
+  }
+  #navbar .nav-link:hover{ opacity: 1; color: var(--teal); }
+  #navbar .nav-link.active{
+    opacity: 1;
+    border-top: 2.5px solid var(--teal);
+    color: var(--nav-text);
+  }
+  #navbar .nav-brand-text{ color: var(--nav-text); }
+  #navbar .nav-icon-btn{ color: var(--nav-text); opacity: 0.8; }
+  #navbar .nav-icon-btn:hover{ color: var(--lime); opacity: 1; }
+  #mobileMenu{ background-color: var(--nav-bg); border-top: 1px solid var(--border); }
+  #mobileMenu a{ color: var(--nav-text); }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--lime); outline-offset:3px; border-radius:6px;
+  }
+
+  /* ---------- Global hover polish ---------- */
+  .lift-hover{ transition: transform .35s ease, box-shadow .35s ease, border-color .3s ease; }
+  .lift-hover:hover{ transform:translateY(-8px); box-shadow:0 20px 40px -12px rgba(0,0,0,.18); }
+  html.dark .lift-hover:hover{ box-shadow:0 20px 40px -12px rgba(0,0,0,.5); }
+
+  .btn-hover{ transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .btn-hover:hover{ transform:translateY(-2px); }
+  .btn-hover:active{ transform:translateY(0); }
+
+  .heading-flourish::after{
+    content:""; display:block; width:64px; height:3px; margin:.85rem auto 0;
+    background:linear-gradient(90deg,var(--teal),var(--lime)); border-radius:999px;
+  }
+  .heading-flourish.align-left::after{ margin:.85rem 0 0; }
+
+  .halo-glow{ box-shadow:0 0 0 6px rgba(0,255,207,.18), 0 0 60px 10px rgba(153,255,0,.22); }
+
+  .brand-gradient{
+    background:linear-gradient(90deg,var(--teal),var(--lime));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  /* ---------- Mobile nav ---------- */
+  #mobileMenu{ transition:max-height .4s ease; overflow:hidden; }
+
+  /* ---------- Grace card modal ---------- */
+  body.grace-modal-open > *:not(#graceCardModal){ filter:blur(10px) brightness(.6); transition:filter .35s ease; }
+  body.grace-modal-open{ overflow:hidden; }
+  #graceCardModal{ opacity:0; transition:opacity .35s ease; }
+  #graceCardModal.is-open{ opacity:1; }
+  #graceCardModal .modal-content{ transform:scale(.94); transition:transform .35s ease; }
+  #graceCardModal.is-open .modal-content{ transform:scale(1); }
+
+  @keyframes gc-pulse-dot{ 0%,100%{opacity:1} 50%{opacity:.35} }
+  .gc-live-dot{ animation:gc-pulse-dot 1.6s ease-in-out infinite; }
+
+  /* ---------- Theme safety net (override Tailwind dark: remnants) ---------- */
+  html.dark body{ color: var(--text); background-color: var(--page-bg); }
+  .text-ink{ color: var(--text) !important; }
+  html.dark .text-ink{ color: var(--text) !important; }
+  /* Keep opacity variants readable without forcing full black/white */
+  .text-ink\/80{ color: rgba(15,20,22,0.82) !important; }
+  .text-ink\/75{ color: rgba(15,20,22,0.78) !important; }
+  .text-ink\/70{ color: rgba(15,20,22,0.72) !important; }
+  .text-ink\/60{ color: rgba(15,20,22,0.62) !important; }
+  .text-ink\/50{ color: rgba(15,20,22,0.52) !important; }
+  .text-ink\/40{ color: rgba(15,20,22,0.42) !important; }
+  html.dark .text-ink\/80{ color: rgba(255,255,255,0.82) !important; }
+  html.dark .text-ink\/75{ color: rgba(255,255,255,0.75) !important; }
+  html.dark .text-ink\/70{ color: rgba(255,255,255,0.70) !important; }
+  html.dark .text-ink\/60{ color: rgba(255,255,255,0.60) !important; }
+  html.dark .text-ink\/50{ color: rgba(255,255,255,0.50) !important; }
+  html.dark .text-ink\/40{ color: rgba(255,255,255,0.40) !important; }
+  /* Light mode: cream/lavender become soft near-white so sections blend */
+  .bg-cream{ background-color: var(--page-bg) !important; }
+  .bg-lavender{ background-color: var(--section-soft) !important; }
+  html.dark .bg-cream, html.dark .bg-lavender{ background-color: var(--page-bg) !important; }
+  .bg-white, .dark\:bg-\[\#10191c\]{ background-color: var(--card-bg) !important; }
+  html.dark .bg-white, html.dark .dark\:bg-\[\#10191c\]{ background-color: var(--card-bg) !important; }
+  /* Unify all former dark section blues to footer palette */
+  html.dark .dark\:bg-\[\#0B1416\],
+  html.dark .dark\:bg-\[\#071012\],
+  html.dark .dark\:bg-\[\#0A2A2F\]{ background-color: var(--page-bg) !important; }
+  .text-royal-deep, .dark\:text-\[\#EAFBF7\]{ color: var(--text) !important; }
+  html.dark .text-royal-deep, html.dark .dark\:text-\[\#EAFBF7\]{ color: var(--text) !important; }
+  html.dark .bg-royal\/10{ background-color:rgba(255,255,255,.08) !important; }
+  html.dark .bg-teal-soft{ background-color:rgba(0,255,207,.08) !important; }
+  html.dark input, html.dark select, html.dark textarea{
+    background-color: #0A2A2F; color: #FFFFFF; border-color: rgba(255,255,255,.15);
+  }
+  html.dark ::placeholder{ color:rgba(255,255,255,.4); }
+  input, select, textarea{
+    background-color: #FFFFFF; color: #0F1416; border-color: #E8EBEB;
+  }
+
+  body, .bg-cream, .bg-lavender, .bg-white, .bg-royal-deep, #navbar, #mobileMenu{
+    transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+  }
+
+  /* Consolidated primary buttons (light + dark) */
+  .btn-primary{
+    background-color: var(--teal);
+    color: #041619;
+    font-weight: 600;
+    border-radius: 9999px;
+    transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary:hover{ background-color: var(--lime); transform: translateY(-2px); }
+  .btn-primary:active{ transform: translateY(0); }
+
+  /* View on Map — dark fill on hover MUST force white text */
+  .map-btn{
+    color: #041619 !important;
+    border: 1.5px solid rgba(4,22,25,.28);
+    background: transparent;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .map-btn:hover,
+  .map-btn:focus-visible{
+    background: #041619 !important;
+    color: #FFFFFF !important;
+    border-color: #041619 !important;
+  }
+  html.dark .map-btn{
+    color: #EAFBF7 !important;
+    border-color: rgba(255,255,255,.28);
+  }
+  html.dark .map-btn:hover,
+  html.dark .map-btn:focus-visible{
+    background: var(--teal) !important;
+    color: #041619 !important;
+    border-color: var(--teal) !important;
+  }
+
+  /* ---------- Scroll progress ---------- */
+  #scrollProgress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg,var(--teal),var(--lime));
+    z-index:60; transition:width .1s ease-out;
+  }
+
+  /* ---------- Back to top ---------- */
+  #backToTop{
+    position:fixed; bottom:5.75rem; right:1.25rem; z-index:45;
+    width:46px; height:46px; border-radius:9999px;
+    background:var(--royal); color:var(--teal);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px -6px rgba(4,22,25,.5);
+    opacity:0; pointer-events:none; transform:translateY(12px);
+    transition:opacity .3s ease, transform .3s ease, background-color .25s ease, color .25s ease;
+  }
+  #backToTop.visible{ opacity:1; pointer-events:auto; transform:translateY(0); }
+  #backToTop:hover{ background:var(--teal); color:var(--royal); }
+
+  /* ---------- Floating contact ---------- */
+  #floatingContact{ position:fixed; bottom:1.25rem; right:1.25rem; z-index:46; }
+  #contactPanel{
+    position:absolute; bottom:64px; right:0; width:250px; background:#fff; border-radius:1rem;
+    box-shadow:0 20px 45px -12px rgba(4,22,25,.4); padding:1rem;
+    transform:scale(.9) translateY(8px); opacity:0; pointer-events:none;
+    transition:transform .25s ease, opacity .25s ease;
+  }
+  html.dark #contactPanel{ background:#0A2A2F; color:#FFFFFF; }
+  #contactPanel{ background:#FFFFFF; color:#0F1416; }
+  #contactPanel.open{ transform:scale(1) translateY(0); opacity:1; pointer-events:auto; }
+
+  /* ---------- Cookie banner ---------- */
+  #cookieBanner{ position:fixed; left:0; right:0; bottom:0; z-index:70; transform:translateY(100%); transition:transform .4s ease; }
+  #cookieBanner.visible{ transform:translateY(0); }
+
+  /* ---------- FAQ ---------- */
+  .faq-answer{ max-height:0; overflow:hidden; transition:max-height .35s ease; }
+  .faq-item.open .faq-answer{ max-height:520px; }
+  .faq-item.open .faq-chevron{ transform:rotate(180deg); }
+  .faq-chevron{ transition:transform .3s ease; }
+
+  /* ---------- Search overlay ---------- */
+  #searchOverlay{
+    position:fixed; inset:0; z-index:80; background:rgba(4,22,25,.94);
+    opacity:0; pointer-events:none; transition:opacity .25s ease;
+  }
+  #searchOverlay.open{ opacity:1; pointer-events:auto; }
+  .search-result-item:hover, .search-result-item:focus-visible{ background:rgba(0,255,207,.12); }
+
+  /* ---------- Skip link ---------- */
+  .skip-link{
+    position:absolute; left:-999px; top:0; background:var(--royal); color:#fff;
+    padding:.75rem 1.25rem; border-radius:0 0 .75rem 0; z-index:100; font-weight:600;
+  }
+  .skip-link:focus{ left:0; }
+
+  /* ---------- Loader ---------- */
+  #pageLoader{
+    position:fixed; inset:0; z-index:200; background:var(--royal);
+    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1rem;
+    transition:opacity .5s ease, visibility .5s ease;
+  }
+  #pageLoader.done{ opacity:0; visibility:hidden; }
+  .loader-ring{
+    width:46px; height:46px; border-radius:50%;
+    border:3px solid rgba(0,255,207,.2); border-top-color:var(--teal);
+    animation:loader-spin .8s linear infinite;
+  }
+  @keyframes loader-spin{ to{ transform:rotate(360deg); } }
+
+  /* ---------- Countdown units ---------- */
+  .countdown-unit{ background:rgba(4,22,25,.06); border-radius:.75rem; padding:.6rem .4rem; min-width:58px; text-align:center; }
+  .countdown-unit{ background:rgba(0,0,0,.04); }
+  html.dark .countdown-unit{ background:rgba(255,255,255,.08); }
+
+  /* ---------- Toast ---------- */
+  #toastHost{ position:fixed; z-index:150; bottom:1.5rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; gap:.5rem; align-items:center; pointer-events:none; }
+  .toast{
+    background:#041619; color:#EAFBF7; padding:.7rem 1.1rem; border-radius:999px;
+    font-size:.85rem; box-shadow:0 12px 30px -8px rgba(0,0,0,.5);
+    opacity:0; transform:translateY(10px); transition:opacity .25s ease, transform .25s ease;
+  }
+  .toast.show{ opacity:1; transform:translateY(0); }
+  .toast.err{ background:#7f1016; }
+
+  /* ---------- 404 ---------- */
+  #page404{ position:fixed; inset:0; z-index:190; background:var(--royal); overflow-y:auto; }
+
+  /* =========================================================
+     HERO FLOATING ELEMENTS
+     ========================================================= */
+  .hero-floats{ position:absolute; inset:0; pointer-events:none; z-index:2; overflow:hidden; }
+  .hero-float{
+    position:absolute; display:flex; align-items:center; justify-content:center;
+    width:76px; height:76px; border-radius:9999px;
+    background:rgba(0,255,207,.10); border:2px solid rgba(0,255,207,.35);
+    color:var(--teal); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    animation:hero-float-y 9s ease-in-out infinite;
+    opacity:.85;
+    box-shadow: 0 0 30px rgba(0,255,207,.15);
+  }
+  .hero-float svg{ width:32px; height:32px; }
+  .hero-float.f-lime{ color:var(--lime); border-color:rgba(153,255,0,.4); background:rgba(153,255,0,.10); box-shadow: 0 0 30px rgba(153,255,0,.18); }
+  @keyframes hero-float-y{
+    0%,100%{ transform: translate3d(0,0,0) rotate(0deg); }
+    50%{ transform: translate3d(0,-30px,0) rotate(10deg); }
+  }
+  @media (max-width:640px){
+    .hero-float{ width:54px; height:54px; }
+    .hero-float svg{ width:22px; height:22px; }
+  }
+
+  /* =========================================================
+     HERO CAROUSEL
+     ========================================================= */
+  #hero{
+    position:relative;
+    height: 100vh;
+    min-height: 640px;
+    overflow:hidden;
+  }
+  .hero-viewport{ position:absolute; inset:0; overflow:hidden; }
+  #heroTrack{
+    display:flex; flex-wrap:nowrap;
+    height:100%;
+    transition: transform .9s cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
+  }
+  #heroTrack.no-transition{ transition:none; }
+  .hero-slide{
+    position:relative;
+    flex: 0 0 100%;
+    width:100%;
+    height:100%;
+    display:flex; align-items:center;
+    overflow:hidden;
+  }
+  .hero-slide-inner{
+    position:relative; z-index:3;
+    width:100%;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 6rem 1.25rem 4rem;
+  }
+  @media (min-width:640px){ .hero-slide-inner{ padding: 7rem 2rem 5rem; } }
+
+  .hero-slide-bg{ position:absolute; inset:0; z-index:0; }
+  .hero-slide-bg img{ width:100%; height:100%; object-fit:cover; }
+  .hero-slide-overlay{
+    position:absolute; inset:0;
+    background: linear-gradient(to bottom, rgba(4,22,25,.90), rgba(4,22,25,.82), rgba(4,22,25,.95));
+  }
+
+  .hero-arrow{
+    position:absolute; top:50%; transform: translateY(-50%);
+    z-index: 20;
+    width: 48px; height: 48px;
+    border-radius: 9999px;
+    display:flex; align-items:center; justify-content:center;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.2);
+    color:#fff;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .2s ease;
+  }
+  .hero-arrow:hover{ background: var(--teal); color: var(--royal); border-color: var(--teal); }
+  .hero-arrow:active{ transform: translateY(-50%) scale(.96); }
+  #heroPrev{ left: 1rem; }
+  #heroNext{ right: 1rem; }
+  @media (min-width:768px){
+    #heroPrev{ left: 1.75rem; }
+    #heroNext{ right: 1.75rem; }
+  }
+
+  .hero-dots{
+    position:absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
+    z-index: 20;
+    display:flex; align-items:center; gap:.5rem;
+  }
+  .hero-dot{
+    width: 10px; height: 10px; border-radius:9999px;
+    background: rgba(255,255,255,.28);
+    transition: width .3s ease, background-color .3s ease;
+    cursor:pointer;
+  }
+  .hero-dot.active{ background: var(--teal); width: 30px; }
+  .hero-dot:hover{ background: var(--lime); }
+
+  .hero-progress{
+    position:absolute; bottom:0; left:0; right:0; height:3px;
+    background: rgba(255,255,255,.08);
+    z-index: 19;
+  }
+  .hero-progress-fill{
+    height:100%; width:0%;
+    background: linear-gradient(90deg, var(--teal), var(--lime));
+    transition: width .25s linear;
+  }
+
+  /* Live pulse dot — RED for the live slide only, but subtle */
+  .live-pulse{
+    display:inline-block; width:9px; height:9px; border-radius:9999px; background:var(--crimson-soft);
+    box-shadow:0 0 0 0 rgba(255,90,97,.7); animation: live-pulse 1.6s infinite;
+  }
+  @keyframes live-pulse{
+    0%{ box-shadow:0 0 0 0 rgba(255,90,97,.75); }
+    70%{ box-shadow:0 0 0 12px rgba(255,90,97,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(255,90,97,0); }
+  }
+
+  /* =========================================================
+     MINISTRY CARDS — light mode near-white, dark mode glass
+     ========================================================= */
+  .ministry-card{
+    position: relative;
+    border-radius: 1rem;
+    background: #FFFFFF;
+    border: 1.5px solid #E8EBEB;
+    color: #0F1416;
+    transition:
+      border-color .3s ease,
+      background-color .3s ease,
+      box-shadow .3s ease,
+      transform .35s ease;
+  }
+  .ministry-card p{ color: #0F1416; }
+  .ministry-card:hover,
+  .ministry-card:focus-within{
+    border-color: var(--teal);
+    background: #F0FFFB;
+    box-shadow: 0 0 0 1px rgba(0,255,207,.25), 0 12px 28px -10px rgba(0,201,163,.18);
+  }
+  .ministry-card:hover .ministry-icon-wrap,
+  .ministry-card:focus-within .ministry-icon-wrap{
+    background: rgba(0,255,207,.22);
+  }
+  .ministry-card:hover p,
+  .ministry-card:focus-within p{
+    color: #00A88A;
+  }
+  html.dark .ministry-card{
+    background: rgba(255,255,255,.06);
+    border-color: rgba(255,255,255,.12);
+    color: #fff;
+  }
+  html.dark .ministry-card p{ color: #fff; }
+  html.dark .ministry-card:hover,
+  html.dark .ministry-card:focus-within{
+    border-color: var(--teal);
+    background: rgba(0,255,207,.06);
+    box-shadow: 0 0 0 1px rgba(0,255,207,.18), 0 12px 28px -10px rgba(0,255,207,.22);
+  }
+  html.dark .ministry-card:hover p,
+  html.dark .ministry-card:focus-within p{
+    color: var(--lime);
+  }
+
+  /* =========================================================
+     GLOW CARDS — Vision/Mission/Purpose, Branches, Why Join
+     ========================================================= */
+  .vmp-card,
+  .glow-card{
+    position: relative;
+    overflow: visible; /* allow glow to show outside */
+    border: 1.5px solid rgba(4,22,25,.08);
+    background: #FFFFFF;
+    transition:
+      border-color .35s ease,
+      box-shadow .35s ease,
+      transform .35s ease,
+      background-color .35s ease;
+  }
+  .vmp-card:hover,
+  .vmp-card:focus-within,
+  .glow-card:hover,
+  .glow-card:focus-within{
+    border-color: rgba(0,255,207,.55);
+    box-shadow:
+      0 0 0 1px rgba(0,255,207,.35),
+      0 0 24px 4px rgba(0,255,207,.22),
+      0 0 48px 8px rgba(153,255,0,.12),
+      0 16px 36px -12px rgba(4,22,25,.12);
+    transform: translateY(-6px);
+  }
+  html.dark .vmp-card,
+  html.dark .glow-card{
+    border-color: rgba(255,255,255,.10);
+    background: #0A2A2F;
+  }
+  html.dark .vmp-card:hover,
+  html.dark .vmp-card:focus-within,
+  html.dark .glow-card:hover,
+  html.dark .glow-card:focus-within{
+    border-color: rgba(0,255,207,.5);
+    box-shadow:
+      0 0 0 1px rgba(0,255,207,.3),
+      0 0 28px 6px rgba(0,255,207,.2),
+      0 0 56px 10px rgba(153,255,0,.1),
+      0 16px 36px -12px rgba(0,0,0,.45);
+  }
+
+  /* =========================================================
+     COPY BUTTONS — lift on hover (Online Giving)
+     ========================================================= */
+  .copy-btn{
+    color: #111111 !important;
+    border-color: #EEEEEE !important;
+    background: rgba(0,0,0,.04);
+    transition:
+      background-color .2s ease,
+      color .2s ease,
+      border-color .2s ease,
+      transform .2s ease,
+      box-shadow .2s ease;
+  }
+  .copy-btn:hover{
+    background: var(--teal) !important;
+    color: #041619 !important;
+    border-color: var(--teal) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px -6px rgba(0,201,163,.45);
+  }
+  .copy-btn:active{ transform: translateY(0); box-shadow: none; }
+  html.dark .copy-btn{
+    color: #FFFFFF !important;
+    border-color: rgba(255,255,255,.25) !important;
+    background: rgba(255,255,255,.06);
+  }
+  html.dark .copy-btn:hover{
+    background: var(--teal) !important;
+    color: #041619 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px -6px rgba(0,255,207,.4);
+  }
+
+  /* =========================================================
+     SERMON PAGINATION
+     ========================================================= */
+  .sermon-page-btn{
+    min-width:38px; height:38px; border-radius:9999px; font-size:.8rem; font-weight:600;
+    display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid #EEEEEE; color:#111111; background:#FFFFFF;
+    transition: all .2s ease;
+  }
+  html.dark .sermon-page-btn{ background:#141414; color:#FFFFFF; border-color:rgba(255,255,255,.15); }
+  .sermon-page-btn:hover:not(:disabled){ border-color:var(--teal); color:var(--teal); }
+  .sermon-page-btn.active{ background:var(--teal); border-color:var(--teal); color:#041619; }
+  .sermon-page-btn:disabled{ opacity:.35; cursor:not-allowed; }
+
+  .sermon-perpage-select{
+    border:1px solid #EEEEEE; color:#111111; background:#FFFFFF;
+    border-radius:9999px; padding:.35rem .75rem; font-size:.8rem; font-weight:600;
+  }
+  html.dark .sermon-perpage-select{ background:#141414; color:#FFFFFF; border-color:rgba(255,255,255,.15); }
+
+  /* =========================================================
+     GIVING GRID — center when 1 card, animate shift as more arrive
+     ========================================================= */
+  #givingGrid{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+    transition: all .4s ease;
+  }
+  #givingGrid .giving-card{
+    flex: 0 0 100%;
+    max-width: 28rem;
+    transition: transform .4s ease, opacity .4s ease;
+  }
+  @media (min-width:768px){
+    #givingGrid .giving-card{ flex: 0 0 calc(50% - .75rem); max-width: none; }
+  }
+  @media (min-width:1024px){
+    #givingGrid .giving-card{ flex: 0 0 calc(33.333% - 1rem); }
+  }
+  /* When exactly one card, keep it truly centered */
+  #givingGrid.single-card{ justify-content: center; }
+  #givingGrid.single-card .giving-card{ flex: 0 0 100%; max-width: 28rem; }
+
+  /* ---------- Weekly Services Slide ---------- */
+  .service-chip{
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .35rem 1rem .35rem .8rem;
+    border-radius: 9999px;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    background: rgba(0,255,207,.12);
+    border: 1px solid rgba(0,255,207,.25);
+    color: var(--teal-light);
+    white-space: nowrap;
+  }
+  .service-chip .dot{
+    width: 6px; height: 6px;
+    border-radius: 9999px;
+    background: var(--lime);
+    flex-shrink: 0;
+  }
+  .service-card-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: .75rem;
+  }
+  .service-card{
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: .9rem;
+    padding: .85rem 1rem;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: border-color .3s ease, background-color .3s ease, transform .3s ease;
+  }
+  .service-card:hover{
+    border-color: var(--teal);
+    background: rgba(0,255,207,.08);
+    transform: translateY(-3px);
+  }
+  .service-card .service-day{
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--lime);
+    margin-bottom: .15rem;
+  }
+  .service-card .service-name{
+    font-size: .85rem;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .service-card .service-note{
+    font-size: .68rem;
+    color: rgba(255,255,255,.55);
+    margin-top: .15rem;
+  }
+  .service-card.highlight{
+    border-color: rgba(153,255,0,.35);
+    background: rgba(153,255,0,.06);
+  }
+  .service-card.highlight .service-day{ color: var(--lime); }
+
+  /* ---------- Print ---------- */
+  @media print{
+    #navbar,#mobileMenu,#scrollProgress,#backToTop,#floatingContact,#cookieBanner,
+    #searchOverlay,#pageLoader,#toastHost,.no-print,#graceCardModal,#allSermonsModal,
+    #eventRegModal,#confirmModal,#page404,#hero,.hero-floats{ display:none !important; }
+    body{ background:#fff !important; color:#000 !important; }
+    a[href]::after{ content:" (" attr(href) ")"; font-size:.75em; color:#555; }
+    .arch-card, section, article{ break-inside:avoid; }
+    .reveal{ opacity:1 !important; transform:none !important; }
+    #navbar{ position:static !important; }
+    img{ max-width:100% !important; }
+  }
+
+  /* Gallery page */
+  .gallery-hero{
+    background: linear-gradient(135deg, #041619 0%, #0A2A2F 55%, #062025 100%);
+    position:relative; overflow:hidden;
+  }
+  .gallery-hero::after{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(0,255,207,.12), transparent 50%),
+      radial-gradient(ellipse at 10% 90%, rgba(153,255,0,.08), transparent 45%);
+    pointer-events:none;
+  }
+  .gallery-tab{
+    padding:.45rem 1.1rem; border-radius:9999px; font-size:.8rem; font-weight:600;
+    border:1px solid var(--border); color:var(--text-muted); background:transparent;
+    transition: all .2s ease;
+  }
+  .gallery-tab:hover{ border-color:var(--teal); color:var(--teal); }
+  .gallery-tab.active{ background:var(--teal); border-color:var(--teal); color:#041619; }
+  .album-card{
+    position:relative; border-radius:1rem; overflow:hidden; aspect-ratio:4/3;
+    background:#0A2A2F; cursor:pointer;
+  }
+  .album-card img, .album-card video{
+    width:100%; height:100%; object-fit:cover;
+    transition: transform .55s ease, filter .4s ease;
+  }
+  .album-card:hover img, .album-card:hover video{
+    transform: scale(1.08);
+    filter: brightness(.55);
+  }
+  .album-card .album-meta{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:1.25rem 1rem .9rem;
+    background: linear-gradient(to top, rgba(4,22,25,.92), rgba(4,22,25,.35), transparent);
+    transform: translateY(12px); opacity:0;
+    transition: transform .35s ease, opacity .35s ease;
+  }
+  .album-card:hover .album-meta{ transform: translateY(0); opacity:1; }
+  .news-card{ transition: transform .3s ease, box-shadow .3s ease; }
+  .news-card:hover{ transform: translateY(-4px); }
+  #lightbox{ position:fixed; inset:0; z-index:120; background:rgba(4,22,25,.94);
+    display:none; align-items:center; justify-content:center; flex-direction:column; }
+  #lightbox.open{ display:flex; }
+  #lightbox img, #lightbox video{ max-height:78vh; max-width:92vw; object-fit:contain; border-radius:.75rem; }
+
+</style>
+
+</head>
+<body class="antialiased">
+
+<body class="antialiased">
+
+<a href="index.html" class="skip-link">Skip to content</a>
+
+<div id="pageLoader" aria-hidden="true">
+  <div class="loader-ring"></div>
+  <p class="text-teal/70 text-xs tracking-[0.3em] uppercase">Gracious Word</p>
+</div>
+
+<div id="scrollProgress"></div>
+<div id="toastHost" aria-live="polite"></div>
+
+<!-- ============================== NAV ============================== -->
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16 md:h-20">
+    <a href="index.html" class="flex items-center gap-3 shrink-0">
+      <img src="logo.png" data-site-key="logo_url" alt="Gracious Word Global Mission logo"
+           class="w-9 h-9 rounded-full object-contain p-1" style="background:var(--logo-bg)" />
+      <span class="nav-brand-text font-display font-semibold tracking-wide text-sm sm:text-base">
+        Gracious Word <span class="brand-gradient">Global Mission</span>
+      </span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+      <a href="index.html" class="nav-link" data-section="welcome">Home</a>
+      <a href="sermons.html" class="nav-link" data-section="sermons">Sermons</a>
+      <a href="events.html" class="nav-link" data-section="events">Events</a>
+      <a href="giving.html" class="nav-link" data-section="giving">Giving</a>
+      <a href="branches.html" class="nav-link" data-section="branches">Branches</a>
+      <a href="gallery.html" class="nav-link active" data-section="gallery">Gallery</a>
+      <button id="searchBtn" aria-label="Search the site" class="btn-hover nav-icon-btn">
+        <i data-feather="search" class="w-4 h-4"></i>
+      </button>
+      <button id="darkModeToggle" aria-label="Toggle dark mode" class="btn-hover nav-icon-btn">
+        <i data-feather="moon" class="w-4 h-4"></i>
+      </button>
+      <a href="register.html" class="btn-hover ml-1 bg-teal hover:bg-lime text-[#041619] font-semibold px-5 py-2 rounded-full shadow-md">
+        Register
+      </a>
+    </div>
+
+    <div class="flex items-center gap-4 md:hidden">
+      <button id="searchBtnMobile" aria-label="Search the site" class="btn-hover nav-icon-btn"><i data-feather="search" class="w-6 h-6"></i></button>
+      <button id="darkModeToggleMobile" aria-label="Toggle dark mode" class="btn-hover nav-icon-btn"><i data-feather="moon" class="w-6 h-6"></i></button>
+      <button id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu" class="btn-hover nav-icon-btn">
+        <i data-feather="menu" class="w-7 h-7"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobileMenu" class="md:hidden max-h-0 px-5">
+    <div class="flex flex-col gap-4 py-5 font-medium">
+      <a href="index.html" class="mobile-link nav-link" data-section="welcome">Home</a>
+      <a href="sermons.html" class="mobile-link nav-link" data-section="sermons">Sermons</a>
+      <a href="events.html" class="mobile-link nav-link" data-section="events">Events</a>
+      <a href="giving.html" class="mobile-link nav-link" data-section="giving">Giving</a>
+      <a href="branches.html" class="mobile-link nav-link" data-section="branches">Branches</a>
+      <a href="gallery.html" class="mobile-link nav-link active" data-section="gallery">Gallery</a>
+      <a href="index.html#faq" class="mobile-link nav-link" data-section="faq">FAQ</a>
+      <a href="register.html" class="mobile-link text-teal font-semibold">Register Now →</a>
+    </div>
+  </div>
+</nav>
+
+
+
+<!-- SEARCH (minimal host if missing) -->
+<div id="searchOverlay" class="hidden"></div>
+<div id="toastHost" aria-live="polite"></div>
+<div id="scrollProgress"></div>
+
+<main id="main" class="pt-16 md:pt-20">
+  <!-- Gallery hero -->
+  <section class="gallery-hero text-white px-5 sm:px-8 py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto relative z-10">
+      <p class="text-teal text-xs font-bold tracking-[0.2em] uppercase mb-3">Gallery</p>
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <h1 class="font-display font-bold text-4xl sm:text-5xl leading-tight max-w-xl">
+          Inside <span class="brand-gradient">Gracious Word</span>
+        </h1>
+        <p class="text-white/70 text-sm sm:text-base max-w-md leading-relaxed">
+          Moments of worship, service highlights, videos and church news — a living record of what God is doing among us.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-5 sm:px-8 py-10 sm:py-14">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div class="flex flex-wrap gap-2" id="galleryTabs" role="tablist">
+          <button type="button" class="gallery-tab active" data-filter="all">All</button>
+          <button type="button" class="gallery-tab" data-filter="photos">Photos</button>
+          <button type="button" class="gallery-tab" data-filter="videos">Videos</button>
+          <button type="button" class="gallery-tab" data-filter="news">News</button>
+        </div>
+        <p id="galleryCount" class="text-xs text-ink/50">—</p>
+      </div>
+
+      <div id="albumGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+      <div id="newsGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6 mt-2"></div>
+      <p id="galleryEmpty" class="hidden text-center text-sm text-ink/50 italic py-16">Nothing published here yet. Check back soon.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Lightbox -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer">
+  <button type="button" id="lbClose" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-teal hover:text-royal text-white flex items-center justify-center" aria-label="Close">
+    <i data-feather="x" class="w-6 h-6"></i>
+  </button>
+  <button type="button" id="lbPrev" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-teal hover:text-royal text-white flex items-center justify-center" aria-label="Previous">
+    <i data-feather="chevron-left" class="w-6 h-6"></i>
+  </button>
+  <button type="button" id="lbNext" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-teal hover:text-royal text-white flex items-center justify-center" aria-label="Next">
+    <i data-feather="chevron-right" class="w-6 h-6"></i>
+  </button>
+  <div id="lbStage" class="px-4"></div>
+  <p id="lbCaption" class="mt-4 text-white/70 text-sm text-center max-w-xl px-6"></p>
+  <p id="lbCounter" class="mt-1 text-white/40 text-xs"></p>
+</div>
+
+<!-- News article modal -->
+<div id="newsModal" class="fixed inset-0 z-[110] hidden">
+  <div id="newsBackdrop" class="absolute inset-0 bg-royal-deep/90 backdrop-blur-sm"></div>
+  <div class="relative z-10 h-full overflow-y-auto">
+    <div class="max-w-3xl mx-auto px-5 py-10 sm:py-16">
+      <button type="button" id="newsClose" class="btn-hover mb-6 inline-flex items-center gap-2 text-white/80 hover:text-lime text-sm font-medium">
+        <i data-feather="arrow-left" class="w-4 h-4"></i> Back to gallery
+      </button>
+      <article class="bg-white dark:bg-[#0A2A2F] rounded-2xl overflow-hidden shadow-2xl">
+        <div id="newsCoverWrap" class="hidden w-full aspect-[21/9] bg-lavender overflow-hidden">
+          <img id="newsCover" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6 sm:p-10">
+          <p id="newsDate" class="text-xs font-semibold uppercase tracking-wide text-teal"></p>
+          <h1 id="newsTitle" class="mt-2 font-display font-bold text-2xl sm:text-3xl text-royal-deep dark:text-white"></h1>
+          <div id="newsBody" class="mt-6 prose prose-sm sm:prose max-w-none text-ink/80 dark:text-white/80 leading-relaxed space-y-3"></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="bg-royal-deep text-white/80 pt-16 pb-8 px-5 sm:px-8">
+  <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <div class="flex items-center gap-3">
+        <img src="logo.png" data-site-key="logo_url" alt="Gracious Word Global Mission logo" class="w-9 h-9 rounded-full object-contain p-1 bg-[rgba(75,29,143,0.28)]" />
+        <span class="text-white font-display font-semibold">Gracious Word <span class="brand-gradient">Global Mission</span></span>
+      </div>
+      <p class="mt-4 text-sm italic text-white/60">"...bringing the God‑life to men"</p>
+    </div>
+
+    <div>
+      <h4 class="text-lime font-display font-semibold mb-4">Quick Links</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="index.html" class="hover:text-lime transition-colors">Home</a></li>
+        <li><a href="register.html" class="hover:text-lime transition-colors">Register</a></li>
+        <li><a href="index.html#vision" class="hover:text-lime transition-colors">Vision</a></li>
+        <li><a href="index.html#ministries" class="hover:text-lime transition-colors">Ministries</a></li>
+        <li><a href="branches.html" class="hover:text-lime transition-colors">Branches</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-lime font-display font-semibold mb-4">Contact</h4>
+      <ul class="space-y-2 text-sm">
+        <li class="flex items-center gap-2"><i data-feather="mail" class="w-4 h-4"></i>
+          <a href="mailto:graciousword78@gmail.com" class="hover:text-teal transition-colors">graciousword78@gmail.com</a></li>
+        <li class="flex items-center gap-2"><i data-feather="phone" class="w-4 h-4"></i> 09112599268</li>
+        <li class="flex items-center gap-2"><i data-feather="phone" class="w-4 h-4"></i> 07039020047</li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-lime font-display font-semibold mb-4">Follow Us</h4>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://www.facebook.com/share/18z5KfA6bh/?mibextid=wwXIfr" aria-label="Facebook" class="btn-hover w-9 h-9 rounded-full bg-white/10 hover:bg-teal hover:text-royal flex items-center justify-center"><i data-feather="facebook" class="w-4 h-4"></i></a>
+        <a href="https://www.instagram.com/thegeorgewealth?igsh=MTQwdDhyeDFzMTg1aw%3D%3D&utm_source=qr" aria-label="Instagram" class="btn-hover w-9 h-9 rounded-full bg-white/10 hover:bg-teal hover:text-royal flex items-center justify-center"><i data-feather="instagram" class="w-4 h-4"></i></a>
+        <a href="#" aria-label="YouTube" class="btn-hover w-9 h-9 rounded-full bg-white/10 hover:bg-teal hover:text-royal flex items-center justify-center"><i data-feather="youtube" class="w-4 h-4"></i></a>
+        <a href="https://www.tiktok.com/@graciousword_uyo?_r=1&_t=ZS-98PVv4vvikq" aria-label="TikTok" class="btn-hover w-9 h-9 rounded-full bg-white/10 hover:bg-teal hover:text-royal flex items-center justify-center"><i data-feather="music" class="w-4 h-4"></i></a>
+        <a id="footerTelegramLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="btn-hover w-9 h-9 rounded-full bg-white/10 hover:bg-teal hover:text-royal flex items-center justify-center"><i data-feather="send" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ray-divider max-w-6xl mx-auto mt-12"></div>
+  <p class="text-center text-xs text-white/50 mt-6" id="copyrightText"></p>
+</footer>
+
+<button id="backToTop" aria-label="Back to top"><i data-feather="arrow-up" class="w-5 h-5"></i></button>
+
+<div id="floatingContact">
+  <div id="contactPanel">
+    <p class="font-display font-semibold text-royal-deep dark:text-[#EAFBF7] mb-3 text-sm">Get in touch</p>
+    <div class="space-y-2 text-sm">
+      <a href="mailto:graciousword78@gmail.com" class="flex items-center gap-2 text-ink/80 dark:text-[#CFE7E3] hover:text-teal transition-colors"><i data-feather="mail" class="w-4 h-4"></i> Email us</a>
+      <a href="tel:+2349112599268" class="flex items-center gap-2 text-ink/80 dark:text-[#CFE7E3] hover:text-teal transition-colors"><i data-feather="phone" class="w-4 h-4"></i> Call us</a>
+      <a id="contactTelegramLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-ink/80 dark:text-[#CFE7E3] hover:text-teal transition-colors"><i data-feather="send" class="w-4 h-4"></i> Telegram</a>
+    </div>
+  </div>
+  <button id="contactToggleBtn" aria-label="Contact us" class="btn-hover w-14 h-14 rounded-full bg-teal hover:bg-lime text-[#041619] flex items-center justify-center shadow-xl">
+    <i data-feather="message-circle" class="w-6 h-6"></i>
+  </button>
+</div>
+
+<div id="cookieBanner" class="bg-royal-deep text-white/90 px-5 py-4 sm:px-8 flex flex-col sm:flex-row items-center gap-3 justify-between">
+  <p class="text-sm text-center sm:text-left">We use minimal cookies to remember your preferences (like dark mode). No tracking, no third-party ads.</p>
+  <button id="cookieAcceptBtn" class="btn-hover shrink-0 bg-teal hover:bg-lime text-[#041619] font-semibold px-5 py-2 rounded-full text-sm">Got it</button>
+</div>
+
+<div id="confirmModal" class="fixed inset-0 z-[110] hidden">
+  <div class="absolute inset-0 bg-royal-deep/90 backdrop-blur-sm"></div>
+  <div class="relative z-10 h-full w-full flex items-center justify-center p-5">
+    <div class="bg-white dark:bg-[#10191c] rounded-2xl max-w-sm w-full p-6 text-center">
+      <p id="confirmModalMessage" class="text-royal-deep dark:text-[#EAFBF7] font-medium">Are you sure?</p>
+      <div class="mt-5 flex gap-3">
+        <button id="confirmModalCancel" class="btn-hover flex-1 border border-royal/20 dark:border-white/20 rounded-full py-2 font-medium text-royal-deep dark:text-[#EAFBF7]">Cancel</button>
+        <button id="confirmModalConfirm" class="btn-hover flex-1 bg-red-600 hover:bg-red-700 text-white rounded-full py-2 font-medium">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+<script>
+const GWGM_CONFIG = {
+  supabaseUrl: 'https://osrzaimxlcsvoitxvuya.supabase.co',
+  supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zcnphaW14bGNzdm9pdHh2dXlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3NTA2ODEsImV4cCI6MjEwMTMyNjY4MX0.Q3NF1s1IMPMU2Lo0pD30ZZs-Y40iwwVUKBALwNHBywo',
+  telegramGroupUrl: 'https://t.me/YOUR_TELEGRAM_GROUP',
+};
+let gwgmClient = null;
+if (GWGM_CONFIG.supabaseUrl && !String(GWGM_CONFIG.supabaseUrl).includes('YOUR_') && window.supabase) {
+  gwgmClient = window.supabase.createClient(GWGM_CONFIG.supabaseUrl, GWGM_CONFIG.supabaseKey);
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function fmtDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso.includes('T') ? iso : iso + 'T00:00:00');
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
+}
+
+let albums = [];
+let newsList = [];
+let filter = 'all';
+let lbItems = [];
+let lbIndex = 0;
+
+async function loadGallery() {
+  if (!gwgmClient) {
+    document.getElementById('galleryEmpty').classList.remove('hidden');
+    return;
+  }
+  const [albRes, newsRes] = await Promise.all([
+    gwgmClient.from('gallery_albums').select('*, gallery_media(id, media_type, url, caption, sort_order)').eq('is_published', true).order('sort_order', { ascending: true }).order('service_date', { ascending: false }),
+    gwgmClient.from('news_posts').select('id, title, slug, excerpt, cover_url, body_html, published_at, status').eq('status', 'published').order('published_at', { ascending: false })
+  ]);
+  if (albRes.error) console.error(albRes.error);
+  if (newsRes.error) console.error(newsRes.error);
+  albums = (albRes.data || []).map(a => ({
+    ...a,
+    gallery_media: (a.gallery_media || []).slice().sort((x,y) => (x.sort_order||0)-(y.sort_order||0))
+  }));
+  newsList = newsRes.data || [];
+  render();
+}
+
+function render() {
+  const albumGrid = document.getElementById('albumGrid');
+  const newsGrid = document.getElementById('newsGrid');
+  const empty = document.getElementById('galleryEmpty');
+  const countEl = document.getElementById('galleryCount');
+
+  const showNews = filter === 'all' || filter === 'news';
+  const showAlbums = filter !== 'news';
+  let albumFiltered = albums;
+  if (filter === 'photos') albumFiltered = albums.filter(a => a.category === 'photos' || a.category === 'mixed');
+  if (filter === 'videos') albumFiltered = albums.filter(a => a.category === 'videos' || a.category === 'mixed');
+
+  albumGrid.classList.toggle('hidden', !showAlbums);
+  newsGrid.classList.toggle('hidden', !showNews || filter === 'photos' || filter === 'videos');
+
+  if (showAlbums) {
+    albumGrid.innerHTML = albumFiltered.map(a => {
+      const cover = a.cover_url || (a.gallery_media && a.gallery_media[0] && a.gallery_media[0].url) || '';
+      const n = (a.gallery_media || []).length;
+      const isVid = a.category === 'videos';
+      return `
+        <button type="button" class="album-card group text-left" data-album-id="${esc(a.id)}">
+          ${cover ? (isVid && cover.match(/\.(mp4|webm)/i)
+            ? `<video src="${esc(cover)}" muted playsinline preload="metadata"></video>`
+            : `<img src="${esc(cover)}" alt="${esc(a.title)}" loading="lazy" />`)
+            : `<div class="w-full h-full flex items-center justify-center text-white/30 text-sm">No cover</div>`}
+          <div class="album-meta">
+            <p class="text-white font-display font-semibold text-base leading-snug">${esc(a.title)}</p>
+            <p class="text-white/65 text-xs mt-1">${esc(fmtDate(a.service_date))}${n ? ' · ' + n + ' item' + (n===1?'':'s') : ''}</p>
+            ${a.summary ? `<p class="text-white/80 text-xs mt-2 line-clamp-2">${esc(a.summary)}</p>` : ''}
+          </div>
+        </button>`;
+    }).join('');
+  }
+
+  if (showNews && (filter === 'all' || filter === 'news')) {
+    newsGrid.classList.remove('hidden');
+    newsGrid.innerHTML = newsList.map(n => `
+      <article class="news-card arch-card bg-white dark:bg-[#0A2A2F] border border-royal/5 dark:border-white/10 shadow-md overflow-hidden cursor-pointer" data-news-id="${esc(n.id)}">
+        ${n.cover_url ? `<div class="aspect-[16/9] overflow-hidden"><img src="${esc(n.cover_url)}" alt="${esc(n.title)}" class="w-full h-full object-cover" loading="lazy" /></div>` : ''}
+        <div class="p-5">
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-teal">${esc(fmtDate(n.published_at))}</p>
+          <h2 class="mt-1 font-display font-semibold text-lg text-royal-deep dark:text-white">${esc(n.title)}</h2>
+          ${n.excerpt ? `<p class="mt-2 text-sm text-ink/60 dark:text-white/55 line-clamp-3">${esc(n.excerpt)}</p>` : ''}
+          <span class="mt-3 inline-flex text-xs font-semibold text-teal">Read more →</span>
+        </div>
+      </article>
+    `).join('');
+  } else if (filter === 'photos' || filter === 'videos') {
+    newsGrid.classList.add('hidden');
+  }
+
+  const total = (showAlbums ? albumFiltered.length : 0) + ((filter === 'all' || filter === 'news') ? newsList.length : 0);
+  countEl.textContent = total ? `${total} item${total===1?'':'s'}` : '';
+  empty.classList.toggle('hidden', total > 0);
+  if (window.feather) feather.replace();
+}
+
+document.getElementById('galleryTabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-filter]');
+  if (!btn) return;
+  filter = btn.dataset.filter;
+  document.querySelectorAll('.gallery-tab').forEach(t => t.classList.toggle('active', t === btn));
+  render();
+});
+
+document.getElementById('albumGrid').addEventListener('click', async (e) => {
+  const card = e.target.closest('[data-album-id]');
+  if (!card) return;
+  const album = albums.find(a => a.id === card.dataset.albumId);
+  if (!album) return;
+  lbItems = (album.gallery_media || []).length
+    ? album.gallery_media
+    : (album.cover_url ? [{ url: album.cover_url, media_type: 'image', caption: album.title }] : []);
+  if (!lbItems.length) return;
+  lbIndex = 0;
+  openLightbox();
+});
+
+function openLightbox() {
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  paintLb();
+  if (window.feather) feather.replace();
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+  document.getElementById('lbStage').innerHTML = '';
+}
+function paintLb() {
+  const item = lbItems[lbIndex];
+  if (!item) return;
+  const stage = document.getElementById('lbStage');
+  if (item.media_type === 'video' || /\.(mp4|webm|ogg)(\?|$)/i.test(item.url || '')) {
+    stage.innerHTML = `<video src="${esc(item.url)}" controls autoplay class="max-h-[78vh] max-w-[92vw] rounded-xl"></video>`;
+  } else {
+    stage.innerHTML = `<img src="${esc(item.url)}" alt="${esc(item.caption || '')}" />`;
+  }
+  document.getElementById('lbCaption').textContent = item.caption || '';
+  document.getElementById('lbCounter').textContent = `${lbIndex + 1} / ${lbItems.length}`;
+}
+document.getElementById('lbClose').onclick = closeLightbox;
+document.getElementById('lbPrev').onclick = () => { lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length; paintLb(); };
+document.getElementById('lbNext').onclick = () => { lbIndex = (lbIndex + 1) % lbItems.length; paintLb(); };
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
+  if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
+});
+
+document.getElementById('newsGrid').addEventListener('click', (e) => {
+  const card = e.target.closest('[data-news-id]');
+  if (!card) return;
+  const n = newsList.find(x => x.id === card.dataset.newsId);
+  if (!n) return;
+  document.getElementById('newsTitle').textContent = n.title || '';
+  document.getElementById('newsDate').textContent = fmtDate(n.published_at);
+  document.getElementById('newsBody').innerHTML = n.body_html || '';
+  const cover = document.getElementById('newsCover');
+  const wrap = document.getElementById('newsCoverWrap');
+  if (n.cover_url) { cover.src = n.cover_url; cover.alt = n.title || ''; wrap.classList.remove('hidden'); }
+  else { wrap.classList.add('hidden'); cover.src = ''; }
+  document.getElementById('newsModal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  if (window.feather) feather.replace();
+});
+function closeNews() {
+  document.getElementById('newsModal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+document.getElementById('newsClose').onclick = closeNews;
+document.getElementById('newsBackdrop').onclick = closeNews;
+
+// Theme
+(function() {
+  const stored = localStorage.getItem('gwgm_dark_mode');
+  const prefers = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const dark = stored !== null ? stored === 'true' : prefers;
+  document.documentElement.classList.toggle('dark', dark);
+})();
+document.getElementById('darkModeToggle')?.addEventListener('click', () => {
+  const next = !document.documentElement.classList.contains('dark');
+  document.documentElement.classList.toggle('dark', next);
+  localStorage.setItem('gwgm_dark_mode', String(next));
+});
+document.getElementById('darkModeToggleMobile')?.addEventListener('click', () => {
+  document.getElementById('darkModeToggle')?.click();
+});
+document.getElementById('menuBtn')?.addEventListener('click', () => {
+  const m = document.getElementById('mobileMenu');
+  if (!m) return;
+  const open = m.style.maxHeight && m.style.maxHeight !== '0px';
+  m.style.maxHeight = open ? '0px' : m.scrollHeight + 'px';
+});
+
+if (window.feather) feather.replace();
+loadGallery();
+</script>
+</body>
+</html>
