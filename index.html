@@ -939,6 +939,120 @@
     font-weight: 600;
   }
 
+
+  /* Half-circle vision media (Ancilla-style) */
+  .vmp-media-frame{
+    border-radius: 9999px 9999px 1.25rem 1.25rem / 55% 55% 1.25rem 1.25rem;
+    aspect-ratio: 1 / 1.05;
+    max-height: min(72vh, 560px);
+  }
+  @media (max-width: 640px){
+    .vmp-media-frame{ border-radius: 9999px 9999px 1rem 1rem / 48% 48% 1rem 1rem; }
+  }
+  .vmp-quote-mark{
+    position:absolute; left:1.25rem; bottom:5.5rem; z-index:3;
+    color:rgba(255,255,255,.85); font-size:1.75rem; font-weight:700;
+    text-shadow:0 4px 16px rgba(0,0,0,.35);
+  }
+
+  /* Service-style cards (Why join / Ministries) */
+  .svc-card{
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 12px 36px -18px rgba(4,22,25,.18);
+    transition: transform .35s ease, box-shadow .35s ease, border-color .3s ease;
+  }
+  .svc-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 22px 48px -16px rgba(4,22,25,.28);
+    border-color: rgba(0,255,207,.35);
+  }
+  .svc-card-media{
+    position: relative;
+    aspect-ratio: 16/11;
+    overflow: hidden;
+    background: #0A2A2F;
+  }
+  .svc-card-media img{
+    width:100%; height:100%; object-fit:cover;
+    transition: transform .55s ease;
+  }
+  .svc-card:hover .svc-card-media img{ transform: scale(1.08); }
+  .svc-card-num{
+    position:absolute; top:.75rem; left:.75rem;
+    background:rgba(255,255,255,.92); color:#041619;
+    font-size:.7rem; font-weight:700;
+    padding:.3rem .55rem; border-radius:.5rem;
+  }
+  .svc-card-body{ padding:1.15rem 1.2rem 1.35rem; }
+  .svc-card-body h3{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:700; font-size:1.05rem;
+    color: var(--text);
+  }
+  .svc-card-body p{
+    margin-top:.45rem; font-size:.875rem;
+    color: var(--text-muted); line-height:1.55;
+  }
+
+  /* Grace card split layout */
+  .grace-split{
+    display:grid; gap:2rem; align-items:center;
+  }
+  @media (min-width: 900px){
+    .grace-split{ grid-template-columns: 1fr 1.05fr; gap:3rem; }
+  }
+  .grace-stack{ display:flex; flex-direction:column; gap:1rem; }
+
+  /* Welcome + pastors split */
+  .welcome-split{
+    display:grid; gap:2.5rem; align-items:start;
+  }
+  @media (min-width: 960px){
+    .welcome-split{ grid-template-columns: minmax(0,.95fr) minmax(0,1.15fr); gap:3rem; }
+  }
+  #pastorsGrid.pastors-stack{
+    display:flex; flex-direction:column; gap:1.25rem;
+    max-width: none; margin:0;
+  }
+  #pastorsGrid.pastors-stack > *{ width:100%; }
+
+  /* Family CTA split */
+  .family-split{
+    display:grid; gap:2rem; align-items:center;
+  }
+  @media (min-width: 900px){
+    .family-split{ grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap:3rem; }
+  }
+  .family-photo{
+    border-radius: 1.25rem;
+    overflow:hidden;
+    aspect-ratio: 4/3;
+    box-shadow: 0 24px 50px -20px rgba(0,0,0,.45);
+  }
+  .family-photo img{
+    width:100%; height:100%; object-fit:cover;
+    transition: transform .55s ease;
+  }
+  .family-photo:hover img{ transform: scale(1.08); }
+
+  /* Footer image zoom */
+  .footer-photo-wrap{ overflow:hidden; }
+  .footer-photo-wrap img{
+    transition: transform .6s ease;
+  }
+  .footer-photo-wrap:hover img{ transform: scale(1.08); }
+
+  /* Stronger section fade-in */
+  .reveal{
+    opacity:0;
+    transform: translateY(28px);
+    transition: opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal.is-visible{ opacity:1; transform:none; }
+
 </style>
 </head>
 
@@ -1050,48 +1164,50 @@
 
 <!-- ============================== GRACE CARD ============================== -->
 <section id="grace-card" class="py-16 sm:py-24 px-5 sm:px-8 bg-lavender dark:bg-[#071012]">
-  <div class="max-w-3xl mx-auto text-center reveal">
-    <h2 class="font-display font-bold text-2xl sm:text-3xl text-royal-deep dark:text-[#EAFBF7] heading-flourish">Today's Grace Card</h2>
-    <p class="mt-4 text-ink/70 text-sm sm:text-base max-w-xl mx-auto">A fresh word of grace, updated daily. Tap the card for a closer look.</p>
-  </div>
-
-  <div class="max-w-sm mx-auto mt-8 flex items-center justify-center gap-2" role="tablist" aria-label="Grace Card type">
-    <button type="button" id="graceCardTabMain" role="tab" aria-selected="true"
-      class="grace-tab btn-hover px-5 py-2 rounded-full text-sm font-semibold bg-teal text-[#041619]">Main Card</button>
-    <button type="button" id="graceCardTabKids" role="tab" aria-selected="false"
-      class="grace-tab btn-hover px-5 py-2 rounded-full text-sm font-semibold bg-white/40 text-royal-deep dark:bg-white/10 dark:text-[#EAFBF7] border border-royal/10 dark:border-white/15">Kids Card</button>
-  </div>
-
-  <div class="max-w-sm mx-auto mt-6">
-    <button id="graceCardTrigger" type="button" aria-haspopup="dialog" aria-controls="graceCardModal"
-      class="reveal group w-full text-left arch-card bg-white dark:bg-[#10191c] shadow-xl lift-hover border border-royal/5 dark:border-white/10 disabled:opacity-60 disabled:cursor-not-allowed"
-      disabled>
-      <div class="absolute top-4 right-4 z-10 bg-royal-deep/85 backdrop-blur text-lime text-[11px] font-semibold tracking-wide px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-md">
-        <span class="w-1.5 h-1.5 rounded-full bg-crimson gc-live-dot"></span>
-        <span id="graceCardCountdownText">Loading…</span>
+  <div class="max-w-6xl mx-auto grace-split">
+    <div class="reveal">
+      <p class="text-teal text-xs font-bold tracking-[0.2em] uppercase mb-3">Daily encouragement</p>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-royal-deep dark:text-[#EAFBF7]">Today's Grace Card</h2>
+      <p class="mt-4 text-ink/70 text-sm sm:text-base leading-relaxed max-w-md">
+        A fresh word of grace for the family — updated daily. Switch between the main card and the kids card, then tap to view full screen.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-2" role="tablist" aria-label="Grace Card type">
+        <button type="button" id="graceCardTabMain" role="tab" aria-selected="true"
+          class="grace-tab btn-hover px-5 py-2 rounded-full text-sm font-semibold bg-teal text-[#041619]">Main Card</button>
+        <button type="button" id="graceCardTabKids" role="tab" aria-selected="false"
+          class="grace-tab btn-hover px-5 py-2 rounded-full text-sm font-semibold bg-white/40 text-royal-deep dark:bg-white/10 dark:text-[#EAFBF7] border border-royal/10 dark:border-white/15">Kids Card</button>
       </div>
+      <p id="graceCardEmptyState" class="hidden mt-4 text-sm text-ink/50 italic">
+        No Grace Card has been published yet. Please check back soon.
+      </p>
+    </div>
 
-      <div class="w-full aspect-[4/5] bg-lavender dark:bg-[#071012] flex items-center justify-center overflow-hidden">
-        <img id="graceCardImage" src="" alt="" class="w-full h-full object-cover hidden" decoding="async" />
-        <div id="graceCardSkeleton" class="w-full h-full animate-pulse bg-gradient-to-br from-royal/10 to-teal/10 flex items-center justify-center">
-          <i data-feather="image" class="text-royal/30 w-10 h-10"></i>
+    <div class="grace-stack">
+      <button id="graceCardTrigger" type="button" aria-haspopup="dialog" aria-controls="graceCardModal"
+        class="reveal group w-full text-left arch-card bg-white dark:bg-[#10191c] shadow-xl lift-hover border border-royal/5 dark:border-white/10 disabled:opacity-60 disabled:cursor-not-allowed relative"
+        disabled>
+        <div class="absolute top-4 right-4 z-10 bg-royal-deep/85 backdrop-blur text-lime text-[11px] font-semibold tracking-wide px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-md">
+          <span class="w-1.5 h-1.5 rounded-full bg-crimson gc-live-dot"></span>
+          <span id="graceCardCountdownText">Loading…</span>
         </div>
-      </div>
-
-      <div class="p-6 pt-5">
-        <h3 id="graceCardTitle" class="font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Loading Grace Card…</h3>
-        <p id="graceCardScripture" class="mt-2 text-sm italic text-ink/60 leading-relaxed"></p>
-        <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-teal tracking-wide uppercase">
-          Tap to view full screen <i data-feather="maximize-2" class="w-3.5 h-3.5"></i>
-        </span>
-      </div>
-    </button>
-
-    <p id="graceCardEmptyState" class="hidden mt-4 text-center text-sm text-ink/50 italic">
-      No Grace Card has been published yet. Please check back soon.
-    </p>
+        <div class="w-full aspect-[4/5] max-h-[420px] bg-lavender dark:bg-[#071012] flex items-center justify-center overflow-hidden img-zoom-host">
+          <img id="graceCardImage" src="" alt="" class="w-full h-full object-cover hidden" decoding="async" />
+          <div id="graceCardSkeleton" class="w-full h-full animate-pulse bg-gradient-to-br from-royal/10 to-teal/10 flex items-center justify-center">
+            <i data-feather="image" class="text-royal/30 w-10 h-10"></i>
+          </div>
+        </div>
+        <div class="p-6 pt-5">
+          <h3 id="graceCardTitle" class="font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Loading Grace Card…</h3>
+          <p id="graceCardScripture" class="mt-2 text-sm italic text-ink/60 leading-relaxed"></p>
+          <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-teal tracking-wide uppercase">
+            Tap to view full screen <i data-feather="maximize-2" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+      </button>
+    </div>
   </div>
 </section>
+
 
 <!-- Grace card fullscreen modal -->
 <div id="graceCardModal" role="dialog" aria-modal="true" aria-labelledby="graceCardModalTitle" class="fixed inset-0 z-[100] hidden">
@@ -1112,17 +1228,21 @@
 
 <!-- ============================== WELCOME ============================== -->
 <section id="welcome" class="py-20 sm:py-28 px-5 sm:px-8 bg-cream dark:bg-[#0B1416]">
-  <div class="max-w-4xl mx-auto text-center reveal">
-    <h2 class="font-display font-bold text-3xl sm:text-4xl text-royal-deep dark:text-[#EAFBF7] heading-flourish">Welcome Home</h2>
-    <p class="mt-8 text-base sm:text-lg leading-relaxed text-ink/80">
-      Welcome to Gracious Word Global Mission, a Christ-centred church committed to raising disciples,
-      teaching the Gospel of Grace, and helping people discover and fulfil God's purpose for their lives.
-      Whether you are visiting for the first time or looking for a church family, there is a place for you here.
-    </p>
+  <div class="max-w-6xl mx-auto welcome-split">
+    <div class="reveal">
+      <p class="text-teal text-xs font-bold tracking-[0.2em] uppercase mb-3">Welcome</p>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-royal-deep dark:text-[#EAFBF7]">Welcome Home</h2>
+      <p class="mt-6 text-base sm:text-lg leading-relaxed text-ink/80">
+        Welcome to Gracious Word Global Mission, a Christ-centred church committed to raising disciples,
+        teaching the Gospel of Grace, and helping people discover and fulfil God's purpose for their lives.
+        Whether you are visiting for the first time or looking for a church family, there is a place for you here.
+      </p>
+      <a href="/register" class="btn-hover inline-flex mt-8 bg-teal hover:bg-lime text-[#041619] font-semibold px-7 py-3 rounded-full shadow-md">Join Our Family</a>
+    </div>
+    <div id="pastorsGrid" class="pastors-stack reveal"></div>
   </div>
-
-  <div id="pastorsGrid" class="max-w-5xl mx-auto mt-16 grid sm:grid-cols-2 gap-8 sm:gap-10"></div>
 </section>
+
 
 <!-- ============================== VISION ============================== -->
 <section id="vision" class="vmp-story py-20 sm:py-28 px-5 sm:px-8">
@@ -1133,6 +1253,7 @@
       <div class="vmp-media reveal">
         <div class="vmp-media-frame img-zoom-host">
           <img src="land_image.jpg" data-site-key="land_image_url" alt="Worship and ministry at Gracious Word Global Mission" loading="lazy" decoding="async" />
+          <span class="vmp-quote-mark" aria-hidden="true">“”</span>
         </div>
         <div class="vmp-badge">
           <img src="logo.png" data-site-key="logo_url" alt="" class="w-8 h-8 object-contain" width="32" height="32" />
@@ -1179,46 +1300,143 @@
 </section>
 
 <!-- ============================== WHY JOIN ============================== -->
-<section class="py-20 sm:py-28 px-5 sm:px-8 bg-cream dark:bg-[#0B1416]">
-  <div class="max-w-3xl mx-auto text-center reveal">
-    <h2 class="font-display font-bold text-3xl sm:text-4xl text-royal-deep dark:text-[#EAFBF7] heading-flourish">Why You Should Join Us</h2>
+<section id="why-join" class="py-20 sm:py-28 px-5 sm:px-8 bg-cream dark:bg-[#0B1416]">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+      <div class="reveal max-w-2xl">
+        <p class="text-teal text-xs font-bold tracking-[0.2em] uppercase mb-3">Why join us</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-royal-deep dark:text-[#EAFBF7]">
+          A family shaped by <span class="brand-gradient">grace</span>
+        </h2>
+      </div>
+      <p class="reveal text-ink/60 text-sm max-w-sm lg:text-right">
+        Sound teaching, warm community, and room for every gift to grow in Christ.
+      </p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+
+      <article class="svc-card reveal">
+        <div class="svc-card-media">
+          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-royal to-[#0A2A2F]">
+            <i data-feather="feather" class="w-12 h-12 text-teal"></i>
+          </div>
+          <span class="svc-card-num">01</span>
+        </div>
+        <div class="svc-card-body">
+          <h3>Gospel of Grace</h3>
+          <p>We preach Christ and the finished work of grace — freedom from guilt and power for daily living.</p>
+        </div>
+      </article>
+
+      <article class="svc-card reveal">
+        <div class="svc-card-media">
+          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-royal to-[#0A2A2F]">
+            <i data-feather="book-open" class="w-12 h-12 text-teal"></i>
+          </div>
+          <span class="svc-card-num">02</span>
+        </div>
+        <div class="svc-card-body">
+          <h3>Biblical Teaching</h3>
+          <p>Clear, Spirit-led teaching that roots you in Scripture and builds a durable faith.</p>
+        </div>
+      </article>
+
+      <article class="svc-card reveal">
+        <div class="svc-card-media">
+          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-royal to-[#0A2A2F]">
+            <i data-feather="heart" class="w-12 h-12 text-teal"></i>
+          </div>
+          <span class="svc-card-num">03</span>
+        </div>
+        <div class="svc-card-body">
+          <h3>Loving Community</h3>
+          <p>A church family where people are known, cared for, and walked with through every season.</p>
+        </div>
+      </article>
+
+      <article class="svc-card reveal">
+        <div class="svc-card-media">
+          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-royal to-[#0A2A2F]">
+            <i data-feather="wind" class="w-12 h-12 text-teal"></i>
+          </div>
+          <span class="svc-card-num">04</span>
+        </div>
+        <div class="svc-card-body">
+          <h3>Freedom of Worship</h3>
+          <p>An atmosphere where you can encounter God sincerely — with joy, reverence and authenticity.</p>
+        </div>
+      </article>
+
+      <article class="svc-card reveal">
+        <div class="svc-card-media">
+          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-royal to-[#0A2A2F]">
+            <i data-feather="trending-up" class="w-12 h-12 text-teal"></i>
+          </div>
+          <span class="svc-card-num">05</span>
+        </div>
+        <div class="svc-card-body">
+          <h3>Spiritual Growth</h3>
+          <p>Pathways to mature as a disciple: prayer, service, mentoring and the Word.</p>
+        </div>
+      </article>
+
+      <article class="svc-card reveal">
+        <div class="svc-card-media">
+          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-royal to-[#0A2A2F]">
+            <i data-feather="users" class="w-12 h-12 text-teal"></i>
+          </div>
+          <span class="svc-card-num">06</span>
+        </div>
+        <div class="svc-card-body">
+          <h3>A Place to Belong</h3>
+          <p>From first visit to lifelong family — there is room at the table for you.</p>
+        </div>
+      </article>
+
+    </div>
   </div>
-  <div class="max-w-6xl mx-auto mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-    <div class="reveal glow-card rounded-2xl shadow-md p-7 text-center">
-      <div class="w-12 h-12 mx-auto rounded-full bg-teal-soft flex items-center justify-center"><i data-feather="feather" class="text-teal w-5 h-5"></i></div>
-      <h3 class="mt-5 font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Gospel of Grace</h3>
+</section>
+
+<!-- ============================== FAMILY CTA ============================== -->
+<section id="family-cta" class="py-20 sm:py-28 px-5 sm:px-8 bg-royal-deep text-white">
+  <div class="max-w-6xl mx-auto family-split">
+    <div class="family-photo reveal img-zoom-host">
+      <img src="land_image.jpg" data-site-key="land_image_url" alt="Join the Gracious Word family in worship" loading="lazy" decoding="async" />
     </div>
-    <div class="reveal glow-card rounded-2xl shadow-md p-7 text-center">
-      <div class="w-12 h-12 mx-auto rounded-full bg-teal-soft flex items-center justify-center"><i data-feather="book-open" class="text-teal w-5 h-5"></i></div>
-      <h3 class="mt-5 font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Biblical Teaching</h3>
-    </div>
-    <div class="reveal glow-card rounded-2xl shadow-md p-7 text-center">
-      <div class="w-12 h-12 mx-auto rounded-full bg-teal-soft flex items-center justify-center"><i data-feather="heart" class="text-teal w-5 h-5"></i></div>
-      <h3 class="mt-5 font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Loving Community</h3>
-    </div>
-    <div class="reveal glow-card rounded-2xl shadow-md p-7 text-center">
-      <div class="w-12 h-12 mx-auto rounded-full bg-teal-soft flex items-center justify-center"><i data-feather="wind" class="text-teal w-5 h-5"></i></div>
-      <h3 class="mt-5 font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Freedom of Worship</h3>
-    </div>
-    <div class="reveal glow-card rounded-2xl shadow-md p-7 text-center">
-      <div class="w-12 h-12 mx-auto rounded-full bg-teal-soft flex items-center justify-center"><i data-feather="trending-up" class="text-teal w-5 h-5"></i></div>
-      <h3 class="mt-5 font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Spiritual Growth</h3>
-    </div>
-    <div class="reveal glow-card rounded-2xl shadow-md p-7 text-center">
-      <div class="w-12 h-12 mx-auto rounded-full bg-teal-soft flex items-center justify-center"><i data-feather="users" class="text-teal w-5 h-5"></i></div>
-      <h3 class="mt-5 font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Serving with Purpose</h3>
+    <div class="reveal">
+      <p class="text-teal text-xs font-bold tracking-[0.2em] uppercase mb-3">Membership</p>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">
+        Become part of our <span class="brand-gradient">family</span>
+      </h2>
+      <p class="mt-5 text-white/80 text-base sm:text-lg leading-relaxed">
+        There is a place for you at Gracious Word Global Mission. Join a family committed to Christ,
+        committed to His Word and committed to one another — and receive your digital membership card.
+      </p>
+      <a href="/register" class="btn-hover inline-flex mt-8 bg-teal hover:bg-lime text-[#041619] font-semibold px-9 py-3.5 rounded-full shadow-xl text-base">
+        Register Now
+      </a>
     </div>
   </div>
 </section>
 
 <!-- ============================== MINISTRIES ============================== -->
-<section id="ministries" class="py-20 sm:py-28 px-5 sm:px-8 bg-cream dark:bg-royal-deep">
-  <div class="max-w-3xl mx-auto text-center reveal">
-    <h2 class="font-display font-bold text-3xl sm:text-4xl text-royal-deep dark:text-white heading-flourish">Our Ministries</h2>
-    <p class="mt-4 text-ink/70 dark:text-white/70">There is a place to serve for every gift.</p>
+<section id="ministries" class="py-20 sm:py-28 px-5 sm:px-8 bg-cream dark:bg-[#0B1416]">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+      <div class="reveal max-w-2xl">
+        <p class="text-teal text-xs font-bold tracking-[0.2em] uppercase mb-3">Our ministries</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-royal-deep dark:text-[#EAFBF7]">
+          Serve with your <span class="brand-gradient">gift</span>
+        </h2>
+      </div>
+      <p class="reveal text-ink/60 text-sm max-w-sm lg:text-right">
+        There is a place to serve for every gift — from the platform to the prayer room.
+      </p>
+    </div>
+    <div id="ministriesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6"></div>
   </div>
-  <div id="ministriesGrid" class="max-w-6xl mx-auto mt-14 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6"></div>
 </section>
+
 
 
 <!-- ============================== TEASERS ============================== -->
@@ -1308,19 +1526,7 @@
 </section>
 
 <section id="branches" class="hidden" aria-hidden="true"></section>
-<!-- ============================== CTA ============================== -->
-<section class="relative py-20 sm:py-28 px-5 sm:px-8 bg-gradient-to-br from-royal via-royal-light to-royal-deep text-center overflow-hidden">
-  <div class="absolute inset-0 ray-divider top-0 bottom-auto"></div>
-  <div class="max-w-3xl mx-auto reveal">
-    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Become Part of Our Family</h2>
-    <p class="mt-5 text-white/85 text-base sm:text-lg leading-relaxed">
-      There is a place for you at Gracious Word Global Mission. Join a family committed to Christ,
-      committed to His Word and committed to one another.
-    </p>
-    <a href="register.html" class="btn-hover inline-block mt-9 bg-teal hover:bg-lime text-royal-deep font-semibold px-10 py-4 rounded-full shadow-xl text-lg">Register Now</a>
-  </div>
-  <div class="absolute inset-x-0 bottom-0 ray-divider"></div>
-</section>
+
 
 <!-- ============================== FAQ ============================== -->
 <section id="faq" class="py-20 sm:py-28 px-5 sm:px-8 bg-lavender dark:bg-[#071012]">
@@ -1357,7 +1563,7 @@
 <!-- ============================== SCRIPTURE ============================== -->
 <section class="relative py-28 sm:py-36 px-5 sm:px-8 text-center">
   <div class="absolute inset-0 -z-10">
-    <img src="footer.jpg" data-site-key="footer_image_url" alt="Congregation worshipping at Gracious Word Global Mission" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+    <div class="footer-photo-wrap w-full h-full"><img src="footer.jpg" data-site-key="footer_image_url" alt="Congregation worshipping at Gracious Word Global Mission" class="w-full h-full object-cover" loading="lazy" decoding="async" /></div>
     <div class="absolute inset-0 bg-royal-deep/85"></div>
   </div>
   <div class="max-w-2xl mx-auto reveal">
@@ -2588,15 +2794,16 @@ async function loadPastors() {
   grid.innerHTML = pastors.map(p => {
     const photo = safeUrl(p.photo_url) || localHeadshotFor(p.name);
     return `
-    <div class="reveal arch-card bg-white dark:bg-[#10191c] shadow-xl lift-hover p-8 pt-10 text-center border border-royal/5 dark:border-white/10">
-      <div class="w-28 h-28 mx-auto rounded-full bg-lavender dark:bg-[#071012] border-4 border-teal/40 flex items-center justify-center overflow-hidden">
-        ${photo ? `<div class="img-zoom w-full h-full"><img src="${escapeHtml(photo)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" loading="lazy" /></div>`
-                : `<span class="text-royal/40 dark:text-white/30 text-xs font-medium text-center px-2">Photo coming soon</span>`}
+    <div class="reveal flex gap-4 sm:gap-5 items-center bg-white dark:bg-[#10191c] rounded-2xl shadow-lg border border-royal/5 dark:border-white/10 p-4 sm:p-5">
+      <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-2xl bg-lavender dark:bg-[#071012] overflow-hidden img-zoom">
+        ${photo ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" loading="lazy" />`
+                : `<div class="w-full h-full flex items-center justify-center text-[10px] text-ink/40 px-2 text-center">Photo soon</div>`}
       </div>
-      <h3 class="mt-6 font-display font-semibold text-xl text-royal-deep dark:text-[#EAFBF7]">${escapeHtml(p.name)}</h3>
-      <p class="text-teal text-sm font-medium tracking-wide mt-1">${escapeHtml(p.role || 'Pastor')}</p>
-      ${p.quote ? `<p class="mt-4 italic text-ink/70 dark:text-[#CFE7E3] text-sm leading-relaxed">"${escapeHtml(p.quote)}"</p>` : ''}
-      ${p.updated_at ? `<p class="mt-4 text-[11px] text-ink/40 dark:text-white/35">Last updated ${formatDate(p.updated_at)}</p>` : ''}
+      <div class="min-w-0 text-left">
+        <h3 class="font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">${escapeHtml(p.name)}</h3>
+        <p class="text-teal text-xs font-semibold tracking-wide mt-0.5">${escapeHtml(p.role || 'Pastor')}</p>
+        ${p.quote ? `<p class="mt-2 italic text-ink/65 dark:text-[#CFE7E3] text-sm leading-relaxed line-clamp-3">"${escapeHtml(p.quote)}"</p>` : ''}
+      </div>
     </div>`;
   }).join('');
   observeAllReveals(grid);
@@ -2618,14 +2825,21 @@ const ministries = [
 ];
 
 const ministriesGrid = document.getElementById('ministriesGrid');
-ministries.forEach(m => {
-  const wrap = document.createElement('div');
-  wrap.className = 'reveal ministry-card lift-hover p-6 text-center cursor-default';
+ministries.forEach((m, i) => {
+  const wrap = document.createElement('article');
+  wrap.className = 'svc-card reveal';
+  const num = String(i + 1).padStart(2, '0');
   wrap.innerHTML = `
-    <div class="ministry-icon-wrap w-11 h-11 mx-auto rounded-full bg-teal/20 flex items-center justify-center transition-colors duration-300">
-      <i data-feather="${m.icon}" class="text-[#00C9A3] dark:text-lime w-5 h-5"></i>
+    <div class="svc-card-media">
+      <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-royal to-[#0A2A2F]">
+        <i data-feather="${m.icon}" class="w-12 h-12 text-teal"></i>
+      </div>
+      <span class="svc-card-num">${num}</span>
     </div>
-    <p class="mt-4 font-medium text-sm transition-colors duration-300">${escapeHtml(m.name)}</p>
+    <div class="svc-card-body">
+      <h3>${escapeHtml(m.name)}</h3>
+      <p>Join the ${escapeHtml(m.name)} team and serve the body of Christ with your gift.</p>
+    </div>
   `;
   ministriesGrid.appendChild(wrap);
   observeReveal(wrap);
