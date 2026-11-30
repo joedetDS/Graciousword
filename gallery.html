@@ -1111,22 +1111,38 @@ let lbItems = [];
 let lbIndex = 0;
 
 async function loadGallery() {
-  if (!gwgmClient) {
-    document.getElementById('galleryEmpty').classList.remove('hidden');
-    return;
+  const hideLoader = () => {
+    const el = document.getElementById('pageLoader');
+    if (el) el.classList.add('done');
+  };
+  try {
+    if (!gwgmClient) {
+      document.getElementById('galleryEmpty').classList.remove('hidden');
+      hideLoader();
+      return;
+    }
+    const [albRes, newsRes] = await Promise.all([
+      gwgmClient.from('gallery_albums').select('*, gallery_media(id, media_type, url, caption, sort_order)').eq('is_published', true).order('sort_order', { ascending: true }).order('created_at', { ascending: false }),
+      gwgmClient.from('news_posts').select('id, title, slug, excerpt, cover_url, body_html, published_at, status').eq('status', 'published').order('published_at', { ascending: false })
+    ]);
+    if (albRes.error) console.error('[gallery] albums', albRes.error);
+    if (newsRes.error) console.error('[gallery] news', newsRes.error);
+    albums = (albRes.data || []).map(a => ({
+      ...a,
+      gallery_media: (a.gallery_media || []).slice().sort((x,y) => (x.sort_order||0)-(y.sort_order||0))
+    }));
+    newsList = newsRes.data || [];
+    render();
+  } catch (err) {
+    console.error('[gallery] load failed', err);
+    const empty = document.getElementById('galleryEmpty');
+    if (empty) {
+      empty.textContent = 'Could not load gallery. Please refresh.';
+      empty.classList.remove('hidden');
+    }
+  } finally {
+    hideLoader();
   }
-  const [albRes, newsRes] = await Promise.all([
-    gwgmClient.from('gallery_albums').select('*, gallery_media(id, media_type, url, caption, sort_order)').eq('is_published', true).order('sort_order', { ascending: true }).order('service_date', { ascending: false }),
-    gwgmClient.from('news_posts').select('id, title, slug, excerpt, cover_url, body_html, published_at, status').eq('status', 'published').order('published_at', { ascending: false })
-  ]);
-  if (albRes.error) console.error(albRes.error);
-  if (newsRes.error) console.error(newsRes.error);
-  albums = (albRes.data || []).map(a => ({
-    ...a,
-    gallery_media: (a.gallery_media || []).slice().sort((x,y) => (x.sort_order||0)-(y.sort_order||0))
-  }));
-  newsList = newsRes.data || [];
-  render();
 }
 
 function render() {
@@ -1287,6 +1303,17 @@ document.getElementById('menuBtn')?.addEventListener('click', () => {
 });
 
 if (window.feather) feather.replace();
+
+/* Dismiss full-page loader (copied from index behaviour) */
+window.addEventListener('load', () => {
+  const el = document.getElementById('pageLoader');
+  if (el) el.classList.add('done');
+});
+setTimeout(() => {
+  const el = document.getElementById('pageLoader');
+  if (el) el.classList.add('done');
+}, 1500);
+
 loadGallery();
 </script>
 </body>
