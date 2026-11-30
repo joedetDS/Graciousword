@@ -1,96 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="author" content="Gracious Word Global Mission">
-<meta name="theme-color" content="#041619">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#041619" />
 <title>Sermons &amp; Media Library — Gracious Word Global Mission</title>
 <meta name="description" content="Gracious Word Global Mission — living Christ, loving people, making disciples. Sermons, events, giving, branches and more." />
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Gracious Word Global Mission">
-<meta property="og:title" content="Sermons &amp; Media Library — Gracious Word Global Mission">
-<meta property="og:description" content="Gracious Word Global Mission — living Christ, loving people, making disciples. Sermons, events, giving, branches and more.">
-<meta property="og:url" content="https://gwgm.vercel.app/sermons">
-<meta property="og:image" content="https://gwgm.vercel.app/logo.png">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sermons &amp; Media Library — Gracious Word Global Mission">
-<meta name="twitter:description" content="Gracious Word Global Mission — living Christ, loving people, making disciples. Sermons, events, giving, branches and more.">
-<meta name="twitter:image" content="https://gwgm.vercel.app/logo.png">
 
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Church",
-    "name": "Gracious Word Global Mission",
-    "alternateName": "GWGM",
-    "url": "https://gwgm.vercel.app",
-    "logo": "https://gwgm.vercel.app/logo.png",
-    "description": "Christ-centred church teaching the Gospel of Grace, raising disciples and helping people discover God's purpose. Branches in Uyo, Port Harcourt, Eket and AKSU.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Uyo",
-      "addressRegion": "Akwa Ibom",
-      "addressCountry": "NG"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": " 5.0563",
-      "longitude": "7.9379"
-    },
-    "telephone": "+2349112599268",
-    "sameAs": [
-      "https://t.me/graciouswordglobal",
-      "https://www.facebook.com/profile.php?id=61577426519345",
-      "https://www.instagram.com/thegeorgewealth"
-    ]
-  }
-</script>
-
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What time are your Sunday services?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sunday services hold weekly at each branch — check the Events section or contact your nearest branch for the exact time."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I become a member?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Tap Register or Join Our Family on the website to fill out the membership form and receive your digital membership ID."
-        }
-      }
-      {
-        "@type": "Question",
-        "name": "Where do I listen to past sermons?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Visit the Sermons & Media Library section and tap "View all sermons" to play any MP3 message, or join our Telegram group for every message ever shared."
-        }
-      }
-      // add the rest of your real FAQs
-    ]
-  }
-</script>
 
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -798,6 +719,20 @@
     #navbar{ position:static !important; }
     img{ max-width:100% !important; }
   }
+
+  /* Page hero (matches Gallery) */
+  .page-hero{
+    background: linear-gradient(135deg, #041619 0%, #0A2A2F 55%, #062025 100%);
+    position:relative; overflow:hidden;
+  }
+  .page-hero::after{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(0,255,207,.12), transparent 50%),
+      radial-gradient(ellipse at 10% 90%, rgba(153,255,0,.08), transparent 45%);
+    pointer-events:none;
+  }
+
 </style>
 </head>
 
@@ -817,7 +752,7 @@
 <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
   <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16 md:h-20">
     <a href="index.html" class="flex items-center gap-3 shrink-0">
-      <img src="logo.png" data-site-key="logo_url" alt="Gracious Word Global Mission logo"
+      <img src="logo.png" data-site-key="logo_url" alt="Gracious Word Global Mission Logo"
            class="w-9 h-9 rounded-full object-contain p-1" style="background:var(--logo-bg)" />
       <span class="nav-brand-text font-display font-semibold tracking-wide text-sm sm:text-base">
         Gracious Word <span class="brand-gradient">Global Mission</span>
@@ -880,17 +815,30 @@
 </div>
 
 <main id="main" class="pt-20">
+
+  <!-- Page hero -->
+  <section class="page-hero text-white px-5 sm:px-8 py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto relative z-10">
+      <p class="text-teal text-xs font-bold tracking-[0.2em] uppercase mb-3">Sermons</p>
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <h1 class="font-display font-bold text-4xl sm:text-5xl leading-tight max-w-xl">
+          Sermons &amp; <span class="brand-gradient">Media Library</span>
+        </h1>
+        <p class="text-white/70 text-sm sm:text-base max-w-md leading-relaxed">
+          Listen to the latest word, replay past messages, and grow in the Gospel of Grace.
+        </p>
+      </div>
+    </div>
+  </section>
+
 <div id="pastorsGrid" class="hidden" aria-hidden="true"></div>
 <div id="ministriesGrid" class="hidden" aria-hidden="true"></div>
 <div id="faqList" class="hidden" aria-hidden="true"></div>
 <p id="faqEmptyState" class="hidden"></p>
 <form id="newsletterForm" class="hidden"><input id="newsletterEmail" /><p id="newsletterError" class="hidden"></p><div id="newsletterSuccess" class="hidden"></div></form>
 <!-- ============================== SERMONS ============================== -->
-<section id="sermons" class="py-20 sm:py-28 px-5 sm:px-8 bg-cream dark:bg-[#0B1416]">
-  <div class="max-w-3xl mx-auto text-center reveal">
-    <h2 class="font-display font-bold text-3xl sm:text-4xl text-royal-deep dark:text-[#EAFBF7] heading-flourish">Sermons &amp; Media Library</h2>
-    <p class="mt-4 text-ink/70 text-sm sm:text-base max-w-xl mx-auto">Listen to the latest word, or explore every message we've shared.</p>
-  </div>
+<section id="sermons" class="py-14 sm:py-20 px-5 sm:px-8 bg-cream dark:bg-[#0B1416]">
+  <!-- title moved to page hero -->
 
   <div class="max-w-3xl mx-auto mt-12">
     <div id="latestSermonSkeleton" class="arch-card bg-white dark:bg-[#10191c] shadow-lg p-8 animate-pulse">
@@ -992,7 +940,7 @@
   <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
     <div>
       <div class="flex items-center gap-3">
-        <img src="logo.png" data-site-key="logo_url" alt="Gracious Word Global Mission logo" class="w-9 h-9 rounded-full object-contain p-1 bg-[rgba(75,29,143,0.28)]" />
+        <img src="logo.png" data-site-key="logo_url" alt="Gracious Word Global Mission Logo" class="w-9 h-9 rounded-full object-contain p-1 bg-[rgba(75,29,143,0.28)]" />
         <span class="text-white font-display font-semibold">Gracious Word <span class="brand-gradient">Global Mission</span></span>
       </div>
       <p class="mt-4 text-sm italic text-white/60">"...bringing the God‑life to men"</p>
@@ -1348,7 +1296,7 @@ document.addEventListener('keydown', (e) => {
         <div class="hero-slide-inner">
           <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
             <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-royal-light/40 border-2 border-teal/60 halo-glow flex items-center justify-center mx-auto overflow-hidden shrink-0">
-              <img src="logo.png" data-site-key="logo_url" alt="Gracious Word Global Mission logo" class="w-20 h-20 sm:w-28 sm:h-28 object-contain" />
+              <img src="logo.png" data-site-key="logo_url" alt="Gracious Word Global Mission Logo" class="w-20 h-20 sm:w-28 sm:h-28 object-contain" />
             </div>
             <div class="text-center md:text-left">
               <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight tracking-tight">
