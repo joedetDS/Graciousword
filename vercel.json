@@ -6,7 +6,8 @@
     { "source": "/branches.html", "destination": "/branches", "permanent": true },
     { "source": "/register.html", "destination": "/register", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/admin.html", "destination": "/admin", "permanent": true }
+    { "source": "/admin.html", "destination": "/admin", "permanent": true },
+    { "source": "/gallery.html", "destination": "/gallery", "permanent": true }
   ],
   "rewrites": [
     { "source": "/sermons", "destination": "/sermons.html" },
@@ -14,7 +15,8 @@
     { "source": "/giving", "destination": "/giving.html" },
     { "source": "/branches", "destination": "/branches.html" },
     { "source": "/register", "destination": "/register.html" },
-    { "source": "/admin", "destination": "/admin.html" }
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/gallery", "destination": "/gallery.html" }
   ],
   "trailingSlash": false
 }
