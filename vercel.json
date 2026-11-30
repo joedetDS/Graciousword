@@ -5,14 +5,16 @@
     { "source": "/giving.html", "destination": "/giving", "permanent": true },
     { "source": "/branches.html", "destination": "/branches", "permanent": true },
     { "source": "/register.html", "destination": "/register", "permanent": true },
-    { "source": "/index.html", "destination": "/", "permanent": true }
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/admin.html", "destination": "/admin", "permanent": true }
   ],
   "rewrites": [
     { "source": "/sermons", "destination": "/sermons.html" },
     { "source": "/events", "destination": "/events.html" },
     { "source": "/giving", "destination": "/giving.html" },
     { "source": "/branches", "destination": "/branches.html" },
-    { "source": "/register", "destination": "/register.html" }
+    { "source": "/register", "destination": "/register.html" },
+    { "source": "/admin", "destination": "/admin.html" }
   ],
   "trailingSlash": false
 }
