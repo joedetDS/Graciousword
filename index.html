@@ -1038,12 +1038,21 @@
   }
   .family-photo:hover img{ transform: scale(1.08); }
 
-  /* Footer image zoom */
-  .footer-photo-wrap{ overflow:hidden; }
-  .footer-photo-wrap img{
-    transition: transform .6s ease;
+  /* Scripture / footer banner image zoom (section hover — image is behind overlay) */
+  .scripture-banner{ position: relative; overflow: hidden; }
+  .scripture-banner .footer-photo-wrap{
+    position: absolute; inset: 0;
+    overflow: hidden;
   }
-  .footer-photo-wrap:hover img{ transform: scale(1.08); }
+  .scripture-banner .footer-photo-wrap img{
+    width: 100%; height: 100%; object-fit: cover;
+    transform: scale(1);
+    transition: transform .7s ease;
+    will-change: transform;
+  }
+  .scripture-banner:hover .footer-photo-wrap img{
+    transform: scale(1.12);
+  }
 
   /* Stronger section fade-in */
   .reveal{
@@ -1439,42 +1448,6 @@
 
 
 
-<!-- ============================== TEASERS ============================== -->
-<section class="py-20 sm:py-28 px-5 sm:px-8 bg-cream dark:bg-[#0B1416]">
-  <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 sm:gap-8">
-    <a href="sermons.html" class="reveal glow-card rounded-2xl shadow-md p-7 text-center block lift-hover">
-      <div class="w-12 h-12 mx-auto rounded-full bg-teal-soft flex items-center justify-center"><i data-feather="headphones" class="text-teal w-5 h-5"></i></div>
-      <h3 class="mt-5 font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Sermons</h3>
-      <p class="mt-2 text-sm text-ink/60 dark:text-white/50">Listen to the latest word and explore our media library.</p>
-      <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-teal tracking-wide uppercase">View all →</span>
-    </a>
-    <a href="events.html" class="reveal glow-card rounded-2xl shadow-md p-7 text-center block lift-hover">
-      <div class="w-12 h-12 mx-auto rounded-full bg-teal-soft flex items-center justify-center"><i data-feather="calendar" class="text-teal w-5 h-5"></i></div>
-      <h3 class="mt-5 font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Events</h3>
-      <p class="mt-2 text-sm text-ink/60 dark:text-white/50">Upcoming programs, conferences and gatherings.</p>
-      <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-teal tracking-wide uppercase">View all →</span>
-    </a>
-    <a href="giving.html" class="reveal glow-card rounded-2xl shadow-md p-7 text-center block lift-hover">
-      <div class="w-12 h-12 mx-auto rounded-full bg-teal-soft flex items-center justify-center"><i data-feather="heart" class="text-teal w-5 h-5"></i></div>
-      <h3 class="mt-5 font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Giving</h3>
-      <p class="mt-2 text-sm text-ink/60 dark:text-white/50">Tithes and offerings, securely from anywhere.</p>
-      <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-teal tracking-wide uppercase">View all →</span>
-    </a>
-    <a href="branches.html" class="reveal glow-card rounded-2xl shadow-md p-7 text-center block lift-hover">
-      <div class="w-12 h-12 mx-auto rounded-full bg-teal-soft flex items-center justify-center"><i data-feather="map-pin" class="text-teal w-5 h-5"></i></div>
-      <h3 class="mt-5 font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Branches</h3>
-      <p class="mt-2 text-sm text-ink/60 dark:text-white/50">Find a Gracious Word location near you.</p>
-      <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-teal tracking-wide uppercase">View all →</span>
-    </a>
-    <a href="gallery.html" class="reveal glow-card rounded-2xl shadow-md p-7 text-center block lift-hover">
-      <div class="w-12 h-12 mx-auto rounded-full bg-teal-soft flex items-center justify-center"><i data-feather="image" class="text-teal w-5 h-5"></i></div>
-      <h3 class="mt-5 font-display font-semibold text-lg text-royal-deep dark:text-[#EAFBF7]">Gallery</h3>
-      <p class="mt-2 text-sm text-ink/60 dark:text-white/50">Photos, videos and church news from our family.</p>
-      <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-teal tracking-wide uppercase">View all →</span>
-    </a>
-  </div>
-</section>
-
 <section id="sermons" class="hidden" aria-hidden="true">
   <div id="latestSermonSkeleton" class="hidden"></div>
   <article id="latestSermonCard" class="hidden"></article>
@@ -1561,10 +1534,12 @@
 </section>
 
 <!-- ============================== SCRIPTURE ============================== -->
-<section class="relative py-28 sm:py-36 px-5 sm:px-8 text-center">
-  <div class="absolute inset-0 -z-10">
-    <div class="footer-photo-wrap w-full h-full"><img src="footer.jpg" data-site-key="footer_image_url" alt="Congregation worshipping at Gracious Word Global Mission" class="w-full h-full object-cover" loading="lazy" decoding="async" /></div>
-    <div class="absolute inset-0 bg-royal-deep/85"></div>
+<section class="scripture-banner relative py-28 sm:py-36 px-5 sm:px-8 text-center">
+  <div class="absolute inset-0 -z-10 overflow-hidden">
+    <div class="footer-photo-wrap">
+      <img src="footer.jpg" data-site-key="footer_image_url" alt="Congregation worshipping at Gracious Word Global Mission" loading="lazy" decoding="async" />
+    </div>
+    <div class="absolute inset-0 bg-royal-deep/80 pointer-events-none"></div>
   </div>
   <div class="max-w-2xl mx-auto reveal">
     <p class="font-display italic text-xl sm:text-2xl text-white leading-relaxed">
