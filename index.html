@@ -1455,10 +1455,19 @@
         </h2>
       </div>
       <p class="reveal text-ink/60 text-sm max-w-sm lg:text-right">
-        There is a place to serve for every gift — from the platform to the prayer room.
+        Discover your place to serve and grow in the body of Christ.
       </p>
     </div>
-    <div id="ministriesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6"></div>
+    <div id="ministriesGrid" class="flex flex-wrap justify-center gap-5 sm:gap-6"></div>
+
+    <div class="reveal mt-14 text-center max-w-2xl mx-auto">
+      <p class="text-ink/75 dark:text-white/70 text-base sm:text-lg leading-relaxed">
+        There is a place for you to serve. Discover your gift, join a department, and make a difference in God’s kingdom.
+      </p>
+      <a href="register.html" class="btn-hover inline-flex mt-7 bg-teal hover:bg-lime text-[#041619] font-semibold px-8 py-3.5 rounded-full shadow-md">
+        Get Involved
+      </a>
+    </div>
   </div>
 </section>
 
@@ -1848,7 +1857,7 @@ const STATIC_SEARCH_INDEX = [
   { title: 'Sermons & Media Library', anchor: 'sermons.html', keywords: 'sermon message preach audio mp3 media library telegram' },
   { title: 'Events & Programs', anchor: 'events.html', keywords: 'event calendar program youth conference countdown register' },
   { title: 'Online Giving', anchor: 'giving.html', keywords: 'giving tithe offering donate bank transfer seed' },
-  { title: 'Our Ministries', anchor: 'index.html#ministries', keywords: 'ministry music protocol security hospitality media youth women children' },
+  { title: 'Our Ministries', anchor: 'index.html#ministries', keywords: 'ministry choir christianaires musicians protocol media technical children youth get involved' },
   { title: 'Our Church Branches', anchor: 'branches.html', keywords: 'branch location uyo eket port harcourt aksu map' },
   { title: 'Frequently Asked Questions', anchor: 'index.html#faq', keywords: 'faq question help answer' },
   { title: 'Newsletter Signup', anchor: 'index.html#newsletter', keywords: 'newsletter subscribe email updates' },
@@ -2806,26 +2815,21 @@ loadPastors();
    14. MINISTRIES (border-only rotating gradient on hover)
    ========================================================================= */
 const ministries = [
-  { name: 'Music', image: 'music.jpg' },
-  { name: 'Protocol', image: 'protocol.jpg' },
-  { name: 'Security', image: 'security.jpg' },
-  { name: 'Hospitality', image: 'hospitality.jpg' },
-  { name: 'Dance & Drama', image: 'danceanddrama.jpg' },
-  { name: 'Administration', image: 'administration.jpg' },
-  { name: 'Missions', image: 'missions.jpg' },
-  { name: 'Publicity', image: 'publicity.jpg' },
-  { name: 'Media', image: 'media.jpg' },
-  { name: 'Technical', image: 'technical.jpg' },
-  { name: 'Children', image: 'children.jpg' },
-  { name: 'Youth', image: 'youth.jpg' },
-  { name: 'Women', image: 'women.jpg' },
-  { name: 'Prayer', image: 'prayer.jpg' },
+  { name: 'Christianaires (Choir)', image: 'christianaires.jpg', description: 'Lead the congregation in worship through choral singing, praise, and harmonious expressions of faith.' },
+  { name: 'Musicians', image: 'musicians.jpg', description: 'Use instrumental talents to support worship and create an atmosphere of praise.' },
+  { name: 'Protocol', image: 'protocol.jpg', description: 'Coordinate service arrangements and attend to ministers, guests, and special visitors.' },
+  { name: 'Media', image: 'media.jpg', description: 'Capture and share church services through photography, videography, and digital content.' },
+  { name: 'Technical', image: 'technical.jpg', description: 'Manage sound, lighting, projection, and other technical equipment during services.' },
+  { name: 'Children', image: 'children.jpg', description: 'Nurture children in God’s Word and build a strong foundation of faith.' },
+  { name: 'Youth', image: 'youth.jpg', description: 'Empower young people to grow spiritually, discover their purpose, and serve God.' },
 ];
 
 const ministriesGrid = document.getElementById('ministriesGrid');
 ministries.forEach((m, i) => {
   const wrap = document.createElement('article');
-  wrap.className = 'svc-card reveal';
+  // Fixed widths so rows fill evenly: 1 col mobile → 2 col tablet → 3 col desktop.
+  // justify-center on the parent centers any incomplete final row (no empty gap).
+  wrap.className = 'svc-card reveal w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] max-w-sm';
   const num = String(i + 1).padStart(2, '0');
   wrap.innerHTML = `
     <div class="svc-card-media">
@@ -2834,7 +2838,7 @@ ministries.forEach((m, i) => {
     </div>
     <div class="svc-card-body">
       <h3>${escapeHtml(m.name)}</h3>
-      <p>Join the ${escapeHtml(m.name)} team and serve the body of Christ with your gift.</p>
+      <p>${escapeHtml(m.description)}</p>
     </div>
   `;
   ministriesGrid.appendChild(wrap);
