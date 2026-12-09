@@ -733,6 +733,51 @@
     pointer-events:none;
   }
 
+
+  /* Global image zoom */
+  .img-zoom, .img-zoom-host { overflow: hidden; }
+  .img-zoom img, .img-zoom-host > img,
+  .album-card img, .news-card img {
+    transition: transform .55s ease;
+  }
+  .img-zoom:hover img, .img-zoom-host:hover > img,
+  .album-card:hover img, .news-card:hover img {
+    transform: scale(1.08);
+  }
+
+
+  /* Scripture capsule */
+  .scripture-capsule{
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    padding: 1.35rem 1.5rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(0,255,207,.28);
+    background: linear-gradient(135deg, rgba(0,255,207,.08), rgba(153,255,0,.06));
+    box-shadow: 0 12px 32px -18px rgba(4,22,25,.2);
+  }
+  html.dark .scripture-capsule{
+    border-color: rgba(0,255,207,.22);
+    background: linear-gradient(135deg, rgba(0,255,207,.1), rgba(153,255,0,.05));
+  }
+  .scripture-capsule .ref{
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .scripture-capsule .verse{
+    margin-top: .65rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--text);
+  }
+
 </style>
 </head>
 
@@ -840,7 +885,12 @@
 <section id="giving" class="py-14 sm:py-20 px-5 sm:px-8 bg-cream dark:bg-[#0B1416]">
   <!-- title moved to page hero -->
 
-  <div id="givingGrid" class="max-w-5xl mx-auto mt-12"></div>
+  <div class="scripture-capsule reveal mt-2 mb-2">
+    <p class="ref">Luke 6:38 · KJV</p>
+    <p class="verse">“Give, and it shall be given unto you; good measure, pressed down, and shaken together, and running over, shall men give into your bosom.”</p>
+  </div>
+
+  <div id="givingGrid" class="max-w-5xl mx-auto mt-10"></div>
 
   <p id="givingEmptyState" class="hidden text-center text-sm text-ink/50 italic mt-10">
     Giving options will appear here soon.
