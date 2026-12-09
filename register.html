@@ -14,14 +14,14 @@
 <meta property="og:site_name" content="Gracious Word Global Mission">
 <meta property="og:title" content="Membership Portal — Gracious Word Global Mission">
 <meta property="og:description" content="Register as a member of Gracious Word Global Mission and generate your digital membership ID card, all in one place.">
-<meta property="og:url" content="https://gwgm.vercel.app/register">
-<meta property="og:image" content="https://gwgm.vercel.app/logo.png">
+<meta property="og:url" content="https://www.graciouswordglobalmissions.org/register">
+<meta property="og:image" content="https://www.graciouswordglobalmissions.org/logo.png">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Membership Portal — Gracious Word Global Mission">
 <meta name="twitter:description" content="Register as a member of Gracious Word Global Mission and generate your digital membership ID card, all in one place.">
-<meta name="twitter:image" content="https://gwgm.vercel.app/logo.png">
+<meta name="twitter:image" content="https://www.graciouswordglobalmissions.org/logo.png">
 
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -35,8 +35,8 @@
     "@type": "Church",
     "name": "Gracious Word Global Mission",
     "alternateName": "GWGM",
-    "url": "https://gwgm.vercel.app",
-    "logo": "https://gwgm.vercel.app/logo.png",
+    "url": "https://www.graciouswordglobalmissions.org",
+    "logo": "https://www.graciouswordglobalmissions.org/logo.png",
     "description": "Christ-centred church teaching the Gospel of Grace, raising disciples and helping people discover God's purpose. Branches in Uyo, Port Harcourt, Eket and AKSU.",
     "address": {
       "@type": "PostalAddress",
@@ -103,10 +103,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <!-- Fonts: Plus Jakarta Sans -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <script>
   tailwind.config = {
     darkMode: 'class',
@@ -132,6 +128,36 @@
 </script>
 
 <style>
+  /* Local Plus Jakarta Sans (self-hosted — no Google Fonts) */
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2');
+  }
+
   :root {
     --page-bg: #FFFFFF;
     --card-bg: #FFFFFF;

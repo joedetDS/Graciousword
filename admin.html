@@ -11,7 +11,37 @@
 <meta http-equiv="X-Frame-Options" content="DENY" />
 <meta name="referrer" content="no-referrer" />
 <title>GWGM Admin — Gracious Word Global Mission</title>
-<style id="anti-clickjack">html{display:none !important}
+<style id="anti-clickjack">
+  /* Local Plus Jakarta Sans (self-hosted — no Google Fonts) */
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2');
+  }
+html{display:none !important}
   .slash-item{ display:block; width:100%; text-align:left; padding:.45rem .65rem; border-radius:.5rem; color:var(--text); background:transparent; border:none; cursor:pointer; font-size:.85rem; }
   .slash-item:hover{ background:rgba(0,255,207,.12); color:#041619; }
   #newsEditor:empty:before{ content:attr(data-placeholder); color:var(--text-muted); pointer-events:none; }
@@ -30,9 +60,6 @@
 
 <link rel="icon" href="/favicon.ico">
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
