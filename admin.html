@@ -1148,15 +1148,14 @@
 
 <script>
 /* =========================================================================
-   CONFIG — Same credentials & table definitions as site
+   CONFIG — loaded from /api/config (Vercel env). Never hardcode secrets here.
+   Supabase anon key is a public client key (protected by RLS); service_role
+   must NEVER be sent to the browser.
    ========================================================================= */
-const SUPABASE_URL = 'https://osrzaimxlcsvoitxvuya.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zcnphaW14bGNzdm9pdHh2dXlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3NTA2ODEsImV4cCI6MjEwMTMyNjY4MX0.Q3NF1s1IMPMU2Lo0pD30ZZs-Y40iwwVUKBALwNHBywo';
-
-const GWGM_CONFIG = {
-  supabaseUrl: SUPABASE_URL,
-  supabaseKey: SUPABASE_ANON_KEY,
-  ownerEmail: 'simplyedetjoseph@gmail.com',
+let GWGM_CONFIG = {
+  supabaseUrl: '',
+  supabaseKey: '',
+  ownerEmail: '',
   buckets: {
     media:      'gwgm-media',
     private:    'gwgm-private',
@@ -1173,6 +1172,39 @@ function isSupabaseConfigured(url, key) {
   if (url.includes('YOUR_') || url.includes('__SUPABASE')) return false;
   if (key.includes('YOUR_') || key.includes('__SUPABASE')) return false;
   return true;
+}
+
+async function loadRuntimeConfig() {
+  const res = await fetch('/api/config', { credentials: 'same-origin', cache: 'no-store' });
+  if (!res.ok) throw new Error('Could not load site config (' + res.status + '). Check Vercel env vars.');
+  const data = await res.json();
+  GWGM_CONFIG.supabaseUrl = (data.supabaseUrl || '').trim();
+  GWGM_CONFIG.supabaseKey = (data.supabaseAnonKey || data.supabaseKey || '').trim();
+  GWGM_CONFIG.ownerEmail = (data.ownerEmail || '').trim();
+  if (data.buckets && typeof data.buckets === 'object') {
+    GWGM_CONFIG.buckets = { ...GWGM_CONFIG.buckets, ...data.buckets };
+  }
+  if (!isSupabaseConfigured(GWGM_CONFIG.supabaseUrl, GWGM_CONFIG.supabaseKey)) {
+    throw new Error('Supabase URL or anon key missing in environment.');
+  }
+  return GWGM_CONFIG;
+}
+
+function initSupabaseClient() {
+  if (!window.supabase) throw new Error('Supabase JS SDK failed to load.');
+  if (!isSupabaseConfigured(GWGM_CONFIG.supabaseUrl, GWGM_CONFIG.supabaseKey)) {
+    throw new Error('Supabase is not configured.');
+  }
+  sb = window.supabase.createClient(GWGM_CONFIG.supabaseUrl, GWGM_CONFIG.supabaseKey, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: false,
+      storage: window.sessionStorage,
+      storageKey: 'gwgm-admin-auth',
+    },
+  });
+  return sb;
 }
 
 /* =========================================================================
@@ -1326,19 +1358,7 @@ class UniversalPaginator {
    Passwords are never stored client-side; Supabase Auth hashes with bcrypt server-side.
    ========================================================================= */
 let sb = null;
-try {
-  if (window.supabase && isSupabaseConfigured(GWGM_CONFIG.supabaseUrl, GWGM_CONFIG.supabaseKey)) {
-    sb = window.supabase.createClient(GWGM_CONFIG.supabaseUrl, GWGM_CONFIG.supabaseKey, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: false,
-        storage: window.sessionStorage,
-        storageKey: 'gwgm-admin-auth',
-      },
-    });
-  }
-} catch (e) { console.error('[admin] supabase init', e); }
+/* Client is created after loadRuntimeConfig() in boot sequence */
 
 /* =========================================================================
    SESSION SECURITY — idle + absolute timeouts
@@ -1729,7 +1749,7 @@ async function enterDashboard() {
   $('appLoader').classList.add('done');
 }
 
-// Boot: restore short-lived session only if still within idle/absolute limits
+// Boot: load env-backed config, then restore short-lived session if still valid
 (async () => {
   // Show logout reason from previous timeout if any
   try {
@@ -1739,6 +1759,22 @@ async function enterDashboard() {
       setTimeout(() => toast(msg, true), 400);
     }
   } catch (e) { /* ignore */ }
+
+  try {
+    await loadRuntimeConfig();
+    initSupabaseClient();
+  } catch (err) {
+    console.error('[admin] config/init failed', err);
+    $('appLoader').classList.add('done');
+    const errEl = $('loginError');
+    if (errEl) {
+      errEl.textContent = err.message || 'Admin config failed to load. Check Vercel environment variables.';
+      errEl.classList.remove('hidden');
+    } else {
+      toast(err.message || 'Admin config failed to load', true);
+    }
+    return;
+  }
 
   if (!sb) { $('appLoader').classList.add('done'); return; }
   try {
