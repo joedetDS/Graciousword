@@ -204,8 +204,15 @@
     max-width: 52rem;
     margin: 1.5rem auto 2rem;
     position: relative;
+    z-index: 131;
+    pointer-events: auto;
   }
   body.lookup-open #registrationView {
+    filter: blur(8px);
+    pointer-events: none;
+    user-select: none;
+  }
+  body.lookup-open #cardView {
     filter: blur(8px);
     pointer-events: none;
     user-select: none;
@@ -253,6 +260,55 @@
   }
   #cardBackWrap { display: none; }
   #cardBackWrap.visible { display: block; width: 100%; }
+  /* "Back of card" label sits on the teal page chrome — always white */
+  #cardBackWrap > p.no-print {
+    color: rgba(255, 255, 255, 0.75) !important;
+  }
+
+  /* ---- Consolidated UI chrome colours on teal gradient ----
+     Outside white ID cards: white / soft-white text.
+     Cards (#idCard, #idCardBack) keep black text. */
+  #cardView .no-print,
+  #cardView header,
+  #cardView header button,
+  #cardView header p,
+  #cardView #statusMsg {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+  #cardView header button:hover {
+    color: #00FFCF !important;
+  }
+  #lookupModal .lookup-modal-panel > .flex p,
+  #lookupModal .lookup-modal-panel > .flex button {
+    color: #FFFFFF !important;
+  }
+  #lookupModal #lookupDownloadImg,
+  #lookupModal #lookupDownloadPdf {
+    color: #FFFFFF !important;
+  }
+  #lookupModalClose {
+    position: relative;
+    z-index: 140;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    color: #FFFFFF !important;
+  }
+  #lookupModalClose i,
+  #lookupModalClose svg {
+    pointer-events: none;
+  }
+  #lookupModalCardHost .card-shell {
+    color: #111111 !important;
+  }
+  #lookupModalCardHost .card-shell .text-brand,
+  #lookupModalCardHost .card-shell [class*="text-brand"],
+  #lookupModalCardHost .card-shell .text-brand2 {
+    color: #041619 !important;
+  }
+  #lookupModalCardHost p.no-print {
+    color: rgba(255, 255, 255, 0.75) !important;
+  }
+
   /* Mobile desktop-mode viewport */
   html.force-desktop body { min-width: 900px; }
 
@@ -354,7 +410,9 @@
   .bg-brand\/5, [class*="bg-brand"] { background-color: rgba(0,0,0,0.04) !important; }
   html.dark .bg-brand\/5, html.dark [class*="bg-brand"] { background-color: rgba(255,255,255,0.06) !important; }
   .border-brand\/15, [class*="border-brand"] { border-color: var(--border) !important; }
-  #cardView header button, #cardView .text-accentsoft { color: var(--text) !important; }
+  /* Card-view chrome stays white on teal; card body keeps its own colours */
+  #cardView header button { color: rgba(255,255,255,0.9) !important; }
+  #cardView .text-accentsoft { color: #99FF00 !important; }
   #emptyState { background: var(--card-bg) !important; border-color: var(--border) !important; }
   #emptyState h2, #emptyState p { color: var(--text) !important; }
   #emptyState p { color: var(--text-muted) !important; }
@@ -612,7 +670,7 @@
       </form>
     </main>
 
-    <p class="text-center text-xs mt-6" style="color:var(--text-muted)">
+    <p class="text-center text-xs mt-6 text-white/60">
       Your information is kept private and secure. A copy stays on this device so you can view your membership card even offline.
     </p>
   </div>
@@ -623,7 +681,7 @@
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-14">
 
     <header class="no-print flex items-center justify-between mb-8 sm:mb-10">
-      <button id="backBtn" class="btn-hover inline-flex items-center gap-2 text-sm font-medium" style="color:var(--text)">
+      <button id="backBtn" class="btn-hover inline-flex items-center gap-2 text-sm font-medium text-white">
         <i data-feather="arrow-left" class="w-4 h-4"></i>
         <span class="hidden sm:inline">Back to registration</span>
         <span class="sm:hidden">Back</span>
@@ -633,7 +691,7 @@
           <img src="logo.png" alt="Gracious Word Global Mission logo" class="w-full h-full object-contain" width="48" height="48" decoding="async" />
         </div>
         <h1 class="sr-only">Gracious Word Global Mission</h1>
-        <p class="text-[10px] tracking-[0.25em] uppercase" style="color:var(--text-muted)">Digital Membership</p>
+        <p class="text-[10px] tracking-[0.25em] uppercase text-white/70">Digital Membership</p>
       </div>
       <div class="w-[74px] sm:w-[168px]"></div>
     </header>
@@ -729,7 +787,7 @@
 
         <!-- BACK OF ID CARD -->
         <div id="cardBackWrap" class="w-full max-w-md sm:max-w-3xl">
-          <p class="no-print text-center text-xs uppercase tracking-widest mb-3" style="color:var(--text-muted)">Back of card</p>
+          <p class="no-print text-center text-xs uppercase tracking-widest mb-3">Back of card</p>
           <div id="idCardBack" class="card-shell relative w-full bg-paper rounded-2xl overflow-hidden border border-accent/30">
             <div class="foil-rule"></div>
             <div class="px-7 py-8 sm:px-10 sm:py-10 flex flex-col justify-between min-h-[220px] sm:min-h-[260px]" style="background:linear-gradient(135deg,#F7FFFC 0%,#FFFFFF 50%,#F0FFF8 100%);">
@@ -1714,7 +1772,7 @@
   <div class="lookup-modal-panel">
     <div class="flex items-center justify-between mb-3">
       <p class="text-white/80 text-xs uppercase tracking-[0.2em] font-semibold">Your membership card</p>
-      <button type="button" id="lookupModalClose" class="btn-hover w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-white/20" aria-label="Close">
+      <button type="button" id="lookupModalClose" class="btn-hover w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-white/20 shrink-0" aria-label="Close" style="pointer-events:auto;z-index:140;cursor:pointer">
         <i data-feather="x" class="w-5 h-5"></i>
       </button>
     </div>
@@ -1766,6 +1824,52 @@
     const no = document.getElementById('desktopModeNo');
     if (yes) yes.addEventListener('click', onYes);
     if (no) no.addEventListener('click', onNo);
+  })();
+
+  // Bind lookup-modal close / backdrop / download / edit AFTER the modal markup exists.
+  // (Earlier script runs before this HTML is parsed, so those listeners never attached.)
+  (function bindLookupModalControls() {
+    function closeModal() {
+      if (typeof closeLookupModal === 'function') {
+        closeLookupModal();
+        return;
+      }
+      const modal = document.getElementById('lookupModal');
+      if (modal) modal.classList.remove('open');
+      document.body.classList.remove('lookup-open');
+      const host = document.getElementById('lookupModalCardHost');
+      if (host) host.innerHTML = '';
+    }
+
+    const closeBtn = document.getElementById('lookupModalClose');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closeModal();
+      });
+    }
+
+    const modal = document.getElementById('lookupModal');
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'lookupModal') closeModal();
+      });
+    }
+
+    document.getElementById('lookupDownloadImg')?.addEventListener('click', () => {
+      document.getElementById('downloadImgBtn')?.click();
+    });
+    document.getElementById('lookupDownloadPdf')?.addEventListener('click', () => {
+      document.getElementById('downloadPdfBtn')?.click();
+    });
+    document.getElementById('lookupEditFromModal')?.addEventListener('click', () => {
+      closeModal();
+      if (typeof enterEditMode === 'function') enterEditMode();
+      else if (typeof showView === 'function') showView('register');
+    });
+
+    if (window.feather) feather.replace();
   })();
 </script>
 
