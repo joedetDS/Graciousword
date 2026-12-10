@@ -133,6 +133,85 @@
 
 <style>
 
+  /* ---- Teal gradient page chrome (registration / lookup) ---- */
+  body {
+    background: linear-gradient(160deg, #041619 0%, #0A2A2F 40%, #062825 70%, #041619 100%) !important;
+    min-height: 100vh;
+  }
+  html.dark body {
+    background: linear-gradient(160deg, #041619 0%, #062025 45%, #041619 100%) !important;
+  }
+  .bg-orbs { background: transparent !important; }
+  .bg-orbs::before {
+    background: radial-gradient(circle at 35% 35%, rgba(0,255,207,0.35), rgba(153,255,0,0.12) 55%, transparent 70%) !important;
+    opacity: 0.35 !important;
+  }
+  .bg-orbs::after {
+    background: radial-gradient(circle at 60% 40%, rgba(0,255,207,0.28), rgba(153,255,0,0.15) 55%, transparent 70%) !important;
+    opacity: 0.28 !important;
+  }
+  #registrationView .reg-panel {
+    background: rgba(255,255,255,0.96) !important;
+    border: 1px solid rgba(0,255,207,0.22) !important;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.45);
+  }
+  html.dark #registrationView .reg-panel {
+    background: rgba(10,42,47,0.92) !important;
+    border-color: rgba(0,255,207,0.18) !important;
+  }
+  #registrationView h1,
+  #registrationView .reg-title { color: #FFFFFF !important; }
+  #registrationView .reg-sub { color: rgba(255,255,255,0.65) !important; }
+  #lookupSubmitBtn {
+    background: #041619 !important;
+    color: #00FFCF !important;
+    border: 1.5px solid #00FFCF !important;
+    font-weight: 700;
+  }
+  #lookupSubmitBtn:hover {
+    background: #00FFCF !important;
+    color: #041619 !important;
+  }
+  #photoDrop {
+    position: relative;
+    z-index: 5;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+  }
+  #photoDrop img,
+  #photoDrop #photoPlaceholder { pointer-events: none; }
+  #photoBtn {
+    position: relative;
+    z-index: 5;
+    pointer-events: auto !important;
+  }
+  #lookupModal {
+    position: fixed;
+    inset: 0;
+    z-index: 130;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 1.25rem;
+    overflow-y: auto;
+    background: rgba(4,22,25,0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  #lookupModal.open { display: flex; }
+  #lookupModal .lookup-modal-panel {
+    width: 100%;
+    max-width: 52rem;
+    margin: 1.5rem auto 2rem;
+    position: relative;
+  }
+  body.lookup-open #registrationView {
+    filter: blur(8px);
+    pointer-events: none;
+    user-select: none;
+  }
+
+
   /* ---- ID CARD: always readable, independent of theme ---- */
   #idCard, #idCardBack {
     color: #111111 !important;
@@ -317,7 +396,7 @@
 <!-- Theme toggle -->
 <button id="themeToggle" type="button" aria-label="Toggle dark mode"
   class="fixed top-4 right-4 z-50 w-10 h-10 rounded-full border flex items-center justify-center transition-colors"
-  style="background:var(--card-bg); border-color:var(--border); color:var(--text)">
+  style="background:rgba(4,22,25,0.85); border-color:rgba(0,255,207,0.35); color:#00FFCF">
   <i data-feather="moon" class="w-4 h-4"></i>
 </button>
 
@@ -329,23 +408,23 @@
       <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full bg-teal/20 border border-teal/40 flex items-center justify-center overflow-hidden p-2 mb-4">
         <img src="logo.png" alt="Gracious Word Global Mission logo" class="w-full h-full object-contain" width="80" height="80" decoding="async" />
       </div>
-      <h1 class="font-display text-2xl sm:text-3xl tracking-tight" style="color:var(--heading)">Gracious Word Global Mission</h1>
-      <p class="text-sm mt-1 tracking-[0.2em] uppercase" style="color:var(--text-muted)">Member Registration</p>
+      <h1 class="font-display text-2xl sm:text-3xl tracking-tight reg-title" >Gracious Word Global Mission</h1>
+      <p class="text-sm mt-1 tracking-[0.2em] uppercase reg-sub">Member Registration</p>
     </header>
 
     
     <!-- Lookup existing membership -->
-    <div class="rounded-2xl border p-5 sm:p-6 mb-6" style="background:var(--card-bg); border-color:var(--border)">
-      <h2 class="font-display font-semibold text-base" style="color:var(--heading)">Already a member? Look up your ID</h2>
-      <p class="text-xs mt-1" style="color:var(--text-muted)">Enter your Membership ID to view and download your digital card.</p>
+    <div class="reg-panel rounded-2xl border p-5 sm:p-6 mb-6">
+      <h2 class="font-display font-semibold text-base text-brand">Already a member? Look up your ID</h2>
+      <p class="text-xs mt-1 text-slate">Enter your Membership ID to view and download your digital card.</p>
       <form id="lookupForm" class="mt-4 flex flex-col sm:flex-row gap-3">
-        <input id="lookupIdInput" type="text" placeholder="e.g. GWGM-2026-0001" class="field flex-1 rounded-xl border px-4 py-2.5 text-sm" style="background:var(--card-bg);border-color:var(--border);color:var(--text)" required />
-        <button type="submit" class="btn-hover bg-brand text-white font-semibold px-5 py-2.5 rounded-full text-sm shrink-0">Look up</button>
+        <input id="lookupIdInput" type="text" placeholder="e.g. GWGM-2026-0001" class="field flex-1 rounded-xl border px-4 py-2.5 text-sm" required autocomplete="off" />
+        <button type="submit" id="lookupSubmitBtn" class="btn-hover px-6 py-2.5 rounded-full text-sm shrink-0">Look up</button>
       </form>
       <p id="lookupError" class="hidden text-sm text-red-600 mt-2"></p>
     </div>
 
-    <main class="rounded-2xl shadow-2xl p-5 sm:p-8 border" style="background:var(--card-bg); border-color:var(--border); color:var(--text)">
+    <main class="reg-panel rounded-2xl shadow-2xl p-5 sm:p-8 border">
       <form id="registrationForm" novalidate>
         <div class="flex flex-col sm:flex-row gap-6 sm:gap-8">
 
@@ -1055,16 +1134,41 @@
     }
   }
 
-  photoBtn.addEventListener('click', () => photoInput.click());
-  photoDrop.addEventListener('click', () => photoInput.click());
-  photoInput.addEventListener('change', (e) => handlePhotoFile(e.target.files[0]));
-  ['dragover', 'dragenter'].forEach(evt =>
-    photoDrop.addEventListener(evt, (e) => { e.preventDefault(); photoDrop.classList.add('dragover'); })
-  );
-  ['dragleave', 'drop'].forEach(evt =>
-    photoDrop.addEventListener(evt, (e) => { e.preventDefault(); photoDrop.classList.remove('dragover'); })
-  );
-  photoDrop.addEventListener('drop', (e) => handlePhotoFile(e.dataTransfer.files[0]));
+  
+  // Photo upload — hardened bindings
+  function openPhotoPicker(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    if (photoInput) photoInput.click();
+  }
+  if (photoBtn) photoBtn.addEventListener('click', openPhotoPicker);
+  if (photoDrop) {
+    photoDrop.addEventListener('click', openPhotoPicker);
+    photoDrop.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') openPhotoPicker(e);
+    });
+    photoDrop.setAttribute('tabindex', '0');
+    photoDrop.setAttribute('role', 'button');
+    photoDrop.setAttribute('aria-label', 'Upload profile photo');
+  }
+  if (photoInput) {
+    photoInput.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) handlePhotoFile(f);
+    });
+  }
+  if (photoDrop) {
+    ['dragover', 'dragenter'].forEach(evt =>
+      photoDrop.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); photoDrop.classList.add('dragover'); })
+    );
+    ['dragleave', 'drop'].forEach(evt =>
+      photoDrop.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); photoDrop.classList.remove('dragover'); })
+    );
+    photoDrop.addEventListener('drop', (e) => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handlePhotoFile(f);
+    });
+  }
+
 
   const EMAIL_RE = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
 
@@ -1396,13 +1500,52 @@
   });
 
 
-  // ---- Lookup membership ----
+  
+  // ---- Lookup membership → modal with blurred background ----
+  function openLookupModal() {
+    const modal = document.getElementById('lookupModal');
+    if (!modal) return;
+    modal.classList.add('open');
+    document.body.classList.add('lookup-open');
+    const host = document.getElementById('lookupModalCardHost');
+    if (host) {
+      host.innerHTML = '';
+      const front = document.getElementById('idCard');
+      const backWrap = document.getElementById('cardBackWrap');
+      if (front) host.appendChild(front.cloneNode(true));
+      if (backWrap) {
+        const bw = backWrap.cloneNode(true);
+        bw.classList.add('visible');
+        bw.style.display = 'block';
+        host.appendChild(bw);
+      }
+      host.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    }
+    if (window.feather) feather.replace();
+  }
+  function closeLookupModal() {
+    const modal = document.getElementById('lookupModal');
+    if (modal) modal.classList.remove('open');
+    document.body.classList.remove('lookup-open');
+    const host = document.getElementById('lookupModalCardHost');
+    if (host) host.innerHTML = '';
+  }
+  document.getElementById('lookupModalClose')?.addEventListener('click', closeLookupModal);
+  document.getElementById('lookupModal')?.addEventListener('click', (e) => {
+    if (e.target && e.target.id === 'lookupModal') closeLookupModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLookupModal();
+  });
+
   document.getElementById('lookupForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const errEl = document.getElementById('lookupError');
     if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
     const id = (document.getElementById('lookupIdInput')?.value || '').trim().toUpperCase();
     if (!id) return;
+    const btn = document.getElementById('lookupSubmitBtn');
+    if (btn) { btn.disabled = true; btn.textContent = 'Looking up…'; }
     try {
       if (!supabaseClient) throw new Error('Lookup is temporarily unavailable.');
       const { data, error } = await supabaseClient
@@ -1429,16 +1572,36 @@
         createdAt: data.created_at
       };
       currentMemberData = mapped;
-      showView('card');
-      // ensure back visible
+      populateCard(mapped);
       document.getElementById('cardBackWrap')?.classList.add('visible');
+      // Ensure empty state hidden / card area present for capture
+      const emptyState = document.getElementById('emptyState');
+      const cardArea = document.getElementById('cardArea');
+      if (emptyState) emptyState.classList.add('hidden');
+      if (cardArea) cardArea.classList.remove('hidden');
+      openLookupModal();
     } catch (err) {
       if (errEl) {
         errEl.textContent = err.message || 'Lookup failed.';
         errEl.classList.remove('hidden');
       }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Look up'; }
     }
   });
+
+  document.getElementById('lookupDownloadImg')?.addEventListener('click', () => {
+    document.getElementById('downloadImgBtn')?.click();
+  });
+  document.getElementById('lookupDownloadPdf')?.addEventListener('click', () => {
+    document.getElementById('downloadPdfBtn')?.click();
+  });
+  document.getElementById('lookupEditFromModal')?.addEventListener('click', () => {
+    closeLookupModal();
+    if (typeof enterEditMode === 'function') enterEditMode();
+    else showView('register');
+  });
+
 
   // ---- Mobile: prompt to switch to desktop layout when card is shown ----
   function isMobileViewport() {
@@ -1510,6 +1673,31 @@
     <div class="flex gap-3">
       <button type="button" id="desktopModeNo" class="flex-1 border border-brand/20 rounded-full py-2.5 text-sm font-medium text-brand">Stay mobile</button>
       <button type="button" id="desktopModeYes" class="flex-1 bg-accent hover:bg-accentsoft text-brand font-semibold rounded-full py-2.5 text-sm">Yes, switch</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Lookup result modal -->
+<div id="lookupModal" aria-modal="true" role="dialog">
+  <div class="lookup-modal-panel">
+    <div class="flex items-center justify-between mb-3">
+      <p class="text-white/80 text-xs uppercase tracking-[0.2em] font-semibold">Your membership card</p>
+      <button type="button" id="lookupModalClose" class="btn-hover w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-white/20" aria-label="Close">
+        <i data-feather="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="lookupModalCardHost" class="bg-transparent"></div>
+    <div class="mt-4 flex flex-wrap gap-3 justify-center">
+      <button type="button" id="lookupDownloadImg" class="btn-hover inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-medium px-4 py-2.5 rounded-lg border border-white/15 text-sm">
+        <i data-feather="image" class="w-4 h-4"></i> Download image
+      </button>
+      <button type="button" id="lookupDownloadPdf" class="btn-hover inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-medium px-4 py-2.5 rounded-lg border border-white/15 text-sm">
+        <i data-feather="file-text" class="w-4 h-4"></i> Download PDF
+      </button>
+      <button type="button" id="lookupEditFromModal" class="btn-hover inline-flex items-center gap-2 bg-accent hover:bg-accentsoft text-brand font-semibold px-4 py-2.5 rounded-lg text-sm">
+        <i data-feather="edit-3" class="w-4 h-4"></i> Edit details
+      </button>
     </div>
   </div>
 </div>
