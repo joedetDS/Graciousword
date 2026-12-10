@@ -249,10 +249,10 @@
   }
   /* Back of card */
   #idCardBack {
-    aspect-ratio: 1.7 / 1;
+    /* keep natural height from content; do not force aspect so text fits cleanly */
   }
   #cardBackWrap { display: none; }
-  #cardBackWrap.visible { display: block; }
+  #cardBackWrap.visible { display: block; width: 100%; }
   /* Mobile desktop-mode viewport */
   html.force-desktop body { min-width: 900px; }
 
@@ -378,7 +378,18 @@
   @media print {
     body * { visibility: hidden; }
     #printArea, #printArea * { visibility: visible; }
-    #printArea { position: absolute; top: 0; left: 0; width: 100%; display: flex; justify-content: center; padding: 24px; }
+    #printArea {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 16px;
+    }
+    #cardBackWrap { display: block !important; }
     .no-print { display: none !important; }
   }
 
@@ -626,7 +637,7 @@
     </section>
 
     <main id="cardArea" class="hidden">
-      <div id="printArea" class="flex justify-center">
+      <div id="printArea" class="flex flex-col items-center gap-8 w-full">
         <div id="idCard" class="card-shell guilloche relative w-full max-w-md sm:max-w-3xl bg-paper rounded-2xl overflow-hidden border border-accent/30">
           <div class="foil-rule"></div>
           <div class="flex flex-col sm:flex-row">
@@ -703,9 +714,9 @@
         </div>
 
         <!-- BACK OF ID CARD -->
-        <div id="cardBackWrap" class="mt-6">
-          <p class="no-print text-center text-xs uppercase tracking-widest mb-2" style="color:var(--text-muted)">Back of card</p>
-          <div id="idCardBack" class="card-shell relative w-full max-w-md sm:max-w-3xl bg-paper rounded-2xl overflow-hidden border border-accent/30 mx-auto">
+        <div id="cardBackWrap" class="w-full max-w-md sm:max-w-3xl">
+          <p class="no-print text-center text-xs uppercase tracking-widest mb-3" style="color:var(--text-muted)">Back of card</p>
+          <div id="idCardBack" class="card-shell relative w-full bg-paper rounded-2xl overflow-hidden border border-accent/30">
             <div class="foil-rule"></div>
             <div class="px-7 py-8 sm:px-10 sm:py-10 flex flex-col justify-between min-h-[220px] sm:min-h-[260px]" style="background:linear-gradient(135deg,#F7FFFC 0%,#FFFFFF 50%,#F0FFF8 100%);">
               <div class="flex items-center gap-3 mb-4">
@@ -1357,16 +1368,20 @@
 
   async function captureCardElement(el) {
     if (!el) throw new Error('Card element not found');
-    // Temporarily show if needed
-    const wasHidden = el.classList.contains('hidden') || (el.parentElement && el.parentElement.style.display === 'none');
+    // Ensure element and its parent are visible for accurate capture
+    const backWrap = document.getElementById('cardBackWrap');
+    if (backWrap) backWrap.classList.add('visible');
+    // Brief pause so layout settles after making back visible
+    await new Promise((r) => setTimeout(r, 80));
     return html2canvas(el, {
       scale: 3,
       backgroundColor: '#FFFFFF',
       useCORS: true,
       logging: false,
-      // tight to element bounds
       scrollX: 0,
-      scrollY: 0
+      scrollY: 0,
+      windowWidth: el.scrollWidth,
+      windowHeight: el.scrollHeight
     });
   }
 
@@ -1374,32 +1389,35 @@
     const btn = e.currentTarget;
     const original = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = '<span class="text-xs">Preparing image…</span>';
+    btn.innerHTML = '<span class="text-xs">Preparing images…</span>';
     try {
-      // Ensure back is visible for dual? Front only for single image; also offer back
-      const front = document.getElementById('idCard');
-      const canvas = await captureCardElement(front);
-      const link = document.createElement('a');
-      const idText = (document.getElementById('memberId')?.textContent || 'card').replace(/\s+/g, '_');
-      link.download = `GWGM-ID-${idText}-front.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      const backWrap = document.getElementById('cardBackWrap');
+      if (backWrap) backWrap.classList.add('visible');
 
-      // Also download back if present
+      const front = document.getElementById('idCard');
       const back = document.getElementById('idCardBack');
+      const idText = (document.getElementById('memberId')?.textContent || 'card').replace(/\s+/g, '_');
+
+      // Front image
+      const canvasF = await captureCardElement(front);
+      const linkF = document.createElement('a');
+      linkF.download = `GWGM-ID-${idText}-front.png`;
+      linkF.href = canvasF.toDataURL('image/png');
+      linkF.click();
+
+      // Back image (separate file)
       if (back) {
-        const backWrap = document.getElementById('cardBackWrap');
-        if (backWrap) backWrap.classList.add('visible');
         const canvasB = await captureCardElement(back);
         const linkB = document.createElement('a');
         linkB.download = `GWGM-ID-${idText}-back.png`;
         linkB.href = canvasB.toDataURL('image/png');
-        setTimeout(() => linkB.click(), 400);
+        await new Promise((r) => setTimeout(r, 350));
+        linkB.click();
       }
-      showStatus('Images downloaded (front + back).');
+      showStatus('Two images downloaded: front + back.');
     } catch (err) {
       console.error(err);
-      showStatus('Could not generate the image. Please try again.', true);
+      showStatus('Could not generate the images. Please try again.', true);
     } finally {
       btn.disabled = false;
       btn.innerHTML = original;
@@ -1422,28 +1440,29 @@
       const imgF = canvasF.toDataURL('image/png');
       const { jsPDF } = window.jspdf;
 
-      // Page size = exact card aspect (mm). Use width 90mm (credit-card-ish), height proportional — no trailing whitespace
-      const widthMm = 90;
-      const heightMm = (canvasF.height / canvasF.width) * widthMm;
+      // Tight page size matched to the card (not A4). Wider base for sharper text.
+      const widthMm = 120;
+      const heightMmF = (canvasF.height / canvasF.width) * widthMm;
 
       const pdf = new jsPDF({
-        orientation: widthMm >= heightMm ? 'landscape' : 'portrait',
+        orientation: widthMm >= heightMmF ? 'landscape' : 'portrait',
         unit: 'mm',
-        format: [widthMm, heightMm]
+        format: [widthMm, heightMmF]
       });
-      pdf.addImage(imgF, 'PNG', 0, 0, widthMm, heightMm);
+      // Fill page exactly — no margins / no A4
+      pdf.addImage(imgF, 'PNG', 0, 0, widthMm, heightMmF);
 
       if (back) {
         const canvasB = await captureCardElement(back);
         const imgB = canvasB.toDataURL('image/png');
-        const hB = (canvasB.height / canvasB.width) * widthMm;
-        pdf.addPage([widthMm, hB], widthMm >= hB ? 'landscape' : 'portrait');
-        pdf.addImage(imgB, 'PNG', 0, 0, widthMm, hB);
+        const heightMmB = (canvasB.height / canvasB.width) * widthMm;
+        pdf.addPage([widthMm, heightMmB], widthMm >= heightMmB ? 'landscape' : 'portrait');
+        pdf.addImage(imgB, 'PNG', 0, 0, widthMm, heightMmB);
       }
 
       const idText = (document.getElementById('memberId')?.textContent || 'card').replace(/\s+/g, '_');
       pdf.save(`GWGM-ID-${idText}.pdf`);
-      showStatus('PDF downloaded (front + back, tight crop).');
+      showStatus('PDF downloaded: 2 pages (front + back), tight fit.');
     } catch (err) {
       console.error(err);
       showStatus('Could not generate the PDF. Please try again.', true);
