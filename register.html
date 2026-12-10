@@ -1348,51 +1348,6 @@
   });
   document.getElementById('printBtn').addEventListener('click', () => window.print());
 
-  /* downloadImgBtn replaced below */
-      const link = document.createElement('a');
-      const idText = document.getElementById('memberId').textContent.replace(/\s+/g, '_');
-      link.download = `GWGM-ID-${idText}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showStatus('Image downloaded successfully.');
-    } catch (err) {
-      console.error(err);
-      showStatus('Could not generate the image. Please try again.', true);
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = original;
-      feather.replace();
-    }
-  });
-
-  /* downloadPdfBtn replaced below */
-      const imgData = canvas.toDataURL('image/png');
-      const { jsPDF } = window.jspdf;
-
-      const widthMm = 130;
-      const heightMm = (canvas.height / canvas.width) * widthMm;
-      const pdf = new jsPDF({
-        orientation: widthMm > heightMm ? 'landscape' : 'portrait',
-        unit: 'mm',
-        format: [widthMm + 20, heightMm + 20]
-      });
-      pdf.setFillColor(4, 22, 25);
-      pdf.rect(0, 0, widthMm + 20, heightMm + 20, 'F');
-      pdf.addImage(imgData, 'PNG', 10, 10, widthMm, heightMm);
-
-      const idText = document.getElementById('memberId').textContent.replace(/\s+/g, '_');
-      pdf.save(`GWGM-ID-${idText}.pdf`);
-      showStatus('PDF downloaded successfully.');
-    } catch (err) {
-      console.error(err);
-      showStatus('Could not generate the PDF. Please try again.', true);
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = original;
-      feather.replace();
-    }
-  });
-
   document.addEventListener('DOMContentLoaded', () => {
     showView('register');
   });
@@ -1542,12 +1497,19 @@
     e.preventDefault();
     const errEl = document.getElementById('lookupError');
     if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
-    const id = (document.getElementById('lookupIdInput')?.value || '').trim().toUpperCase();
-    if (!id) return;
+    const rawId = (document.getElementById('lookupIdInput')?.value || '').trim();
+    const id = rawId.toUpperCase();
+    if (!id) {
+      if (errEl) {
+        errEl.textContent = 'Please enter a membership ID.';
+        errEl.classList.remove('hidden');
+      }
+      return;
+    }
     const btn = document.getElementById('lookupSubmitBtn');
     if (btn) { btn.disabled = true; btn.textContent = 'Looking up…'; }
     try {
-      if (!supabaseClient) throw new Error('Lookup is temporarily unavailable.');
+      if (!supabaseClient) throw new Error('Lookup is temporarily unavailable. Please try again later.');
       const { data, error } = await supabaseClient
         .from('members')
         .select('*')
@@ -1555,7 +1517,9 @@
         .limit(1)
         .maybeSingle();
       if (error) throw error;
-      if (!data) throw new Error('No member found with that ID.');
+      if (!data) {
+        throw new Error('Not registered — no member found with ID “' + id + '”. Please register first or check the ID and try again.');
+      }
       const mapped = {
         fullName: data.full_name || '',
         membershipId: data.membership_id || '',
@@ -1582,7 +1546,7 @@
       openLookupModal();
     } catch (err) {
       if (errEl) {
-        errEl.textContent = err.message || 'Lookup failed.';
+        errEl.textContent = err.message || 'Lookup failed. Please try again.';
         errEl.classList.remove('hidden');
       }
     } finally {
