@@ -256,6 +256,20 @@
   /* Mobile desktop-mode viewport */
   html.force-desktop body { min-width: 900px; }
 
+  /* When user accepts desktop mode on a phone */
+  html.force-desktop #idCard .flex.flex-col.sm\:flex-row {
+    flex-direction: row !important;
+  }
+  html.force-desktop #idCard .sm\:w-\[38\%] { width: 38% !important; }
+  html.force-desktop #idCard .sm\:w-\[62\%] { width: 62% !important; }
+  html.force-desktop #idCard {
+    max-width: 48rem !important;
+  }
+  html.force-desktop #desktopModeModal {
+    display: none !important;
+  }
+
+
   :root {
     --page-bg: #FFFFFF;
     --card-bg: #FFFFFF;
@@ -1591,45 +1605,79 @@
     return window.matchMedia('(max-width: 640px)').matches || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
   }
 
+  function closeDesktopModeModal() {
+    const modal = document.getElementById('desktopModeModal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    modal.style.display = 'none';
+  }
+
   function enableDesktopMode() {
+    // Force desktop-width viewport so sm: card layout engages
     let meta = document.querySelector('meta[name="viewport"]');
     if (!meta) {
       meta = document.createElement('meta');
       meta.name = 'viewport';
       document.head.appendChild(meta);
     }
-    meta.setAttribute('content', 'width=1024');
+    meta.setAttribute('content', 'width=1024, initial-scale=0.45, maximum-scale=2, user-scalable=yes');
     document.documentElement.classList.add('force-desktop');
-    // Show back as well
+    document.body.style.minWidth = '900px';
+    document.body.style.overflowX = 'auto';
+
+    // Ensure we are on the card view with back visible
+    const registrationView = document.getElementById('registrationView');
+    const cardView = document.getElementById('cardView');
+    if (registrationView) registrationView.classList.add('hidden');
+    if (cardView) {
+      cardView.classList.remove('hidden');
+      cardView.classList.add('view-fade');
+    }
+    const emptyState = document.getElementById('emptyState');
+    const cardArea = document.getElementById('cardArea');
+    if (emptyState) emptyState.classList.add('hidden');
+    if (cardArea) cardArea.classList.remove('hidden');
     document.getElementById('cardBackWrap')?.classList.add('visible');
-    window.scrollTo(0, 0);
+
+    // Re-populate card if we already have member data
+    if (typeof currentMemberData !== 'undefined' && currentMemberData && currentMemberData.membershipId) {
+      if (typeof populateCard === 'function') populateCard(currentMemberData);
+    } else if (typeof currentMember !== 'undefined' && currentMember && currentMember.membershipId) {
+      if (typeof populateCard === 'function') populateCard(currentMember);
+    }
+
+    closeDesktopModeModal();
+    // Allow layout to settle then scroll to card
+    setTimeout(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      const card = document.getElementById('idCard');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.feather) feather.replace();
+    }, 50);
   }
+
+  // expose for the post-DOM binder below
+  window.enableDesktopMode = enableDesktopMode;
+  window.closeDesktopModeModal = closeDesktopModeModal;
+  window.isMobileViewport = isMobileViewport;
 
   const _origShowView = showView;
   showView = function(view) {
     _origShowView(view);
     if (view === 'card') {
       document.getElementById('cardBackWrap')?.classList.add('visible');
+      // Only prompt when still in a real mobile viewport and not already forced
       if (isMobileViewport() && !document.documentElement.classList.contains('force-desktop')) {
         const modal = document.getElementById('desktopModeModal');
         if (modal) {
           modal.classList.remove('hidden');
           modal.classList.add('flex');
+          modal.style.display = 'flex';
         }
       }
     }
   };
-
-  document.getElementById('desktopModeYes')?.addEventListener('click', () => {
-    const modal = document.getElementById('desktopModeModal');
-    if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
-    enableDesktopMode();
-  });
-  document.getElementById('desktopModeNo')?.addEventListener('click', () => {
-    const modal = document.getElementById('desktopModeModal');
-    if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
-    document.getElementById('cardBackWrap')?.classList.add('visible');
-  });
 
   /* Theme (synced with index/admin via gwgm_dark_mode) */
   function applyTheme(isDark) {
@@ -1684,6 +1732,42 @@
     </div>
   </div>
 </div>
+
+
+<script>
+  // Bind desktop-mode buttons after their HTML is in the DOM
+  (function bindDesktopModeButtons() {
+    function onYes(e) {
+      if (e) e.preventDefault();
+      if (typeof window.enableDesktopMode === 'function') {
+        window.enableDesktopMode();
+      } else {
+        // Fallback
+        const modal = document.getElementById('desktopModeModal');
+        if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); modal.style.display = 'none'; }
+        let meta = document.querySelector('meta[name="viewport"]');
+        if (meta) meta.setAttribute('content', 'width=1024, initial-scale=0.45');
+        document.documentElement.classList.add('force-desktop');
+        document.getElementById('registrationView')?.classList.add('hidden');
+        document.getElementById('cardView')?.classList.remove('hidden');
+        document.getElementById('cardBackWrap')?.classList.add('visible');
+      }
+    }
+    function onNo(e) {
+      if (e) e.preventDefault();
+      if (typeof window.closeDesktopModeModal === 'function') window.closeDesktopModeModal();
+      else {
+        const modal = document.getElementById('desktopModeModal');
+        if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); modal.style.display = 'none'; }
+      }
+      document.getElementById('cardBackWrap')?.classList.add('visible');
+    }
+    const yes = document.getElementById('desktopModeYes');
+    const no = document.getElementById('desktopModeNo');
+    if (yes) yes.addEventListener('click', onYes);
+    if (no) no.addEventListener('click', onNo);
+  })();
+</script>
 
 </body>
 </html>
