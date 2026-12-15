@@ -592,10 +592,6 @@
               <div class="field-focus rounded-lg border border-brand/15 bg-white transition">
                 <select required id="branch" name="branch" class="w-full bg-transparent px-3.5 py-2.5 rounded-lg outline-none text-brand">
                   <option value="" disabled selected>Select a branch</option>
-                  <option>Port Harcourt Branch</option>
-                  <option>Uyo City HQ</option>
-                  <option>Eket Branch</option>
-                  <option>Aksu Branch</option>
                 </select>
               </div>
             </div>
@@ -667,18 +663,6 @@
               <div class="field-focus rounded-lg border border-brand/15 bg-white transition">
                 <select required id="areaOfInterest" name="areaOfInterest" class="w-full bg-transparent px-3.5 py-2.5 rounded-lg outline-none text-brand">
                   <option value="" disabled selected>Select an area</option>
-                  <option>Member</option>
-                  <option>Usher</option>
-                  <option>Children</option>
-                  <option>Prayer</option>
-                  <option>Evangelism</option>
-                  <option>Christianaires</option>
-                  <option>Musicians</option>
-                  <option>Media</option>
-                  <option>Technical Unit</option>
-                  <option>Protocol</option>
-                  <option>Creativity</option>
-                  <option>Welfare</option>
                 </select>
               </div>
             </div>
@@ -923,6 +907,58 @@
   if (!supabaseClient) {
     console.warn('Supabase is not configured yet. Set SUPABASE_URL and SUPABASE_ANON_KEY. Local cache only until then.');
   }
+
+  /** Populate branch + area-of-interest selects from Supabase (managed in admin). */
+  async function loadBranchAndInterestOptions() {
+    const branchSel = document.getElementById('branch');
+    const interestSel = document.getElementById('areaOfInterest');
+    if (!supabaseClient) return;
+
+    const keepValue = (sel) => (sel && sel.value) || '';
+
+    try {
+      const { data: branches, error: bErr } = await supabaseClient
+        .from('branches')
+        .select('id, name, is_active, sort_order')
+        .eq('is_active', true)
+        .order('sort_order', { ascending: true })
+        .order('name', { ascending: true });
+      if (bErr) throw bErr;
+      if (branchSel) {
+        const prev = keepValue(branchSel);
+        branchSel.innerHTML = '<option value="" disabled selected>Select a branch</option>' +
+          (branches || []).map(b => `<option value="${String(b.name).replace(/"/g, '&quot;')}">${String(b.name).replace(/</g, '&lt;')}</option>`).join('');
+        if (prev) {
+          branchSel.value = prev;
+          if (!branchSel.value) branchSel.selectedIndex = 0;
+        }
+      }
+    } catch (err) {
+      console.warn('[register] branches load failed:', err.message || err);
+    }
+
+    try {
+      const { data: areas, error: aErr } = await supabaseClient
+        .from('areas_of_interest')
+        .select('id, name, is_active, sort_order')
+        .eq('is_active', true)
+        .order('sort_order', { ascending: true })
+        .order('name', { ascending: true });
+      if (aErr) throw aErr;
+      if (interestSel) {
+        const prev = keepValue(interestSel);
+        interestSel.innerHTML = '<option value="" disabled selected>Select an area</option>' +
+          (areas || []).map(a => `<option value="${String(a.name).replace(/"/g, '&quot;')}">${String(a.name).replace(/</g, '&lt;')}</option>`).join('');
+        if (prev) {
+          interestSel.value = prev;
+          if (!interestSel.value) interestSel.selectedIndex = 0;
+        }
+      }
+    } catch (err) {
+      console.warn('[register] areas_of_interest load failed:', err.message || err);
+    }
+  }
+  loadBranchAndInterestOptions();
 
   const AUTHORIZING_OFFICER = 'Pst. Georgewealth';
   let currentMemberData = null;
@@ -1479,51 +1515,10 @@
     openFicOtpModal(phone + (normPhone ? `  ·  ${normPhone}` : ''));
   });
 
-  document.getElementById('ficOtpCancel')?.addEventListener('click', () => {
-    closeFicOtpModal();
-  });
-  document.getElementById('ficOtpModal')?.addEventListener('click', (e) => {
-    if (e.target && e.target.id === 'ficOtpModal') closeFicOtpModal();
-  });
-  document.getElementById('ficOtpConfirm')?.addEventListener('click', async () => {
-    const err = document.getElementById('ficOtpError');
-    const input = document.getElementById('ficOtpInput');
-    const btn = document.getElementById('ficOtpConfirm');
-    if (err) { err.classList.add('hidden'); err.textContent = ''; }
-    const code = (input && input.value || '').trim().replace(/\D/g, '');
-    if (code.length !== 6) {
-      if (err) {
-        err.textContent = 'Enter the 6-digit code from your branch admin.';
-        err.classList.remove('hidden');
-      }
-      return;
-    }
-    if (!pendingMemberPayload) {
-      if (err) {
-        err.textContent = 'Session expired. Close this dialog and submit the form again.';
-        err.classList.remove('hidden');
-      }
-      return;
-    }
-    if (btn) { btn.disabled = true; btn.textContent = 'Verifying…'; }
-    try {
-      await completeRegistrationAfterFic(pendingMemberPayload, code);
-    } catch (ex) {
-      console.error(ex);
-      if (err) {
-        err.textContent = ex.message || 'Verification failed. Ask the admin for a new code.';
-        err.classList.remove('hidden');
-      }
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = 'Verify & continue'; }
-    }
-  });
-  document.getElementById('ficOtpInput')?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      document.getElementById('ficOtpConfirm')?.click();
-    }
-  });
+  // FIC modal listeners are bound after the modal markup exists (see bindFicOtpControls below).
+  window.closeFicOtpModal = closeFicOtpModal;
+  window.completeRegistrationAfterFic = completeRegistrationAfterFic;
+  window.__getPendingMemberPayload = () => pendingMemberPayload;
 
   // ============================= ID card view =============================
   const emptyState = document.getElementById('emptyState');
@@ -1947,8 +1942,8 @@
 </script>
 
 <!-- FIC OTP verification modal -->
-<div id="ficOtpModal" class="fixed inset-0 z-[125] hidden items-center justify-center p-5" style="background:rgba(4,22,25,0.88);backdrop-filter:blur(8px)" aria-modal="true" role="dialog">
-  <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl" style="color:#111">
+<div id="ficOtpModal" class="fixed inset-0 z-[125] hidden items-center justify-center p-5" style="background:rgba(4,22,25,0.88);backdrop-filter:blur(8px);pointer-events:auto" aria-modal="true" role="dialog">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative z-[126]" style="color:#111;pointer-events:auto">
     <div class="flex items-center gap-3 mb-4">
       <div class="w-11 h-11 rounded-full bg-teal/15 border border-teal/40 flex items-center justify-center shrink-0">
         <i data-feather="shield" class="w-5 h-5" style="color:#00C9A3"></i>
@@ -2091,6 +2086,97 @@
       if (typeof enterEditMode === 'function') enterEditMode();
       else if (typeof showView === 'function') showView('register');
     });
+
+    if (window.feather) feather.replace();
+  })();
+
+  // Bind FIC OTP controls AFTER modal markup exists (earlier script runs before this HTML).
+  (function bindFicOtpControls() {
+    function closeModal() {
+      if (typeof window.closeFicOtpModal === 'function') window.closeFicOtpModal();
+      else {
+        const modal = document.getElementById('ficOtpModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+        document.body.style.overflow = '';
+      }
+    }
+
+    async function onConfirm(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const err = document.getElementById('ficOtpError');
+      const input = document.getElementById('ficOtpInput');
+      const btn = document.getElementById('ficOtpConfirm');
+      if (err) { err.classList.add('hidden'); err.textContent = ''; }
+      const code = (input && input.value || '').trim().replace(/\D/g, '');
+      if (code.length !== 6) {
+        if (err) {
+          err.textContent = 'Enter the 6-digit code from your branch admin.';
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+      const payload = typeof window.__getPendingMemberPayload === 'function'
+        ? window.__getPendingMemberPayload()
+        : null;
+      if (!payload) {
+        if (err) {
+          err.textContent = 'Session expired. Close this dialog and submit the form again.';
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.textContent = 'Verifying…'; }
+      try {
+        if (typeof window.completeRegistrationAfterFic === 'function') {
+          await window.completeRegistrationAfterFic(payload, code);
+        }
+      } catch (ex) {
+        console.error(ex);
+        if (err) {
+          err.textContent = ex.message || 'Verification failed. Ask the admin for a new code.';
+          err.classList.remove('hidden');
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Verify & continue'; }
+      }
+    }
+
+    const cancelBtn = document.getElementById('ficOtpCancel');
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closeModal();
+      });
+    }
+
+    const confirmBtn = document.getElementById('ficOtpConfirm');
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', onConfirm);
+    }
+
+    const modal = document.getElementById('ficOtpModal');
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'ficOtpModal') closeModal();
+      });
+    }
+
+    const input = document.getElementById('ficOtpInput');
+    if (input) {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          onConfirm(e);
+        }
+      });
+    }
 
     if (window.feather) feather.replace();
   })();
