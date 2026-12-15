@@ -878,7 +878,21 @@ html{display:none !important}
               <h2 class="font-display font-semibold text-lg text-royal-deep">Registered Members Directory</h2>
               <p class="text-sm text-ink/60 mt-1" id="memberCount">—</p>
             </div>
-            <button id="exportMembers" type="button" class="btn btn-ghost"><i data-feather="download" class="w-4 h-4"></i> Export CSV</button>
+            <div class="flex flex-wrap gap-2">
+              <button id="exportMembers" type="button" class="btn btn-ghost"><i data-feather="download" class="w-4 h-4"></i> Export CSV</button>
+            </div>
+          </div>
+
+          <div id="wipeMembersOwnerWrap" class="hidden mb-5 p-4 rounded-xl border border-red-200 bg-red-50">
+            <p class="text-sm font-semibold text-red-800">Owner only — wipe members directory</p>
+            <p class="text-xs text-red-700/80 mt-1">This permanently deletes every row in the members table. Type <code class="font-semibold">deletemembersdirectory</code> exactly, then confirm.</p>
+            <div class="mt-3 flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+              <input id="wipeMembersPhrase" type="text" class="field text-sm flex-1" placeholder="Type: deletemembersdirectory" autocomplete="off" />
+              <button type="button" id="wipeMembersBtn" class="btn btn-danger shrink-0" disabled>
+                <i data-feather="trash-2" class="w-4 h-4"></i> Wipe directory
+              </button>
+            </div>
+            <p id="wipeMembersError" class="hidden text-sm text-red-700 mt-2"></p>
           </div>
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
@@ -965,19 +979,19 @@ html{display:none !important}
       </section>
 
       <!-- ==================== FIC AUTHENTICATOR ==================== -->
-      <section id="panelFic" class="panel">
+      <section id="panelFic" class="panel space-y-6">
         <div class="card p-6 sm:p-7">
           <h2 class="font-display font-semibold text-lg text-royal-deep">Family Integration Class (FIC) Authenticator</h2>
           <p class="text-sm text-ink/60 mt-1">
-            Generate a one-time 6-digit code for a new member who has completed the Family Integration Class.
-            Share the code with them so they can finish registration on the membership portal. Codes expire after <strong>5 minutes</strong>.
+            Generate a one-time 6-digit code for a member who completed FIC. Codes are valid for <strong>24 hours</strong>.
+            Only <strong>registered</strong> numbers are kept in the permanent log — pending codes are temporary and expired rows are deleted.
           </p>
 
           <form id="ficForm" class="mt-5 grid sm:grid-cols-[1fr_auto] gap-3 items-end">
             <div>
               <label for="ficPhone" class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Phone number (11 digits)</label>
               <input id="ficPhone" type="tel" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="08012345678" class="field" required autocomplete="off" />
-              <p class="text-[11px] text-ink/50 mt-1">Nigerian local format only — starts with 0, 11 digits. Matches +234 numbers on the registration page.</p>
+              <p class="text-[11px] text-ink/50 mt-1">Nigerian local format — 11 digits starting with 0. Matches +234 on the registration page.</p>
             </div>
             <button type="submit" id="ficAuthBtn" class="btn btn-primary shrink-0">
               <i data-feather="shield" class="w-4 h-4"></i> Authenticate
@@ -994,18 +1008,38 @@ html{display:none !important}
               </div>
               <div class="text-right">
                 <p class="text-xs font-semibold uppercase tracking-wide text-ink/50">Expires in</p>
-                <p id="ficCountdown" class="mt-1 font-display font-bold text-2xl text-teal">05:00</p>
+                <p id="ficCountdown" class="mt-1 font-display font-bold text-2xl text-teal">24:00:00</p>
               </div>
             </div>
-            <p class="text-[11px] text-ink/50 mt-3">Tell the member to enter this code on the registration page after filling their details. The timer stops automatically once they register successfully.</p>
+            <p class="text-[11px] text-ink/50 mt-3">Share this code with the member. The timer stops when they register successfully.</p>
           </div>
         </div>
 
-        <div class="card p-6 sm:p-7 mt-6">
+        <div class="card p-6 sm:p-7">
+          <h3 class="font-display font-semibold text-base text-royal-deep">Batch codes from spreadsheet</h3>
+          <p class="text-sm text-ink/60 mt-1">
+            Upload a CSV exported from Google Sheets. Required column: <code class="text-teal">phone</code>. Optional: <code class="text-teal">name</code>.
+            Each row gets a unique 24-hour code. Then export a sheet of name, phone, and code to share with branch admins.
+          </p>
+          <div class="mt-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+            <input id="ficBatchFile" type="file" accept=".csv,text/csv" class="field text-sm flex-1" />
+            <button type="button" id="ficBatchBtn" class="btn btn-primary shrink-0">
+              <i data-feather="upload" class="w-4 h-4"></i> Generate batch codes
+            </button>
+            <button type="button" id="ficExportBtn" class="btn btn-ghost shrink-0" disabled>
+              <i data-feather="download" class="w-4 h-4"></i> Export codes (CSV)
+            </button>
+          </div>
+          <p id="ficBatchError" class="hidden text-sm text-red-600 mt-2"></p>
+          <p id="ficBatchSuccess" class="hidden text-sm text-teal mt-2 font-medium"></p>
+          <div id="ficBatchPreview" class="mt-4 space-y-2 max-h-72 overflow-y-auto"></div>
+        </div>
+
+        <div class="card p-6 sm:p-7">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h3 class="font-display font-semibold text-base text-royal-deep">FIC authentication log</h3>
-              <p class="text-sm text-ink/60 mt-0.5">Pending codes, registered numbers, and expired sessions.</p>
+              <h3 class="font-display font-semibold text-base text-royal-deep">Registered FIC numbers</h3>
+              <p class="text-sm text-ink/60 mt-0.5">Permanent log — only numbers that completed registration after a valid code.</p>
             </div>
             <button type="button" id="ficRefreshBtn" class="btn btn-ghost !py-2 !px-3 !text-sm">
               <i data-feather="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
@@ -3533,10 +3567,11 @@ document.querySelectorAll('.nav-item[data-panel]').forEach(item => {
 });
 
 /* =========================================================================
-   FIC AUTHENTICATOR — Family Integration Class one-time codes
+   FIC AUTHENTICATOR — 24h codes; permanent DB rows only for REGISTERED
    ========================================================================= */
 let ficCountdownTimer = null;
-let ficActiveRow = null; // { phone, code, expiresAt, id }
+let ficActiveRow = null;
+let ficBatchRows = []; // last batch for CSV export: { name, phone, code, expires_at }
 
 function normalizeNgPhone(raw) {
   let d = String(raw || '').replace(/\D/g, '');
@@ -3546,11 +3581,12 @@ function normalizeNgPhone(raw) {
 }
 
 function formatCountdown(ms) {
-  if (ms <= 0) return '00:00';
-  const total = Math.ceil(ms / 1000);
-  const m = Math.floor(total / 60);
+  if (ms <= 0) return '00:00:00';
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
   const s = total % 60;
-  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
 }
 
 function stopFicCountdown() {
@@ -3571,11 +3607,11 @@ function startFicCountdown(expiresAtIso) {
       stopFicCountdown();
       if (el) el.textContent = 'Expired';
       ficActiveRow = null;
-      loadFicList();
+      hideFicActive();
     }
   };
   tick();
-  ficCountdownTimer = setInterval(tick, 250);
+  ficCountdownTimer = setInterval(tick, 1000);
 }
 
 function showFicActive(row) {
@@ -3595,87 +3631,45 @@ function hideFicActive() {
   if (wrap) wrap.classList.add('hidden');
 }
 
-function ficStatusBadge(row) {
-  const st = (row.status || '').toLowerCase();
-  if (st === 'used') return '<span class="badge badge-on">Registered</span>';
-  if (st === 'pending') {
-    const expired = row.expires_at && new Date(row.expires_at).getTime() <= Date.now();
-    if (expired) return '<span class="badge badge-off">Expired</span>';
-    return '<span class="badge badge-main">Pending</span>';
-  }
-  if (st === 'expired') return '<span class="badge badge-off">Expired</span>';
-  return `<span class="badge badge-off">${esc(st || '—')}</span>`;
-}
-
+/** Permanent log: registered only */
 async function loadFicList() {
   if (!sb) return;
   const list = $('ficList');
   if (!list) return;
   try {
-    const { data, error } = await sb.rpc('admin_list_fic_authentications');
+    const { data, error } = await sb.rpc('admin_list_fic_registered');
     if (error) throw error;
     const rows = data || [];
 
-    // If active pending row was used, clear the big code card
+    // Clear active card if that phone is now registered
     if (ficActiveRow) {
-      const still = rows.find(r =>
-        r.phone_normalized === ficActiveRow.phone_normalized &&
-        r.status === 'pending' &&
-        r.expires_at && new Date(r.expires_at).getTime() > Date.now()
-      );
-      if (!still) hideFicActive();
-      else {
-        // refresh expiry / code if server rotated
-        showFicActive(still);
-      }
+      const registered = rows.some(r => r.phone_normalized === ficActiveRow.phone_normalized);
+      if (registered) hideFicActive();
     }
 
     if (!rows.length) {
-      list.innerHTML = '<p class="text-sm text-ink/50 italic">No FIC authentications yet. Enter a phone number above to generate a code.</p>';
+      list.innerHTML = '<p class="text-sm text-ink/50 italic">No registered FIC numbers yet. Codes become permanent only after successful membership registration.</p>';
       return;
     }
 
-    list.innerHTML = rows.map(r => {
-      const expired = r.status === 'pending' && r.expires_at && new Date(r.expires_at).getTime() <= Date.now();
-      const effectiveStatus = expired ? 'expired' : r.status;
-      const canReauth = effectiveStatus === 'expired' || r.status === 'expired';
-      const usedMeta = r.status === 'used'
-        ? ` · Registered${r.membership_id ? ' as ' + esc(r.membership_id) : ''}${r.used_at ? ' · ' + fmtDate(r.used_at) : ''}`
-        : (r.expires_at ? ' · Expires ' + new Date(r.expires_at).toLocaleTimeString() : '');
-      return `
-        <div class="list-item" data-fic-id="${esc(r.id)}" data-fic-phone="${esc(r.phone_normalized || '')}">
-          <div class="w-10 h-10 rounded-full bg-lavender flex items-center justify-center shrink-0">
-            <i data-feather="smartphone" class="w-4 h-4 text-ink/60"></i>
-          </div>
-          <div class="min-w-0 flex-1">
-            <p class="font-medium text-royal-deep truncate">${esc(r.phone_normalized || r.phone_display || '')}</p>
-            <p class="text-[11px] text-ink/40">
-              ${r.status === 'pending' && !expired ? 'Code <span class="font-semibold tracking-widest">' + esc(r.code) + '</span>' : 'Code hidden'}
-              ${usedMeta}
-            </p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            ${ficStatusBadge({ ...r, status: effectiveStatus })}
-            ${canReauth ? `<button type="button" class="btn btn-ghost !py-1.5 !px-3 !text-xs" data-fic-reauth="${esc(r.phone_normalized || '')}">Reauthenticate</button>` : ''}
-          </div>
+    list.innerHTML = rows.map(r => `
+      <div class="list-item">
+        <div class="w-10 h-10 rounded-full bg-lavender flex items-center justify-center shrink-0">
+          <i data-feather="check-circle" class="w-4 h-4 text-ink/60"></i>
         </div>
-      `;
-    }).join('');
-
+        <div class="min-w-0 flex-1">
+          <p class="font-medium text-royal-deep truncate">${esc(r.phone_normalized || r.phone_display || '')}${r.display_name ? ' · ' + esc(r.display_name) : ''}</p>
+          <p class="text-[11px] text-ink/40">
+            Registered${r.membership_id ? ' as ' + esc(r.membership_id) : ''}${r.used_at ? ' · ' + fmtDate(r.used_at) : ''}
+          </p>
+        </div>
+        <span class="badge badge-on shrink-0">Registered</span>
+      </div>
+    `).join('');
     feather.replace();
-
-    list.querySelectorAll('[data-fic-reauth]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const phone = btn.getAttribute('data-fic-reauth');
-        if (phone) {
-          $('ficPhone').value = phone;
-          $('ficForm').requestSubmit();
-        }
-      });
-    });
   } catch (err) {
     console.error(err);
-    list.innerHTML = `<p class="text-sm text-red-600">Could not load FIC log: ${esc(err.message || err)}</p>`;
+    list.innerHTML = `<p class="text-sm text-red-600">Could not load registered FIC numbers: ${esc(err.message || err)}</p>`;
   }
 }
 
@@ -3703,11 +3697,19 @@ on('ficForm', 'submit', async (e) => {
     if (error) throw error;
     const row = data || {};
     showFicActive(row);
+    ficBatchRows = [{
+      name: '',
+      phone: row.phone_normalized || norm,
+      code: row.code,
+      expires_at: row.expires_at
+    }];
+    const exportBtn = $('ficExportBtn');
+    if (exportBtn) exportBtn.disabled = false;
     if (okEl) {
-      okEl.textContent = `Code generated for ${row.phone_normalized}. Valid for 5 minutes.`;
+      okEl.textContent = `Code generated for ${row.phone_normalized}. Valid for 24 hours.`;
       okEl.classList.remove('hidden');
     }
-    toast('FIC code generated');
+    toast('FIC code generated (24h)');
     loadFicList();
   } catch (err) {
     if (errEl) {
@@ -3720,16 +3722,135 @@ on('ficForm', 'submit', async (e) => {
   }
 });
 
+function parseCsvText(text) {
+  const lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim());
+  if (!lines.length) return [];
+  const splitLine = (line) => {
+    const out = [];
+    let cur = '';
+    let inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+        else inQ = !inQ;
+      } else if (ch === ',' && !inQ) {
+        out.push(cur.trim());
+        cur = '';
+      } else cur += ch;
+    }
+    out.push(cur.trim());
+    return out;
+  };
+  const headers = splitLine(lines[0]).map(h => h.toLowerCase().replace(/\s+/g, '_'));
+  const phoneIdx = headers.findIndex(h => ['phone', 'phone_number', 'mobile', 'number', 'tel'].includes(h));
+  const nameIdx = headers.findIndex(h => ['name', 'full_name', 'fullname', 'member_name'].includes(h));
+  const rows = [];
+  for (let i = 1; i < lines.length; i++) {
+    const cols = splitLine(lines[i]);
+    if (!cols.length) continue;
+    let phone = phoneIdx >= 0 ? cols[phoneIdx] : cols[0];
+    let name = nameIdx >= 0 ? cols[nameIdx] : (cols.length > 1 && phoneIdx !== 0 ? cols[0] : '');
+    phone = normalizeNgPhone(phone);
+    if (phone.length === 11 && phone[0] === '0') {
+      rows.push({ phone, name: (name || '').trim() });
+    }
+  }
+  return rows;
+}
+
+on('ficBatchBtn', 'click', async () => {
+  const errEl = $('ficBatchError');
+  const okEl = $('ficBatchSuccess');
+  const preview = $('ficBatchPreview');
+  if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
+  if (okEl) { okEl.classList.add('hidden'); okEl.textContent = ''; }
+  const fileInput = $('ficBatchFile');
+  const file = fileInput && fileInput.files && fileInput.files[0];
+  if (!file) {
+    if (errEl) { errEl.textContent = 'Choose a CSV file exported from Google Sheets first.'; errEl.classList.remove('hidden'); }
+    return;
+  }
+  const btn = $('ficBatchBtn');
+  if (btn) btn.disabled = true;
+  try {
+    const text = await file.text();
+    const parsed = parseCsvText(text);
+    if (!parsed.length) {
+      throw new Error('No valid 11-digit phone numbers found. Use a header row with phone (and optional name).');
+    }
+    const { data, error } = await sb.rpc('admin_generate_fic_codes_batch', {
+      p_rows: parsed.map(r => ({ phone: r.phone, name: r.name || null }))
+    });
+    if (error) throw error;
+    const results = Array.isArray(data) ? data : (data && data.results) || [];
+    ficBatchRows = results.map(r => ({
+      name: r.display_name || r.name || '',
+      phone: r.phone_normalized || r.phone || '',
+      code: r.code || '',
+      expires_at: r.expires_at || '',
+      error: r.error || null
+    }));
+    const okCount = ficBatchRows.filter(r => r.code && !r.error).length;
+    const exportBtn = $('ficExportBtn');
+    if (exportBtn) exportBtn.disabled = okCount === 0;
+    if (preview) {
+      preview.innerHTML = ficBatchRows.map(r => `
+        <div class="list-item">
+          <div class="min-w-0 flex-1">
+            <p class="font-medium text-royal-deep truncate">${esc(r.name || '—')} · ${esc(r.phone)}</p>
+            <p class="text-[11px] text-ink/40">${r.error ? esc(r.error) : ('Code <span class="font-semibold tracking-widest">' + esc(r.code) + '</span> · expires ' + (r.expires_at ? new Date(r.expires_at).toLocaleString() : '24h'))}</p>
+          </div>
+          ${r.error ? '<span class="badge badge-off">Skipped</span>' : '<span class="badge badge-main">24h code</span>'}
+        </div>
+      `).join('');
+      feather.replace();
+    }
+    if (okEl) {
+      okEl.textContent = `Generated ${okCount} of ${ficBatchRows.length} codes (valid 24 hours). Export CSV to open in Google Sheets.`;
+      okEl.classList.remove('hidden');
+    }
+    toast(`Batch: ${okCount} codes generated`);
+    loadFicList();
+  } catch (err) {
+    if (errEl) {
+      errEl.textContent = err.message || 'Batch generation failed.';
+      errEl.classList.remove('hidden');
+    }
+    toast(err.message || 'Batch failed', true);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+});
+
+on('ficExportBtn', 'click', () => {
+  const rows = ficBatchRows.filter(r => r.code && !r.error);
+  if (!rows.length) {
+    toast('No codes to export', true);
+    return;
+  }
+  const headers = ['name', 'phone', 'code', 'expires_at'];
+  const lines = [headers.join(',')].concat(rows.map(r =>
+    headers.map(h => `"${String(r[h] == null ? '' : r[h]).replace(/"/g, '""')}"`).join(',')
+  ));
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `gwgm-fic-codes-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('CSV exported — open in Google Sheets');
+});
+
 on('ficRefreshBtn', 'click', () => loadFicList());
 
-// Poll FIC list while panel is open so "Registered" appears when member completes signup
 let ficPollTimer = null;
 function startFicPoll() {
   stopFicPoll();
   ficPollTimer = setInterval(() => {
     const panel = $('panelFic');
     if (panel && panel.classList.contains('active')) loadFicList();
-  }, 8000);
+  }, 10000);
 }
 function stopFicPoll() {
   if (ficPollTimer) { clearInterval(ficPollTimer); ficPollTimer = null; }
@@ -3777,7 +3898,58 @@ function applyAdminOwnerUi() {
   const emailInput = $('newAdminEmail');
   if (grantBtn) grantBtn.disabled = !owner;
   if (emailInput) emailInput.disabled = !owner;
+
+  const wipeWrap = $('wipeMembersOwnerWrap');
+  if (wipeWrap) wipeWrap.classList.toggle('hidden', !owner);
+  updateWipeMembersBtn();
 }
+
+function updateWipeMembersBtn() {
+  const phrase = ($('wipeMembersPhrase') && $('wipeMembersPhrase').value || '').trim();
+  const btn = $('wipeMembersBtn');
+  if (btn) btn.disabled = !(isOwnerUser() && phrase === 'deletemembersdirectory');
+}
+
+on('wipeMembersPhrase', 'input', updateWipeMembersBtn);
+
+on('wipeMembersBtn', 'click', async () => {
+  const errEl = $('wipeMembersError');
+  if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
+  if (!isOwnerUser()) {
+    if (errEl) { errEl.textContent = 'Only the owner can wipe the members directory.'; errEl.classList.remove('hidden'); }
+    return;
+  }
+  const phrase = ($('wipeMembersPhrase') && $('wipeMembersPhrase').value || '').trim();
+  if (phrase !== 'deletemembersdirectory') {
+    if (errEl) { errEl.textContent = 'Type deletemembersdirectory exactly to enable wipe.'; errEl.classList.remove('hidden'); }
+    return;
+  }
+  const ok = await gwgmConfirm(
+    'This will permanently delete ALL members. This cannot be undone. Continue?',
+    'Wipe all members'
+  );
+  if (!ok) return;
+  const btn = $('wipeMembersBtn');
+  if (btn) btn.disabled = true;
+  try {
+    const { data, error } = await sb.rpc('owner_wipe_members_directory', {
+      p_confirm_phrase: 'deletemembersdirectory'
+    });
+    if (error) throw error;
+    if (data && data.ok === false) throw new Error(data.error || 'Wipe failed');
+    toast(`Members directory wiped (${(data && data.deleted) || 0} rows)`);
+    if ($('wipeMembersPhrase')) $('wipeMembersPhrase').value = '';
+    updateWipeMembersBtn();
+    loadMembers();
+  } catch (err) {
+    if (errEl) {
+      errEl.textContent = err.message || 'Could not wipe members.';
+      errEl.classList.remove('hidden');
+    }
+    toast(err.message || 'Wipe failed', true);
+    updateWipeMembersBtn();
+  }
+});
 
 async function loadAdmins() {
   const { data, error } = await sb.from('admin_users').select('*').order('created_at', { ascending: true });
