@@ -294,6 +294,7 @@ html{display:none !important}
       <div class="nav-item" data-panel="panelSubscribers"><i data-feather="mail" class="w-4 h-4"></i> Subscribers</div>
       <div class="nav-item" data-panel="panelRegistrations"><i data-feather="clipboard" class="w-4 h-4"></i> Registrations</div>
       <div class="nav-item" data-panel="panelMembers"><i data-feather="credit-card" class="w-4 h-4"></i> Members Directory</div>
+      <div class="nav-item" data-panel="panelBranchesInterests"><i data-feather="map-pin" class="w-4 h-4"></i> Branches &amp; Interests</div>
       <div class="nav-item" data-panel="panelFic"><i data-feather="shield" class="w-4 h-4"></i> FIC Authenticator</div>
       <div class="nav-item" data-panel="panelAdmins"><i data-feather="user-plus" class="w-4 h-4"></i> Admin Users</div>
       <div class="nav-item" data-panel="panelPassword"><i data-feather="lock" class="w-4 h-4"></i> Change Password</div>
@@ -925,6 +926,41 @@ html{display:none !important}
 
           <div id="memberList" class="space-y-3"></div>
           <div id="memberPager" class="mt-4"></div>
+        </div>
+      </section>
+
+      <!-- ==================== BRANCHES & AREAS OF INTEREST ==================== -->
+      <section id="panelBranchesInterests" class="panel space-y-6">
+        <div class="card p-6 sm:p-7">
+          <h2 class="font-display font-semibold text-lg text-royal-deep">Church branches</h2>
+          <p class="text-sm text-ink/60 mt-1">Branches listed here appear on the membership registration form. Inactive branches are hidden from new registrations.</p>
+          <form id="branchForm" class="mt-5 flex flex-col sm:flex-row gap-3 items-end">
+            <div class="flex-1 w-full">
+              <label for="branchNameInput" class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Branch name</label>
+              <input id="branchNameInput" type="text" class="field" placeholder="e.g. Uyo City HQ" required maxlength="120" />
+            </div>
+            <button type="submit" class="btn btn-primary shrink-0">
+              <i data-feather="plus" class="w-4 h-4"></i> Add branch
+            </button>
+          </form>
+          <p id="branchError" class="hidden text-sm text-red-600 mt-2"></p>
+          <div id="branchAdminList" class="mt-5 space-y-2"></div>
+        </div>
+
+        <div class="card p-6 sm:p-7">
+          <h2 class="font-display font-semibold text-lg text-royal-deep">Areas of interest</h2>
+          <p class="text-sm text-ink/60 mt-1">These options appear on the membership registration form. Add or remove units/departments as needed.</p>
+          <form id="interestForm" class="mt-5 flex flex-col sm:flex-row gap-3 items-end">
+            <div class="flex-1 w-full">
+              <label for="interestNameInput" class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Area / department</label>
+              <input id="interestNameInput" type="text" class="field" placeholder="e.g. Usher" required maxlength="120" />
+            </div>
+            <button type="submit" class="btn btn-primary shrink-0">
+              <i data-feather="plus" class="w-4 h-4"></i> Add area
+            </button>
+          </form>
+          <p id="interestError" class="hidden text-sm text-red-600 mt-2"></p>
+          <div id="interestAdminList" class="mt-5 space-y-2"></div>
         </div>
       </section>
 
@@ -3302,6 +3338,198 @@ on('exportMembers', 'click', () => {
   a.download = `gwgm-members-${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
   URL.revokeObjectURL(a.href);
+});
+
+/* =========================================================================
+   BRANCHES & AREAS OF INTEREST (driven by Supabase; used on register.html)
+   ========================================================================= */
+async function loadBranchesAdmin() {
+  if (!sb) return;
+  const list = $('branchAdminList');
+  if (!list) return;
+  try {
+    const { data, error } = await sb
+      .from('branches')
+      .select('*')
+      .order('sort_order', { ascending: true })
+      .order('name', { ascending: true });
+    if (error) throw error;
+    const rows = data || [];
+
+    // Keep members filter in sync
+    const filter = $('filterBranch');
+    if (filter) {
+      const prev = filter.value;
+      filter.innerHTML = '<option value="">All branches</option>' +
+        rows.filter(b => b.is_active !== false).map(b =>
+          `<option value="${esc(b.name)}">${esc(b.name)}</option>`
+        ).join('');
+      if (prev) filter.value = prev;
+    }
+
+    if (!rows.length) {
+      list.innerHTML = '<p class="text-sm text-ink/50 italic">No branches yet. Add one above.</p>';
+      return;
+    }
+    list.innerHTML = rows.map(b => `
+      <div class="list-item">
+        <div class="w-10 h-10 rounded-full bg-lavender flex items-center justify-center shrink-0">
+          <i data-feather="map-pin" class="w-4 h-4 text-ink/60"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="font-medium text-royal-deep truncate">${esc(b.name)}</p>
+          <p class="text-[11px] text-ink/40">${b.is_active === false ? 'Hidden from registration' : 'Visible on registration'}</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="btn btn-ghost !py-1.5 !px-3 !text-xs" data-branch-toggle="${esc(b.id)}" data-active="${b.is_active === false ? '0' : '1'}">
+            ${b.is_active === false ? 'Show' : 'Hide'}
+          </button>
+          <button type="button" class="btn btn-danger !py-1.5 !px-3 !text-xs" data-branch-del="${esc(b.id)}">Remove</button>
+        </div>
+      </div>
+    `).join('');
+    feather.replace();
+
+    list.querySelectorAll('[data-branch-del]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const ok = await gwgmConfirm('Remove this branch? It will no longer appear on the registration form.', 'Remove');
+        if (!ok) return;
+        const { error } = await sb.from('branches').delete().eq('id', btn.dataset.branchDel);
+        if (error) { toast(error.message, true); return; }
+        toast('Branch removed');
+        loadBranchesAdmin();
+      });
+    });
+    list.querySelectorAll('[data-branch-toggle]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const next = btn.dataset.active === '1' ? false : true;
+        const { error } = await sb.from('branches').update({ is_active: next, updated_at: new Date().toISOString() }).eq('id', btn.dataset.branchToggle);
+        if (error) { toast(error.message, true); return; }
+        loadBranchesAdmin();
+      });
+    });
+  } catch (err) {
+    console.error(err);
+    list.innerHTML = `<p class="text-sm text-red-600">Could not load branches: ${esc(err.message || err)}</p>`;
+  }
+}
+
+async function loadInterestsAdmin() {
+  if (!sb) return;
+  const list = $('interestAdminList');
+  if (!list) return;
+  try {
+    const { data, error } = await sb
+      .from('areas_of_interest')
+      .select('*')
+      .order('sort_order', { ascending: true })
+      .order('name', { ascending: true });
+    if (error) throw error;
+    const rows = data || [];
+    if (!rows.length) {
+      list.innerHTML = '<p class="text-sm text-ink/50 italic">No areas yet. Add one above.</p>';
+      return;
+    }
+    list.innerHTML = rows.map(a => `
+      <div class="list-item">
+        <div class="w-10 h-10 rounded-full bg-lavender flex items-center justify-center shrink-0">
+          <i data-feather="heart" class="w-4 h-4 text-ink/60"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="font-medium text-royal-deep truncate">${esc(a.name)}</p>
+          <p class="text-[11px] text-ink/40">${a.is_active === false ? 'Hidden from registration' : 'Visible on registration'}</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="btn btn-ghost !py-1.5 !px-3 !text-xs" data-interest-toggle="${esc(a.id)}" data-active="${a.is_active === false ? '0' : '1'}">
+            ${a.is_active === false ? 'Show' : 'Hide'}
+          </button>
+          <button type="button" class="btn btn-danger !py-1.5 !px-3 !text-xs" data-interest-del="${esc(a.id)}">Remove</button>
+        </div>
+      </div>
+    `).join('');
+    feather.replace();
+
+    list.querySelectorAll('[data-interest-del]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const ok = await gwgmConfirm('Remove this area of interest from the registration form?', 'Remove');
+        if (!ok) return;
+        const { error } = await sb.from('areas_of_interest').delete().eq('id', btn.dataset.interestDel);
+        if (error) { toast(error.message, true); return; }
+        toast('Area removed');
+        loadInterestsAdmin();
+      });
+    });
+    list.querySelectorAll('[data-interest-toggle]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const next = btn.dataset.active === '1' ? false : true;
+        const { error } = await sb.from('areas_of_interest').update({ is_active: next, updated_at: new Date().toISOString() }).eq('id', btn.dataset.interestToggle);
+        if (error) { toast(error.message, true); return; }
+        loadInterestsAdmin();
+      });
+    });
+  } catch (err) {
+    console.error(err);
+    list.innerHTML = `<p class="text-sm text-red-600">Could not load areas: ${esc(err.message || err)}</p>`;
+  }
+}
+
+on('branchForm', 'submit', async (e) => {
+  e.preventDefault();
+  const errEl = $('branchError');
+  if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
+  const name = ($('branchNameInput').value || '').trim();
+  if (!name) return;
+  try {
+    const { count } = await sb.from('branches').select('*', { count: 'exact', head: true });
+    const { error } = await sb.from('branches').insert({
+      name,
+      is_active: true,
+      sort_order: (count || 0) + 1
+    });
+    if (error) throw error;
+    $('branchNameInput').value = '';
+    toast('Branch added');
+    loadBranchesAdmin();
+  } catch (err) {
+    if (errEl) {
+      errEl.textContent = err.message || 'Could not add branch.';
+      errEl.classList.remove('hidden');
+    }
+  }
+});
+
+on('interestForm', 'submit', async (e) => {
+  e.preventDefault();
+  const errEl = $('interestError');
+  if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
+  const name = ($('interestNameInput').value || '').trim();
+  if (!name) return;
+  try {
+    const { count } = await sb.from('areas_of_interest').select('*', { count: 'exact', head: true });
+    const { error } = await sb.from('areas_of_interest').insert({
+      name,
+      is_active: true,
+      sort_order: (count || 0) + 1
+    });
+    if (error) throw error;
+    $('interestNameInput').value = '';
+    toast('Area of interest added');
+    loadInterestsAdmin();
+  } catch (err) {
+    if (errEl) {
+      errEl.textContent = err.message || 'Could not add area.';
+      errEl.classList.remove('hidden');
+    }
+  }
+});
+
+document.querySelectorAll('.nav-item[data-panel]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (item.dataset.panel === 'panelBranchesInterests') {
+      loadBranchesAdmin();
+      loadInterestsAdmin();
+    }
+  });
 });
 
 /* =========================================================================
