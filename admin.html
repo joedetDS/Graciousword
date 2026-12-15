@@ -294,6 +294,7 @@ html{display:none !important}
       <div class="nav-item" data-panel="panelSubscribers"><i data-feather="mail" class="w-4 h-4"></i> Subscribers</div>
       <div class="nav-item" data-panel="panelRegistrations"><i data-feather="clipboard" class="w-4 h-4"></i> Registrations</div>
       <div class="nav-item" data-panel="panelMembers"><i data-feather="credit-card" class="w-4 h-4"></i> Members Directory</div>
+      <div class="nav-item" data-panel="panelFic"><i data-feather="shield" class="w-4 h-4"></i> FIC Authenticator</div>
       <div class="nav-item" data-panel="panelAdmins"><i data-feather="user-plus" class="w-4 h-4"></i> Admin Users</div>
       <div class="nav-item" data-panel="panelPassword"><i data-feather="lock" class="w-4 h-4"></i> Change Password</div>
     </nav>
@@ -924,6 +925,57 @@ html{display:none !important}
 
           <div id="memberList" class="space-y-3"></div>
           <div id="memberPager" class="mt-4"></div>
+        </div>
+      </section>
+
+      <!-- ==================== FIC AUTHENTICATOR ==================== -->
+      <section id="panelFic" class="panel">
+        <div class="card p-6 sm:p-7">
+          <h2 class="font-display font-semibold text-lg text-royal-deep">Family Integration Class (FIC) Authenticator</h2>
+          <p class="text-sm text-ink/60 mt-1">
+            Generate a one-time 6-digit code for a new member who has completed the Family Integration Class.
+            Share the code with them so they can finish registration on the membership portal. Codes expire after <strong>5 minutes</strong>.
+          </p>
+
+          <form id="ficForm" class="mt-5 grid sm:grid-cols-[1fr_auto] gap-3 items-end">
+            <div>
+              <label for="ficPhone" class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Phone number (11 digits)</label>
+              <input id="ficPhone" type="tel" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="08012345678" class="field" required autocomplete="off" />
+              <p class="text-[11px] text-ink/50 mt-1">Nigerian local format only — starts with 0, 11 digits. Matches +234 numbers on the registration page.</p>
+            </div>
+            <button type="submit" id="ficAuthBtn" class="btn btn-primary shrink-0">
+              <i data-feather="shield" class="w-4 h-4"></i> Authenticate
+            </button>
+          </form>
+          <p id="ficError" class="hidden text-sm text-red-600 mt-2"></p>
+          <p id="ficSuccess" class="hidden text-sm text-teal mt-2 font-medium"></p>
+
+          <div id="ficActiveCode" class="hidden mt-5 p-4 rounded-xl border border-teal/30 bg-teal/5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wide text-ink/50">Active code for <span id="ficActivePhone" class="text-royal-deep"></span></p>
+                <p id="ficActiveCodeValue" class="mt-1 font-display font-bold text-3xl tracking-[0.35em] text-royal-deep">——————</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs font-semibold uppercase tracking-wide text-ink/50">Expires in</p>
+                <p id="ficCountdown" class="mt-1 font-display font-bold text-2xl text-teal">05:00</p>
+              </div>
+            </div>
+            <p class="text-[11px] text-ink/50 mt-3">Tell the member to enter this code on the registration page after filling their details. The timer stops automatically once they register successfully.</p>
+          </div>
+        </div>
+
+        <div class="card p-6 sm:p-7 mt-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-display font-semibold text-base text-royal-deep">FIC authentication log</h3>
+              <p class="text-sm text-ink/60 mt-0.5">Pending codes, registered numbers, and expired sessions.</p>
+            </div>
+            <button type="button" id="ficRefreshBtn" class="btn btn-ghost !py-2 !px-3 !text-sm">
+              <i data-feather="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
+            </button>
+          </div>
+          <div id="ficList" class="space-y-2"></div>
         </div>
       </section>
 
@@ -3250,6 +3302,218 @@ on('exportMembers', 'click', () => {
   a.download = `gwgm-members-${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
   URL.revokeObjectURL(a.href);
+});
+
+/* =========================================================================
+   FIC AUTHENTICATOR — Family Integration Class one-time codes
+   ========================================================================= */
+let ficCountdownTimer = null;
+let ficActiveRow = null; // { phone, code, expiresAt, id }
+
+function normalizeNgPhone(raw) {
+  let d = String(raw || '').replace(/\D/g, '');
+  if (d.startsWith('234') && d.length >= 12) d = '0' + d.slice(-10);
+  if (d.length === 10 && d[0] !== '0') d = '0' + d;
+  return d;
+}
+
+function formatCountdown(ms) {
+  if (ms <= 0) return '00:00';
+  const total = Math.ceil(ms / 1000);
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function stopFicCountdown() {
+  if (ficCountdownTimer) {
+    clearInterval(ficCountdownTimer);
+    ficCountdownTimer = null;
+  }
+}
+
+function startFicCountdown(expiresAtIso) {
+  stopFicCountdown();
+  const exp = new Date(expiresAtIso).getTime();
+  const tick = () => {
+    const left = exp - Date.now();
+    const el = $('ficCountdown');
+    if (el) el.textContent = formatCountdown(left);
+    if (left <= 0) {
+      stopFicCountdown();
+      if (el) el.textContent = 'Expired';
+      ficActiveRow = null;
+      loadFicList();
+    }
+  };
+  tick();
+  ficCountdownTimer = setInterval(tick, 250);
+}
+
+function showFicActive(row) {
+  const wrap = $('ficActiveCode');
+  if (!wrap) return;
+  wrap.classList.remove('hidden');
+  $('ficActivePhone').textContent = row.phone_normalized || row.phone_display || '';
+  $('ficActiveCodeValue').textContent = row.code || '——————';
+  ficActiveRow = row;
+  if (row.expires_at) startFicCountdown(row.expires_at);
+}
+
+function hideFicActive() {
+  stopFicCountdown();
+  ficActiveRow = null;
+  const wrap = $('ficActiveCode');
+  if (wrap) wrap.classList.add('hidden');
+}
+
+function ficStatusBadge(row) {
+  const st = (row.status || '').toLowerCase();
+  if (st === 'used') return '<span class="badge badge-on">Registered</span>';
+  if (st === 'pending') {
+    const expired = row.expires_at && new Date(row.expires_at).getTime() <= Date.now();
+    if (expired) return '<span class="badge badge-off">Expired</span>';
+    return '<span class="badge badge-main">Pending</span>';
+  }
+  if (st === 'expired') return '<span class="badge badge-off">Expired</span>';
+  return `<span class="badge badge-off">${esc(st || '—')}</span>`;
+}
+
+async function loadFicList() {
+  if (!sb) return;
+  const list = $('ficList');
+  if (!list) return;
+  try {
+    const { data, error } = await sb.rpc('admin_list_fic_authentications');
+    if (error) throw error;
+    const rows = data || [];
+
+    // If active pending row was used, clear the big code card
+    if (ficActiveRow) {
+      const still = rows.find(r =>
+        r.phone_normalized === ficActiveRow.phone_normalized &&
+        r.status === 'pending' &&
+        r.expires_at && new Date(r.expires_at).getTime() > Date.now()
+      );
+      if (!still) hideFicActive();
+      else {
+        // refresh expiry / code if server rotated
+        showFicActive(still);
+      }
+    }
+
+    if (!rows.length) {
+      list.innerHTML = '<p class="text-sm text-ink/50 italic">No FIC authentications yet. Enter a phone number above to generate a code.</p>';
+      return;
+    }
+
+    list.innerHTML = rows.map(r => {
+      const expired = r.status === 'pending' && r.expires_at && new Date(r.expires_at).getTime() <= Date.now();
+      const effectiveStatus = expired ? 'expired' : r.status;
+      const canReauth = effectiveStatus === 'expired' || r.status === 'expired';
+      const usedMeta = r.status === 'used'
+        ? ` · Registered${r.membership_id ? ' as ' + esc(r.membership_id) : ''}${r.used_at ? ' · ' + fmtDate(r.used_at) : ''}`
+        : (r.expires_at ? ' · Expires ' + new Date(r.expires_at).toLocaleTimeString() : '');
+      return `
+        <div class="list-item" data-fic-id="${esc(r.id)}" data-fic-phone="${esc(r.phone_normalized || '')}">
+          <div class="w-10 h-10 rounded-full bg-lavender flex items-center justify-center shrink-0">
+            <i data-feather="smartphone" class="w-4 h-4 text-ink/60"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="font-medium text-royal-deep truncate">${esc(r.phone_normalized || r.phone_display || '')}</p>
+            <p class="text-[11px] text-ink/40">
+              ${r.status === 'pending' && !expired ? 'Code <span class="font-semibold tracking-widest">' + esc(r.code) + '</span>' : 'Code hidden'}
+              ${usedMeta}
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            ${ficStatusBadge({ ...r, status: effectiveStatus })}
+            ${canReauth ? `<button type="button" class="btn btn-ghost !py-1.5 !px-3 !text-xs" data-fic-reauth="${esc(r.phone_normalized || '')}">Reauthenticate</button>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    feather.replace();
+
+    list.querySelectorAll('[data-fic-reauth]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const phone = btn.getAttribute('data-fic-reauth');
+        if (phone) {
+          $('ficPhone').value = phone;
+          $('ficForm').requestSubmit();
+        }
+      });
+    });
+  } catch (err) {
+    console.error(err);
+    list.innerHTML = `<p class="text-sm text-red-600">Could not load FIC log: ${esc(err.message || err)}</p>`;
+  }
+}
+
+on('ficForm', 'submit', async (e) => {
+  e.preventDefault();
+  const errEl = $('ficError');
+  const okEl = $('ficSuccess');
+  if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
+  if (okEl) { okEl.classList.add('hidden'); okEl.textContent = ''; }
+
+  const raw = ($('ficPhone').value || '').trim();
+  const norm = normalizeNgPhone(raw);
+  if (norm.length !== 11 || norm[0] !== '0') {
+    if (errEl) {
+      errEl.textContent = 'Enter a valid 11-digit Nigerian phone number (e.g. 08012345678).';
+      errEl.classList.remove('hidden');
+    }
+    return;
+  }
+
+  const btn = $('ficAuthBtn');
+  if (btn) btn.disabled = true;
+  try {
+    const { data, error } = await sb.rpc('admin_generate_fic_code', { p_phone: norm });
+    if (error) throw error;
+    const row = data || {};
+    showFicActive(row);
+    if (okEl) {
+      okEl.textContent = `Code generated for ${row.phone_normalized}. Valid for 5 minutes.`;
+      okEl.classList.remove('hidden');
+    }
+    toast('FIC code generated');
+    loadFicList();
+  } catch (err) {
+    if (errEl) {
+      errEl.textContent = err.message || 'Could not generate code.';
+      errEl.classList.remove('hidden');
+    }
+    toast(err.message || 'Could not generate code', true);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+});
+
+on('ficRefreshBtn', 'click', () => loadFicList());
+
+// Poll FIC list while panel is open so "Registered" appears when member completes signup
+let ficPollTimer = null;
+function startFicPoll() {
+  stopFicPoll();
+  ficPollTimer = setInterval(() => {
+    const panel = $('panelFic');
+    if (panel && panel.classList.contains('active')) loadFicList();
+  }, 8000);
+}
+function stopFicPoll() {
+  if (ficPollTimer) { clearInterval(ficPollTimer); ficPollTimer = null; }
+}
+
+document.querySelectorAll('.nav-item[data-panel]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (item.dataset.panel === 'panelFic') {
+      loadFicList();
+      startFicPoll();
+    }
+  });
 });
 
 /* =========================================================================
