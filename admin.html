@@ -502,10 +502,52 @@ html{display:none !important}
   }
   .gwgm-modal-backdrop.open .gwgm-modal-dialog{ transform:translateY(0) scale(1); }
 
-  @media (max-width:768px){
-    .sidebar{ position:fixed; inset:0 auto 0 0; width:260px; transform:translateX(-100%); transition:transform .3s ease; z-index:100; }
-    .sidebar.open{ transform:translateX(0); }
+  /* Desktop: fixed sidebar, independent scroll from main content */
+  #dashboardView{ min-height:100vh; }
+  #dashboardView > #sidebar.sidebar,
+  #dashboardView > aside#sidebar{
+    position:fixed; top:0; left:0; bottom:0; width:16rem; z-index:60;
+    overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch;
   }
+  #dashboardView > main{
+    margin-left:16rem; width:calc(100% - 16rem); min-height:100vh; min-width:0;
+  }
+  @media (max-width:768px){
+    #dashboardView > #sidebar.sidebar,
+    #dashboardView > aside#sidebar{
+      width:260px; transform:translateX(-100%); transition:transform .3s ease; z-index:100;
+    }
+    #dashboardView > aside#sidebar.open{ transform:translateX(0); }
+    #dashboardView > main{ margin-left:0; width:100%; }
+  }
+
+  /* Contain long text in lists / activity */
+  .activity-text, .list-item p, .truncate-safe{
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%;
+  }
+  .activity-body{ min-width:0; overflow:hidden; }
+  .list-item{ min-width:0; }
+  .list-item > .min-w-0, .list-item > div.min-w-0{ min-width:0; overflow:hidden; }
+  #panelMembers .grid select.field,
+  #panelMembers input.field{
+    min-width:0; max-width:100%;
+  }
+  #panelMembers .grid > div{ min-width:0; }
+  .syslog-table{ width:100%; border-collapse:collapse; font-size:.8rem; }
+  .syslog-table th{
+    text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:.04em;
+    color:var(--text-muted); font-weight:600; padding:.55rem .6rem; border-bottom:1px solid var(--border);
+    white-space:nowrap;
+  }
+  .syslog-table td{
+    padding:.65rem .6rem; border-bottom:1px solid color-mix(in srgb, var(--border) 85%, transparent);
+    vertical-align:top; color:var(--text); max-width:14rem;
+  }
+  .syslog-table td.syslog-details{
+    max-width:18rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .syslog-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:12px; border:1px solid var(--border); }
+
 
   .slash-item{ display:block; width:100%; text-align:left; padding:.45rem .65rem; border-radius:.5rem; color:var(--text); background:transparent; border:none; cursor:pointer; font-size:.85rem; }
   .slash-item:hover{ background:rgba(0,255,207,.12); color:#041619; }
@@ -599,6 +641,7 @@ html{display:none !important}
       <div class="nav-item" data-panel="panelBranchesInterests"><i data-feather="map-pin" class="w-4 h-4"></i> Branches &amp; Interests</div>
       <div class="nav-item" data-panel="panelFic"><i data-feather="shield" class="w-4 h-4"></i> FIC Authenticator</div>
       <div class="nav-item" data-panel="panelAdmins"><i data-feather="user-plus" class="w-4 h-4"></i> Admin Users</div>
+      <div class="nav-item hidden" id="navSystemLog" data-panel="panelSystemLog"><i data-feather="list" class="w-4 h-4"></i> System Log</div>
       <div class="nav-item" data-panel="panelPassword"><i data-feather="lock" class="w-4 h-4"></i> Change Password</div>
     </nav>
 
@@ -630,7 +673,7 @@ html{display:none !important}
       </div>
     </header>
 
-    <div class="p-5 sm:p-8 max-w-5xl space-y-8">
+    <div class="p-5 sm:p-8 max-w-6xl space-y-8 min-w-0">
 
       <!-- ==================== DASHBOARD ==================== -->
       <section id="panelDashboard" class="panel active">
@@ -1447,10 +1490,10 @@ html{display:none !important}
             <p id="wipeMembersError" class="hidden text-sm text-red-700 mt-2"></p>
           </div>
 
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
-            <div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3 mb-4 min-w-0">
+            <div class="min-w-0">
               <label class="block text-[11px] font-semibold uppercase tracking-wide text-ink/50 mb-1">Branch</label>
-              <select id="filterBranch" class="field text-sm">
+              <select id="filterBranch" class="field text-sm w-full min-w-0">
                 <option value="">All branches</option>
                 <option>Port Harcourt Branch</option>
                 <option>Uyo City HQ</option>
@@ -1458,30 +1501,30 @@ html{display:none !important}
                 <option>Aksu Branch</option>
               </select>
             </div>
-            <div>
+            <div class="min-w-0">
               <label class="block text-[11px] font-semibold uppercase tracking-wide text-ink/50 mb-1">Gender</label>
-              <select id="filterGender" class="field text-sm">
+              <select id="filterGender" class="field text-sm w-full min-w-0">
                 <option value="">All genders</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
               </select>
             </div>
-            <div>
+            <div class="min-w-0">
               <label class="block text-[11px] font-semibold uppercase tracking-wide text-ink/50 mb-1">Quick date</label>
-              <select id="filterDatePreset" class="field text-sm">
+              <select id="filterDatePreset" class="field text-sm w-full min-w-0">
                 <option value="">All time</option>
                 <option value="this_month">This month</option>
                 <option value="last_2_months">Last 2 months</option>
               </select>
             </div>
-            <div class="flex gap-2 items-end">
-              <div class="flex-1">
+            <div class="min-w-0 sm:col-span-2 xl:col-span-2 grid grid-cols-2 gap-2">
+              <div class="min-w-0">
                 <label class="block text-[11px] font-semibold uppercase tracking-wide text-ink/50 mb-1">From</label>
-                <input id="filterDateFrom" type="date" class="field text-sm" />
+                <input id="filterDateFrom" type="date" class="field text-sm w-full min-w-0" />
               </div>
-              <div class="flex-1">
+              <div class="min-w-0">
                 <label class="block text-[11px] font-semibold uppercase tracking-wide text-ink/50 mb-1">To</label>
-                <input id="filterDateTo" type="date" class="field text-sm" />
+                <input id="filterDateTo" type="date" class="field text-sm w-full min-w-0" />
               </div>
             </div>
           </div>
@@ -1629,6 +1672,38 @@ html{display:none !important}
           </p>
 
           <div id="adminList" class="mt-5 space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SYSTEM LOG (OWNER) ==================== -->
+      <section id="panelSystemLog" class="panel">
+        <div class="card p-6 sm:p-7">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-display font-semibold text-lg text-royal-deep">System log</h2>
+              <p class="text-sm text-ink/60 mt-1">Owner-only audit trail of admin actions. Newest first.</p>
+            </div>
+            <button type="button" id="systemLogRefreshBtn" class="btn btn-ghost !py-2 !px-3 !text-sm">
+              <i data-feather="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
+            </button>
+          </div>
+          <div class="syslog-wrap">
+            <table class="syslog-table">
+              <thead>
+                <tr>
+                  <th style="width:3rem">S/N</th>
+                  <th>Action</th>
+                  <th>Details</th>
+                  <th>Performed by</th>
+                  <th>Performed at</th>
+                </tr>
+              </thead>
+              <tbody id="systemLogBody">
+                <tr><td colspan="5" class="text-ink/50 italic">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="systemLogMeta" class="text-[11px] text-ink/40 mt-3">—</p>
         </div>
       </section>
 
@@ -2671,6 +2746,7 @@ function goToAdminPanel(panelId) {
   if (window.innerWidth < 768 && $('sidebar')) $('sidebar').classList.remove('open');
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (panelId === 'panelDashboard') loadDashboardMetrics();
+  if (panelId === 'panelSystemLog' && typeof loadSystemLog === 'function') loadSystemLog();
   if (panelId === 'panelFic' && typeof loadFicList === 'function') loadFicList();
   if (panelId === 'panelBranchesInterests') {
     if (typeof loadBranchesAdmin === 'function') loadBranchesAdmin();
@@ -2891,7 +2967,7 @@ async function loadDashActivityFeed() {
     }));
     (media.data || []).forEach(m => items.push({
       at: m.created_at, cat: m.media_type === 'video' ? 'Video' : 'Image', icon: m.media_type === 'video' ? 'V' : 'I',
-      text: `${m.media_type === 'video' ? 'Video' : 'Image'} uploaded${m.caption ? ' — ' + esc(m.caption) : ''}`,
+      text: `${m.media_type === 'video' ? 'Video' : 'Image'} uploaded to gallery`,
       goto: 'panelGallery'
     }));
     (fic.data || []).forEach(f => items.push({
@@ -4827,6 +4903,7 @@ on('ficForm', 'submit', async (e) => {
       okEl.textContent = `Code generated for ${row.phone_normalized}. Valid for 24 hours.`;
       okEl.classList.remove('hidden');
     }
+    logSystemAction('FIC code generated', `Phone ${norm}`);
     toast('FIC code generated (24h)');
     loadFicList();
   } catch (err) {
@@ -4928,6 +5005,7 @@ on('ficBatchBtn', 'click', async () => {
       okEl.textContent = `Generated ${okCount} of ${ficBatchRows.length} codes (valid 24 hours). Export CSV to open in Google Sheets.`;
       okEl.classList.remove('hidden');
     }
+    logSystemAction('FIC batch generate', `${okCount} of ${ficBatchRows.length} codes`);
     toast(`Batch: ${okCount} codes generated`);
     loadFicList();
   } catch (err) {
@@ -4984,6 +5062,61 @@ document.querySelectorAll('.nav-item[data-panel]').forEach(item => {
 });
 
 /* =========================================================================
+   SYSTEM LOG (owner) — audit trail
+   ========================================================================= */
+async function logSystemAction(action, details) {
+  if (!sb) return;
+  try {
+    await sb.from('admin_system_logs').insert({
+      action: String(action || 'action').slice(0, 120),
+      details: details == null ? null : String(details).slice(0, 500),
+      performed_by: currentAdminEmail || null
+    });
+  } catch (e) {
+    /* table may not exist yet — ignore */
+  }
+}
+
+async function loadSystemLog() {
+  const body = $('systemLogBody');
+  const meta = $('systemLogMeta');
+  if (!body) return;
+  if (!isOwnerUser()) {
+    body.innerHTML = '<tr><td colspan="5" class="text-red-600">Owner access only.</td></tr>';
+    return;
+  }
+  body.innerHTML = '<tr><td colspan="5" class="text-ink/50 italic">Loading…</td></tr>';
+  try {
+    const { data, error } = await sb.from('admin_system_logs')
+      .select('*')
+      .order('performed_at', { ascending: false })
+      .limit(200);
+    if (error) throw error;
+    const rows = data || [];
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="5" class="text-ink/50 italic">No log entries yet. Actions will appear here after the system log table is created.</td></tr>';
+      if (meta) meta.textContent = '0 entries';
+      return;
+    }
+    body.innerHTML = rows.map((r, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td><span class="font-medium">${esc(r.action || '—')}</span></td>
+        <td class="syslog-details" title="${esc(r.details || '')}">${esc(r.details || '—')}</td>
+        <td>${esc(r.performed_by || '—')}</td>
+        <td style="white-space:nowrap">${esc(r.performed_at ? new Date(r.performed_at).toLocaleString() : '—')}</td>
+      </tr>
+    `).join('');
+    if (meta) meta.textContent = `${rows.length} recent entr${rows.length === 1 ? 'y' : 'ies'}`;
+  } catch (e) {
+    body.innerHTML = `<tr><td colspan="5" class="text-red-600">Could not load system log: ${esc(e.message || e)}. Run the SQL migration if the table is missing.</td></tr>`;
+    if (meta) meta.textContent = 'Error';
+  }
+}
+
+on('systemLogRefreshBtn', 'click', () => loadSystemLog());
+
+/* =========================================================================
    ADMIN USERS MANAGEMENT — owner-only add/remove
    ========================================================================= */
 function isOwnerUser() {
@@ -5020,6 +5153,9 @@ function applyAdminOwnerUi() {
   const wipeWrap = $('wipeMembersOwnerWrap');
   if (wipeWrap) wipeWrap.classList.toggle('hidden', !owner);
   updateWipeMembersBtn();
+
+  const navLog = $('navSystemLog');
+  if (navLog) navLog.classList.toggle('hidden', !owner);
 }
 
 function updateWipeMembersBtn() {
@@ -5055,6 +5191,7 @@ on('wipeMembersBtn', 'click', async () => {
     });
     if (error) throw error;
     if (data && data.ok === false) throw new Error(data.error || 'Wipe failed');
+    await logSystemAction('Wipe members directory', `Deleted ${(data && data.deleted) || 0} member row(s)`);
     toast(`Members directory wiped (${(data && data.deleted) || 0} rows)`);
     if ($('wipeMembersPhrase')) $('wipeMembersPhrase').value = '';
     updateWipeMembersBtn();
