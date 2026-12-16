@@ -316,6 +316,18 @@ html{display:none !important}
     background-repeat:no-repeat; background-position:12px 50%;
   }
 
+  /* —— Dashboard metric cards —— */
+  .dash-metric{
+    cursor:pointer; border:none; width:100%;
+    transition:transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s ease, border-color .2s ease;
+  }
+  .dash-metric:hover{
+    transform:translateY(-4px) scale(1.01);
+    box-shadow:0 18px 40px -16px rgba(0,0,0,.18);
+    border-color:rgba(0,255,207,.4) !important;
+  }
+  .dash-metric:focus-visible{ outline:2px solid #00FFCF; outline-offset:2px; }
+
   /* Universal Pagination Styles matching index.html modal style */
   .sermon-perpage-select{
     font-size:12px; font-weight:600; padding:4px 10px; border-radius:8px;
@@ -436,7 +448,8 @@ html{display:none !important}
     </div>
 
     <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
-      <div class="nav-item active" data-panel="panelGraceCards"><i data-feather="image" class="w-4 h-4"></i> Grace Cards</div>
+      <div class="nav-item active" data-panel="panelDashboard"><i data-feather="grid" class="w-4 h-4"></i> Dashboard</div>
+      <div class="nav-item" data-panel="panelGraceCards"><i data-feather="image" class="w-4 h-4"></i> Grace Cards</div>
       <div class="nav-item" data-panel="panelSiteContent"><i data-feather="layout" class="w-4 h-4"></i> Site Content &amp; Links</div>
       <div class="nav-item" data-panel="panelSermons"><i data-feather="headphones" class="w-4 h-4"></i> Sermons</div>
       <div class="nav-item" data-panel="panelEvents"><i data-feather="calendar" class="w-4 h-4"></i> Events</div>
@@ -469,7 +482,7 @@ html{display:none !important}
         <button id="sidebarToggle" class="md:hidden btn-ghost btn !p-2 !rounded-lg" aria-label="Toggle sidebar">
           <i data-feather="menu" class="w-5 h-5"></i>
         </button>
-        <h1 id="pageTitle" class="font-display font-semibold text-lg text-royal-deep">Grace Cards</h1>
+        <h1 id="pageTitle" class="font-display font-semibold text-lg text-royal-deep">Dashboard</h1>
       </div>
       <div class="flex items-center gap-3">
         <button id="adminThemeToggle" type="button" aria-label="Toggle dark mode" class="btn-ghost btn !p-2 !rounded-lg">
@@ -481,8 +494,153 @@ html{display:none !important}
 
     <div class="p-5 sm:p-8 max-w-5xl space-y-8">
 
+      <!-- ==================== DASHBOARD ==================== -->
+      <section id="panelDashboard" class="panel active">
+        <div class="card p-6 sm:p-7 mb-6 overflow-hidden relative">
+          <div class="absolute inset-0 pointer-events-none opacity-40" style="background:radial-gradient(ellipse at top right, rgba(0,255,207,.18), transparent 55%), radial-gradient(ellipse at bottom left, rgba(153,255,0,.12), transparent 50%)"></div>
+          <div class="relative flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ink/40">Overview</p>
+              <h2 class="font-display font-semibold text-xl sm:text-2xl text-royal-deep mt-1">Mission dashboard</h2>
+              <p class="text-sm text-ink/60 mt-1 max-w-xl">Live counts across membership, media, content, and FIC authentication.</p>
+            </div>
+            <button type="button" id="dashboardRefreshBtn" class="btn btn-ghost !py-2 !px-3 !text-sm relative z-10">
+              <i data-feather="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
+            </button>
+          </div>
+          <p id="dashboardUpdated" class="relative text-[11px] text-ink/40 mt-4">—</p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6" id="dashboardPrimaryMetrics">
+          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelMembers">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Members</span>
+              <span class="w-8 h-8 rounded-full bg-teal/15 flex items-center justify-center"><i data-feather="users" class="w-3.5 h-3.5 text-teal"></i></span>
+            </div>
+            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashMembers">—</p>
+            <p class="text-[11px] text-ink/40 mt-1">Registered directory</p>
+          </button>
+          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelFic">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">FIC registered</span>
+              <span class="w-8 h-8 rounded-full bg-teal/15 flex items-center justify-center"><i data-feather="shield" class="w-3.5 h-3.5 text-teal"></i></span>
+            </div>
+            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashFic">—</p>
+            <p class="text-[11px] text-ink/40 mt-1">Authenticated numbers</p>
+          </button>
+          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelGallery">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">News</span>
+              <span class="w-8 h-8 rounded-full bg-lime/20 flex items-center justify-center"><i data-feather="file-text" class="w-3.5 h-3.5" style="color:#78CC00"></i></span>
+            </div>
+            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashNews">—</p>
+            <p class="text-[11px] text-ink/40 mt-1">News posts</p>
+          </button>
+          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelGallery">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Albums</span>
+              <span class="w-8 h-8 rounded-full bg-lavender flex items-center justify-center"><i data-feather="folder" class="w-3.5 h-3.5 text-ink/60"></i></span>
+            </div>
+            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashAlbums">—</p>
+            <p class="text-[11px] text-ink/40 mt-1">Gallery albums</p>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelGallery">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Images</span>
+              <span class="w-8 h-8 rounded-full bg-teal/10 flex items-center justify-center"><i data-feather="image" class="w-3.5 h-3.5 text-teal"></i></span>
+            </div>
+            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashImages">—</p>
+            <p class="text-[11px] text-ink/40 mt-1">Gallery photos</p>
+          </button>
+          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelGallery">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Videos</span>
+              <span class="w-8 h-8 rounded-full bg-teal/10 flex items-center justify-center"><i data-feather="video" class="w-3.5 h-3.5 text-teal"></i></span>
+            </div>
+            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashVideos">—</p>
+            <p class="text-[11px] text-ink/40 mt-1">Gallery videos</p>
+          </button>
+          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelSermons">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Sermons</span>
+              <span class="w-8 h-8 rounded-full bg-lavender flex items-center justify-center"><i data-feather="headphones" class="w-3.5 h-3.5 text-ink/60"></i></span>
+            </div>
+            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashSermons">—</p>
+            <p class="text-[11px] text-ink/40 mt-1">Audio messages</p>
+          </button>
+          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelEvents">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Events</span>
+              <span class="w-8 h-8 rounded-full bg-lavender flex items-center justify-center"><i data-feather="calendar" class="w-3.5 h-3.5 text-ink/60"></i></span>
+            </div>
+            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashEvents">—</p>
+            <p class="text-[11px] text-ink/40 mt-1">Published events</p>
+          </button>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-6">
+          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelSubscribers">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Subscribers</span>
+              <i data-feather="mail" class="w-4 h-4 text-ink/40"></i>
+            </div>
+            <p class="mt-2 font-display font-bold text-xl text-royal-deep metric-num" id="dashSubscribers">—</p>
+          </button>
+          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelRegistrations">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Event registrations</span>
+              <i data-feather="clipboard" class="w-4 h-4 text-ink/40"></i>
+            </div>
+            <p class="mt-2 font-display font-bold text-xl text-royal-deep metric-num" id="dashRegistrations">—</p>
+          </button>
+          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelGraceCards">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Grace cards</span>
+              <i data-feather="image" class="w-4 h-4 text-ink/40"></i>
+            </div>
+            <p class="mt-2 font-display font-bold text-xl text-royal-deep metric-num" id="dashGraceCards">—</p>
+          </button>
+          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelPastors">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Leaders</span>
+              <i data-feather="user" class="w-4 h-4 text-ink/40"></i>
+            </div>
+            <p class="mt-2 font-display font-bold text-xl text-royal-deep metric-num" id="dashPastors">—</p>
+          </button>
+          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelBranchesInterests">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Branches</span>
+              <i data-feather="map-pin" class="w-4 h-4 text-ink/40"></i>
+            </div>
+            <p class="mt-2 font-display font-bold text-xl text-royal-deep metric-num" id="dashBranches">—</p>
+          </button>
+          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelBranchesInterests">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Areas of interest</span>
+              <i data-feather="heart" class="w-4 h-4 text-ink/40"></i>
+            </div>
+            <p class="mt-2 font-display font-bold text-xl text-royal-deep metric-num" id="dashInterests">—</p>
+          </button>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <h3 class="font-display font-semibold text-base text-royal-deep">Quick actions</h3>
+          <p class="text-sm text-ink/60 mt-0.5">Jump straight into common tasks.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button type="button" class="btn btn-primary !text-sm dash-metric" data-goto="panelFic"><i data-feather="shield" class="w-3.5 h-3.5"></i> FIC Authenticator</button>
+            <button type="button" class="btn btn-ghost !text-sm dash-metric" data-goto="panelMembers"><i data-feather="credit-card" class="w-3.5 h-3.5"></i> Members</button>
+            <button type="button" class="btn btn-ghost !text-sm dash-metric" data-goto="panelGallery"><i data-feather="image" class="w-3.5 h-3.5"></i> Gallery &amp; News</button>
+            <button type="button" class="btn btn-ghost !text-sm dash-metric" data-goto="panelSermons"><i data-feather="headphones" class="w-3.5 h-3.5"></i> Sermons</button>
+            <button type="button" class="btn btn-ghost !text-sm dash-metric" data-goto="panelEvents"><i data-feather="calendar" class="w-3.5 h-3.5"></i> Events</button>
+          </div>
+        </div>
+      </section>
+
       <!-- ==================== GRACE CARDS ==================== -->
-      <section id="panelGraceCards" class="panel active">
+      <section id="panelGraceCards" class="panel">
         <div class="card p-6 sm:p-7">
           <h2 class="font-display font-semibold text-lg text-royal-deep">Upload a Grace Card</h2>
           <p class="text-sm text-ink/60 mt-1">Main and Kids cards display on the homepage. Only the newest active card per type is shown.</p>
@@ -2164,6 +2322,7 @@ async function enterDashboard() {
   startSessionGuard();
 
   await Promise.all([
+    loadDashboardMetrics(),
     loadGraceCards(),
     loadSiteContent(),
     loadSermonsAdmin(),
@@ -2178,10 +2337,9 @@ async function enterDashboard() {
   feather.replace();
   enhanceClearableFields(document);
   applyAdminOwnerUi();
-  // Soft entrance for metric cards
-  document.querySelectorAll('#panelMembers .card, #panelGraceCards .card').forEach((c, i) => {
+  document.querySelectorAll('#panelDashboard .card, #panelMembers .card, #panelGraceCards .card').forEach((c, i) => {
     c.classList.add('reveal-in');
-    c.style.animationDelay = `${Math.min(i, 6) * 0.04}s`;
+    c.style.animationDelay = `${Math.min(i, 8) * 0.04}s`;
   });
   $('appLoader').classList.add('done');
 }
@@ -2257,19 +2415,110 @@ async function enterDashboard() {
 })();
 
 // Sidebar navigation tabs
+function goToAdminPanel(panelId) {
+  const nav = document.querySelector(`.nav-item[data-panel="${panelId}"]`);
+  document.querySelectorAll('.nav-item[data-panel]').forEach(n => n.classList.remove('active'));
+  if (nav) nav.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  const target = $(panelId);
+  if (target) target.classList.add('active');
+  if ($('pageTitle')) {
+    $('pageTitle').textContent = nav ? nav.textContent.trim() : panelId.replace(/^panel/, '');
+  }
+  if (window.innerWidth < 768 && $('sidebar')) $('sidebar').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (panelId === 'panelDashboard') loadDashboardMetrics();
+  if (panelId === 'panelFic' && typeof loadFicList === 'function') loadFicList();
+  if (panelId === 'panelBranchesInterests') {
+    if (typeof loadBranchesAdmin === 'function') loadBranchesAdmin();
+    if (typeof loadInterestsAdmin === 'function') loadInterestsAdmin();
+  }
+}
+
 document.querySelectorAll('.nav-item[data-panel]').forEach(item => {
-  item.addEventListener('click', () => {
-    document.querySelectorAll('.nav-item[data-panel]').forEach(n => n.classList.remove('active'));
-    item.classList.add('active');
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    const target = $(item.dataset.panel);
-    if (target) target.classList.add('active');
-    $('pageTitle').textContent = item.textContent.trim();
-    if (window.innerWidth < 768) $('sidebar').classList.remove('open');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  item.addEventListener('click', () => goToAdminPanel(item.dataset.panel));
 });
 on('sidebarToggle', 'click', () => $('sidebar').classList.toggle('open'));
+
+/* =========================================================================
+   DASHBOARD METRICS
+   ========================================================================= */
+async function countTable(table, filterFn) {
+  try {
+    let q = sb.from(table).select('*', { count: 'exact', head: true });
+    if (typeof filterFn === 'function') q = filterFn(q);
+    const { count, error } = await q;
+    if (error) throw error;
+    return count || 0;
+  } catch (e) {
+    console.warn('[dashboard]', table, e.message || e);
+    return 0;
+  }
+}
+
+async function loadDashboardMetrics() {
+  if (!sb) return;
+  const ids = ['dashMembers','dashFic','dashNews','dashAlbums','dashImages','dashVideos','dashSermons','dashEvents','dashSubscribers','dashRegistrations','dashGraceCards','dashPastors','dashBranches','dashInterests'];
+  ids.forEach(id => { const el = $(id); if (el) el.textContent = '…'; });
+
+  const [
+    members, fic, news, albums, images, videos, sermons, events,
+    subscribers, registrations, graceCards, pastors, branches, interests
+  ] = await Promise.all([
+    countTable('members'),
+    countTable('fic_authentications', q => q.eq('status', 'used')),
+    countTable('news_posts'),
+    countTable('gallery_albums'),
+    countTable('gallery_media', q => q.eq('media_type', 'image')),
+    countTable('gallery_media', q => q.eq('media_type', 'video')),
+    countTable('sermons'),
+    countTable('events'),
+    countTable('newsletter_subscribers'),
+    countTable('event_registrations'),
+    countTable('grace_cards'),
+    countTable('pastors'),
+    countTable('branches'),
+    countTable('areas_of_interest'),
+  ]);
+
+  popMetric($('dashMembers'), String(members));
+  popMetric($('dashFic'), String(fic));
+  popMetric($('dashNews'), String(news));
+  popMetric($('dashAlbums'), String(albums));
+  popMetric($('dashImages'), String(images));
+  popMetric($('dashVideos'), String(videos));
+  popMetric($('dashSermons'), String(sermons));
+  popMetric($('dashEvents'), String(events));
+  popMetric($('dashSubscribers'), String(subscribers));
+  popMetric($('dashRegistrations'), String(registrations));
+  popMetric($('dashGraceCards'), String(graceCards));
+  popMetric($('dashPastors'), String(pastors));
+  popMetric($('dashBranches'), String(branches));
+  popMetric($('dashInterests'), String(interests));
+
+  const upd = $('dashboardUpdated');
+  if (upd) upd.textContent = 'Updated ' + new Date().toLocaleString();
+  if (typeof feather !== 'undefined') feather.replace();
+}
+
+on('dashboardRefreshBtn', 'click', async () => {
+  const btn = $('dashboardRefreshBtn');
+  if (btn) btn.disabled = true;
+  try {
+    await loadDashboardMetrics();
+    toast('Dashboard refreshed');
+    pulseBtn(btn);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+});
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.dash-metric[data-goto]');
+  if (!btn) return;
+  const panel = btn.getAttribute('data-goto');
+  if (panel) goToAdminPanel(panel);
+});
 
 /* =========================================================================
    SITE CONTENT & REPEATABLE BUILDERS
