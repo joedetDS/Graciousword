@@ -328,6 +328,110 @@ html{display:none !important}
   }
   .dash-metric:focus-visible{ outline:2px solid #00FFCF; outline-offset:2px; }
 
+  /* Soft dashboard surfaces (14px radius, light border) */
+  .dash-hero{ border-radius:1rem; border:1px solid #E5E7EB; }
+  html.dark .dash-hero{ border-color:var(--border); }
+  .dash-hero-bg{
+    position:absolute; inset:0; pointer-events:none; opacity:.45;
+    background:radial-gradient(ellipse at top right, rgba(0,255,207,.2), transparent 55%),
+      radial-gradient(ellipse at bottom left, rgba(153,255,0,.12), transparent 50%);
+  }
+  .stat-card{
+    background:var(--card-bg); border:1px solid #E5E7EB; border-radius:14px;
+    padding:1.05rem 1.15rem; box-shadow:0 8px 24px -16px rgba(15,23,42,.12);
+    transition:transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s ease, border-color .2s ease;
+  }
+  html.dark .stat-card{ border-color:var(--border); box-shadow:0 8px 24px -16px rgba(0,0,0,.45); }
+  button.stat-card{ width:100%; }
+  .stat-label{ font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted); }
+  .stat-value{ margin-top:.35rem; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1.75rem; line-height:1.15; color:var(--text); font-variant-numeric:tabular-nums; }
+  .stat-sub{ margin-top:.2rem; font-size:11px; color:var(--text-muted); }
+  .stat-foot{ margin-top:.85rem; display:flex; align-items:center; min-height:1.4rem; }
+  .stat-icon{
+    width:40px; height:40px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .stat-icon.sm{ width:32px; height:32px; border-radius:10px; }
+  .stat-icon.teal{ background:rgba(0,255,207,.15); color:#007A63; }
+  .stat-icon.lime{ background:rgba(153,255,0,.18); color:#4a7a00; }
+  .stat-icon.gold{ background:rgba(245,198,92,.22); color:#9a6b00; }
+  html.dark .stat-icon.teal{ color:#00FFCF; }
+  html.dark .stat-icon.lime{ color:#99FF00; }
+  html.dark .stat-icon.gold{ color:#F5C65C; }
+  .pill-badge{
+    display:inline-flex; align-items:center; padding:.15rem .55rem; border-radius:9999px;
+    font-size:10px; font-weight:600; letter-spacing:.03em; text-transform:uppercase;
+    background:rgba(0,255,207,.14); color:#007A63;
+  }
+  .pill-badge.soft{ background:rgba(4,22,25,.06); color:var(--text-muted); text-transform:none; letter-spacing:0; font-weight:500; }
+  html.dark .pill-badge{ color:#00FFCF; }
+  html.dark .pill-badge.soft{ background:rgba(255,255,255,.08); color:var(--text-muted); }
+  .trend-pill{
+    display:inline-flex; align-items:center; gap:.25rem; padding:.15rem .5rem; border-radius:9999px;
+    font-size:10px; font-weight:600; background:rgba(153,255,0,.16); color:#4a7a00;
+  }
+  .trend-pill.down{ background:rgba(221,4,13,.1); color:#a8030a; }
+  .trend-pill.flat{ background:rgba(4,22,25,.06); color:var(--text-muted); }
+  .stat-spark{ width:100%; height:28px; color:#00C9A3; opacity:.85; }
+  .mini-stat{
+    display:flex; align-items:center; gap:.65rem; padding:.7rem .75rem; border-radius:12px;
+    border:1px solid #E5E7EB; background:color-mix(in srgb, var(--card-bg) 92%, #F8FAFC);
+    text-align:left; width:100%;
+  }
+  html.dark .mini-stat{ border-color:var(--border); background:rgba(255,255,255,.03); }
+  .mini-value{ font-weight:700; font-size:1.05rem; color:var(--text); font-variant-numeric:tabular-nums; }
+  .activity-row{
+    display:flex; align-items:flex-start; gap:.7rem; padding:.55rem .15rem;
+    border-bottom:1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  }
+  .activity-row:last-child{ border-bottom:none; }
+  .activity-avatar{
+    width:36px; height:36px; border-radius:50%; flex-shrink:0;
+    display:inline-flex; align-items:center; justify-content:center;
+    background:rgba(0,255,207,.14); color:#007A63; font-size:12px; font-weight:700;
+  }
+  html.dark .activity-avatar{ color:#00FFCF; }
+  .activity-body{ min-width:0; flex:1; }
+  .activity-text{ font-size:.8rem; color:var(--text); line-height:1.35; }
+  .activity-text strong{ font-weight:600; }
+  .activity-time{ font-size:10px; color:var(--text-muted); margin-top:.15rem; }
+  .chart-mode-btn{
+    border:1px solid #E5E7EB; background:var(--card-bg); color:var(--text-muted);
+    border-radius:9999px; padding:.35rem .75rem; font-size:11px; font-weight:600;
+    cursor:pointer; transition:background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  html.dark .chart-mode-btn{ border-color:var(--border); }
+  .chart-mode-btn:hover{ border-color:#00FFCF; color:var(--text); }
+  .chart-mode-btn.active, button.mini-stat.chart-mode-btn.active{
+    background:rgba(0,255,207,.16); border-color:#00FFCF; color:#007A63;
+  }
+  html.dark .chart-mode-btn.active, html.dark button.mini-stat.chart-mode-btn.active{ color:#00FFCF; }
+  .dash-chart-bars{
+    display:flex; align-items:flex-end; gap:6px; height:140px;
+    padding:8px 4px 0; border-radius:12px;
+    background:linear-gradient(180deg, rgba(0,255,207,.06), transparent 60%);
+  }
+  .dash-bar-col{
+    flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+    height:100%; gap:6px; cursor:default;
+  }
+  .dash-bar{
+    width:100%; max-width:36px; border-radius:8px 8px 4px 4px;
+    background:linear-gradient(180deg, #00FFCF, #00C9A3);
+    box-shadow:0 8px 16px -10px rgba(0,201,163,.55);
+    transition:height .45s cubic-bezier(.22,1,.36,1), filter .2s ease, transform .2s ease;
+    min-height:4px;
+  }
+  .dash-bar-col:hover .dash-bar{ filter:brightness(1.08); transform:scaleX(1.05); }
+  .dash-bar-label{ font-size:9px; font-weight:600; color:var(--text-muted); text-align:center; line-height:1.1; }
+  .dash-bar-count{ font-size:10px; font-weight:700; color:var(--text); opacity:0; transition:opacity .2s ease; }
+  .dash-bar-col:hover .dash-bar-count{ opacity:1; }
+
+  .upcoming-row{
+    display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+    padding:.55rem .65rem; border-radius:12px; border:1px solid #E5E7EB;
+  }
+  html.dark .upcoming-row{ border-color:var(--border); }
+
   /* Compact quick actions in overview (icon → expand label on hover) */
   .dash-quick-row{
     display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.4rem;
@@ -530,160 +634,252 @@ html{display:none !important}
 
       <!-- ==================== DASHBOARD ==================== -->
       <section id="panelDashboard" class="panel active">
-        <div class="card p-6 sm:p-7 mb-6 overflow-hidden relative">
-          <div class="absolute inset-0 pointer-events-none opacity-40" style="background:radial-gradient(ellipse at top right, rgba(0,255,207,.18), transparent 55%), radial-gradient(ellipse at bottom left, rgba(153,255,0,.12), transparent 50%)"></div>
+        <!-- Header / greeting + quick create style actions -->
+        <div class="dash-hero card p-5 sm:p-6 mb-5 overflow-hidden relative">
+          <div class="dash-hero-bg" aria-hidden="true"></div>
           <div class="relative flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ink/40">Overview</p>
-              <h2 class="font-display font-semibold text-xl sm:text-2xl text-royal-deep mt-1">Mission dashboard</h2>
-              <p class="text-sm text-ink/60 mt-1 max-w-xl">Live counts across membership, media, content, and FIC authentication.</p>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-ink/40">Overview</p>
+              <h2 class="font-display font-semibold text-xl sm:text-2xl text-royal-deep mt-1" id="dashGreeting">Welcome back</h2>
+              <p class="text-sm text-ink/60 mt-1 max-w-xl">Membership, media, and content health at a glance. Figures refresh from live data.</p>
             </div>
             <div class="relative z-10 flex flex-col items-end gap-2.5">
               <button type="button" id="dashboardRefreshBtn" class="btn btn-ghost !py-2 !px-3 !text-sm">
                 <i data-feather="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
               </button>
               <div class="dash-quick-row" aria-label="Quick actions">
-                <button type="button" class="dash-quick dash-metric" data-goto="panelFic" data-label="FIC Authenticator" title="FIC Authenticator">
+                <button type="button" class="dash-quick dash-metric" data-goto="panelFic" title="FIC Authenticator">
                   <i data-feather="shield" class="w-3.5 h-3.5"></i>
                   <span class="dash-quick-label">FIC Authenticator</span>
                 </button>
-                <button type="button" class="dash-quick dash-metric" data-goto="panelMembers" data-label="Members Directory" title="Members Directory">
+                <button type="button" class="dash-quick dash-metric" data-goto="panelMembers" title="Members Directory">
                   <i data-feather="credit-card" class="w-3.5 h-3.5"></i>
                   <span class="dash-quick-label">Members Directory</span>
                 </button>
-                <button type="button" class="dash-quick dash-metric" data-goto="panelGallery" data-label="Gallery &amp; News" title="Gallery &amp; News">
+                <button type="button" class="dash-quick dash-metric" data-goto="panelGallery" title="Gallery &amp; News">
                   <i data-feather="image" class="w-3.5 h-3.5"></i>
                   <span class="dash-quick-label">Gallery &amp; News</span>
                 </button>
-                <button type="button" class="dash-quick dash-metric" data-goto="panelSermons" data-label="Sermons" title="Sermons">
+                <button type="button" class="dash-quick dash-metric" data-goto="panelSermons" title="Sermons">
                   <i data-feather="headphones" class="w-3.5 h-3.5"></i>
                   <span class="dash-quick-label">Sermons</span>
                 </button>
-                <button type="button" class="dash-quick dash-metric" data-goto="panelEvents" data-label="Events" title="Events">
+                <button type="button" class="dash-quick dash-metric" data-goto="panelEvents" title="Events">
                   <i data-feather="calendar" class="w-3.5 h-3.5"></i>
                   <span class="dash-quick-label">Events</span>
                 </button>
               </div>
             </div>
           </div>
-          <p id="dashboardUpdated" class="relative text-[11px] text-ink/40 mt-4">—</p>
+          <p id="dashboardUpdated" class="relative text-[11px] text-ink/40 mt-3">—</p>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6" id="dashboardPrimaryMetrics">
-          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelMembers">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Members</span>
-              <span class="w-8 h-8 rounded-full bg-teal/15 flex items-center justify-center"><i data-feather="users" class="w-3.5 h-3.5 text-teal"></i></span>
+        <!-- Row 1: 4 primary soft stat cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5" id="dashboardPrimaryMetrics">
+          <button type="button" class="stat-card dash-metric text-left" data-goto="panelMembers">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="stat-label">Members</p>
+                <p class="stat-value metric-num" id="dashMembers">—</p>
+                <p class="stat-sub" id="dashMembersSub">Directory total</p>
+              </div>
+              <span class="stat-icon teal"><i data-feather="users" class="w-4 h-4"></i></span>
             </div>
-            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashMembers">—</p>
-            <p class="text-[11px] text-ink/40 mt-1">Registered directory</p>
+            <div class="stat-foot">
+              <span class="trend-pill" id="dashMembersTrend">—</span>
+            </div>
           </button>
-          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelFic">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">FIC registered</span>
-              <span class="w-8 h-8 rounded-full bg-teal/15 flex items-center justify-center"><i data-feather="shield" class="w-3.5 h-3.5 text-teal"></i></span>
+          <button type="button" class="stat-card dash-metric text-left" data-goto="panelFic">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="stat-label">FIC registered</p>
+                <p class="stat-value metric-num" id="dashFic">—</p>
+                <p class="stat-sub">Authenticated numbers</p>
+              </div>
+              <span class="stat-icon teal"><i data-feather="shield" class="w-4 h-4"></i></span>
             </div>
-            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashFic">—</p>
-            <p class="text-[11px] text-ink/40 mt-1">Authenticated numbers</p>
+            <div class="stat-foot">
+              <span class="pill-badge">Verified</span>
+            </div>
           </button>
-          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelGallery">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">News</span>
-              <span class="w-8 h-8 rounded-full bg-lime/20 flex items-center justify-center"><i data-feather="file-text" class="w-3.5 h-3.5" style="color:#78CC00"></i></span>
+          <button type="button" class="stat-card dash-metric text-left" data-goto="panelSermons">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="stat-label">Sermons &amp; media</p>
+                <p class="stat-value metric-num" id="dashSermons">—</p>
+                <p class="stat-sub" id="dashMediaSub">—</p>
+              </div>
+              <span class="stat-icon lime"><i data-feather="play-circle" class="w-4 h-4"></i></span>
             </div>
-            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashNews">—</p>
-            <p class="text-[11px] text-ink/40 mt-1">News posts</p>
+            <div class="stat-foot sparkline-wrap" aria-hidden="true">
+              <svg class="stat-spark" viewBox="0 0 120 28" preserveAspectRatio="none"><path id="dashSparkPath" d="M0 22 L20 18 L40 20 L60 12 L80 14 L100 8 L120 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
           </button>
-          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelGallery">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Albums</span>
-              <span class="w-8 h-8 rounded-full bg-lavender flex items-center justify-center"><i data-feather="folder" class="w-3.5 h-3.5 text-ink/60"></i></span>
+          <button type="button" class="stat-card dash-metric text-left" data-goto="panelEvents">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="stat-label">Events &amp; RSVPs</p>
+                <p class="stat-value metric-num" id="dashEvents">—</p>
+                <p class="stat-sub" id="dashEventsSub">—</p>
+              </div>
+              <span class="stat-icon gold"><i data-feather="calendar" class="w-4 h-4"></i></span>
             </div>
-            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashAlbums">—</p>
-            <p class="text-[11px] text-ink/40 mt-1">Gallery albums</p>
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
-          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelGallery">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Images</span>
-              <span class="w-8 h-8 rounded-full bg-teal/10 flex items-center justify-center"><i data-feather="image" class="w-3.5 h-3.5 text-teal"></i></span>
+            <div class="stat-foot">
+              <span class="pill-badge" id="dashRsvpPill">RSVPs —</span>
             </div>
-            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashImages">—</p>
-            <p class="text-[11px] text-ink/40 mt-1">Gallery photos</p>
-          </button>
-          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelGallery">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Videos</span>
-              <span class="w-8 h-8 rounded-full bg-teal/10 flex items-center justify-center"><i data-feather="video" class="w-3.5 h-3.5 text-teal"></i></span>
-            </div>
-            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashVideos">—</p>
-            <p class="text-[11px] text-ink/40 mt-1">Gallery videos</p>
-          </button>
-          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelSermons">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Sermons</span>
-              <span class="w-8 h-8 rounded-full bg-lavender flex items-center justify-center"><i data-feather="headphones" class="w-3.5 h-3.5 text-ink/60"></i></span>
-            </div>
-            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashSermons">—</p>
-            <p class="text-[11px] text-ink/40 mt-1">Audio messages</p>
-          </button>
-          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelEvents">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Events</span>
-              <span class="w-8 h-8 rounded-full bg-lavender flex items-center justify-center"><i data-feather="calendar" class="w-3.5 h-3.5 text-ink/60"></i></span>
-            </div>
-            <p class="mt-3 font-display font-bold text-2xl sm:text-3xl text-royal-deep metric-num" id="dashEvents">—</p>
-            <p class="text-[11px] text-ink/40 mt-1">Published events</p>
           </button>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-6">
-          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelSubscribers">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Subscribers</span>
-              <i data-feather="mail" class="w-4 h-4 text-ink/40"></i>
+
+        <!-- Member registration chart -->
+        <div class="stat-card !cursor-default mb-5" id="dashRegChartCard">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-display font-semibold text-base text-royal-deep">Member registrations</h3>
+              <p class="text-sm text-ink/55 mt-0.5">New people added to the directory — click a period to switch the chart.</p>
             </div>
-            <p class="mt-2 font-display font-bold text-xl text-royal-deep metric-num" id="dashSubscribers">—</p>
-          </button>
-          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelRegistrations">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Event registrations</span>
-              <i data-feather="clipboard" class="w-4 h-4 text-ink/40"></i>
+            <div class="flex flex-wrap gap-1.5" id="dashChartModes" role="tablist">
+              <button type="button" class="chart-mode-btn active" data-mode="week" role="tab" aria-selected="true">This week</button>
+              <button type="button" class="chart-mode-btn" data-mode="month" role="tab" aria-selected="false">This month</button>
+              <button type="button" class="chart-mode-btn" data-mode="days30" role="tab" aria-selected="false">Last 30 days</button>
             </div>
-            <p class="mt-2 font-display font-bold text-xl text-royal-deep metric-num" id="dashRegistrations">—</p>
-          </button>
-          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelGraceCards">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Grace cards</span>
-              <i data-feather="image" class="w-4 h-4 text-ink/40"></i>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+            <button type="button" class="mini-stat chart-mode-btn" data-mode="week" style="cursor:pointer">
+              <span class="stat-icon sm teal"><i data-feather="calendar" class="w-3.5 h-3.5"></i></span>
+              <div>
+                <p class="stat-label">This week</p>
+                <p class="mini-value metric-num" id="dashMembersWeek">—</p>
+              </div>
+            </button>
+            <button type="button" class="mini-stat chart-mode-btn" data-mode="month" style="cursor:pointer">
+              <span class="stat-icon sm lime"><i data-feather="trending-up" class="w-3.5 h-3.5"></i></span>
+              <div>
+                <p class="stat-label">This month</p>
+                <p class="mini-value metric-num" id="dashMembersMonth">—</p>
+              </div>
+            </button>
+            <button type="button" class="mini-stat chart-mode-btn" data-mode="days30" style="cursor:pointer">
+              <span class="stat-icon sm gold"><i data-feather="bar-chart-2" class="w-3.5 h-3.5"></i></span>
+              <div>
+                <p class="stat-label">Last 30 days</p>
+                <p class="mini-value metric-num" id="dashMembers30">—</p>
+              </div>
+            </button>
+            <div class="mini-stat !cursor-default">
+              <span class="stat-icon sm teal"><i data-feather="users" class="w-3.5 h-3.5"></i></span>
+              <div>
+                <p class="stat-label">All time</p>
+                <p class="mini-value metric-num" id="dashMembersAll">—</p>
+              </div>
             </div>
-            <p class="mt-2 font-display font-bold text-xl text-royal-deep metric-num" id="dashGraceCards">—</p>
-          </button>
-          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelPastors">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Leaders</span>
-              <i data-feather="user" class="w-4 h-4 text-ink/40"></i>
+          </div>
+          <div class="dash-chart-wrap">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <p class="text-xs font-semibold text-ink/50" id="dashChartTitle">Registrations this week</p>
+              <p class="text-xs text-ink/40" id="dashChartTotal">—</p>
             </div>
-            <p class="mt-2 font-display font-bold text-xl text-royal-deep metric-num" id="dashPastors">—</p>
-          </button>
-          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelBranchesInterests">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Branches</span>
-              <i data-feather="map-pin" class="w-4 h-4 text-ink/40"></i>
-            </div>
-            <p class="mt-2 font-display font-bold text-xl text-royal-deep metric-num" id="dashBranches">—</p>
-          </button>
-          <button type="button" class="card p-4 sm:p-5 text-left dash-metric" data-goto="panelBranchesInterests">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-ink/50">Areas of interest</span>
-              <i data-feather="heart" class="w-4 h-4 text-ink/40"></i>
-            </div>
-            <p class="mt-2 font-display font-bold text-xl text-royal-deep metric-num" id="dashInterests">—</p>
-          </button>
+            <div id="dashChartBars" class="dash-chart-bars" aria-live="polite"></div>
+          </div>
         </div>
 
+        <!-- Row 2: content strip + activity feed -->
+        <div class="grid lg:grid-cols-5 gap-4 mb-5">
+          <div class="lg:col-span-3 space-y-4">
+            <div class="stat-card !cursor-default">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="font-display font-semibold text-base text-royal-deep">Content snapshot</h3>
+                <span class="pill-badge soft">Live counts</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <button type="button" class="mini-stat dash-metric" data-goto="panelGallery">
+                  <span class="stat-icon sm teal"><i data-feather="file-text" class="w-3.5 h-3.5"></i></span>
+                  <div>
+                    <p class="stat-label">News</p>
+                    <p class="mini-value metric-num" id="dashNews">—</p>
+                  </div>
+                </button>
+                <button type="button" class="mini-stat dash-metric" data-goto="panelGallery">
+                  <span class="stat-icon sm teal"><i data-feather="image" class="w-3.5 h-3.5"></i></span>
+                  <div>
+                    <p class="stat-label">Images</p>
+                    <p class="mini-value metric-num" id="dashImages">—</p>
+                  </div>
+                </button>
+                <button type="button" class="mini-stat dash-metric" data-goto="panelGallery">
+                  <span class="stat-icon sm lime"><i data-feather="video" class="w-3.5 h-3.5"></i></span>
+                  <div>
+                    <p class="stat-label">Videos</p>
+                    <p class="mini-value metric-num" id="dashVideos">—</p>
+                  </div>
+                </button>
+                <button type="button" class="mini-stat dash-metric" data-goto="panelGallery">
+                  <span class="stat-icon sm gold"><i data-feather="folder" class="w-3.5 h-3.5"></i></span>
+                  <div>
+                    <p class="stat-label">Albums</p>
+                    <p class="mini-value metric-num" id="dashAlbums">—</p>
+                  </div>
+                </button>
+                <button type="button" class="mini-stat dash-metric" data-goto="panelSubscribers">
+                  <span class="stat-icon sm teal"><i data-feather="mail" class="w-3.5 h-3.5"></i></span>
+                  <div>
+                    <p class="stat-label">Subscribers</p>
+                    <p class="mini-value metric-num" id="dashSubscribers">—</p>
+                  </div>
+                </button>
+                <button type="button" class="mini-stat dash-metric" data-goto="panelGraceCards">
+                  <span class="stat-icon sm lime"><i data-feather="image" class="w-3.5 h-3.5"></i></span>
+                  <div>
+                    <p class="stat-label">Grace cards</p>
+                    <p class="mini-value metric-num" id="dashGraceCards">—</p>
+                  </div>
+                </button>
+                <button type="button" class="mini-stat dash-metric" data-goto="panelPastors">
+                  <span class="stat-icon sm gold"><i data-feather="user" class="w-3.5 h-3.5"></i></span>
+                  <div>
+                    <p class="stat-label">Leaders</p>
+                    <p class="mini-value metric-num" id="dashPastors">—</p>
+                  </div>
+                </button>
+                <button type="button" class="mini-stat dash-metric" data-goto="panelBranchesInterests">
+                  <span class="stat-icon sm teal"><i data-feather="map-pin" class="w-3.5 h-3.5"></i></span>
+                  <div>
+                    <p class="stat-label">Branches</p>
+                    <p class="mini-value metric-num" id="dashBranches">—</p>
+                  </div>
+                </button>
+                <button type="button" class="mini-stat dash-metric" data-goto="panelBranchesInterests">
+                  <span class="stat-icon sm lime"><i data-feather="heart" class="w-3.5 h-3.5"></i></span>
+                  <div>
+                    <p class="stat-label">Interests</p>
+                    <p class="mini-value metric-num" id="dashInterests">—</p>
+                  </div>
+                </button>
+              </div>
+              <div class="mt-4">
+                <p class="text-xs font-semibold uppercase tracking-wide text-ink/40 mb-2">Upcoming events</p>
+                <div id="dashUpcomingEvents" class="space-y-2">
+                  <p class="text-sm text-ink/50 italic">Loading…</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2">
+            <div class="stat-card h-full flex flex-col !cursor-default">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="font-display font-semibold text-base text-royal-deep">Recent activity</h3>
+                <span class="pill-badge soft">Last actions</span>
+              </div>
+              <div id="dashActivityFeed" class="flex-1 space-y-2.5 min-h-[12rem]">
+                <div class="skeleton skeleton-line"></div>
+                <div class="skeleton skeleton-line w-2/3"></div>
+                <div class="skeleton skeleton-line w-1/2"></div>
+              </div>
+              <p class="text-[11px] text-ink/40 mt-3">Built from recent members, sermons, news, events, media, and FIC registrations.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- ==================== GRACE CARDS ==================== -->
@@ -2505,14 +2701,36 @@ async function countTable(table, filterFn) {
 
 async function loadDashboardMetrics() {
   if (!sb) return;
-  const ids = ['dashMembers','dashFic','dashNews','dashAlbums','dashImages','dashVideos','dashSermons','dashEvents','dashSubscribers','dashRegistrations','dashGraceCards','dashPastors','dashBranches','dashInterests'];
+  const ids = ['dashMembers','dashFic','dashNews','dashAlbums','dashImages','dashVideos','dashSermons','dashEvents','dashSubscribers','dashGraceCards','dashPastors','dashBranches','dashInterests'];
   ids.forEach(id => { const el = $(id); if (el) el.textContent = '…'; });
 
+  const greeting = $('dashGreeting');
+  if (greeting) {
+    const name = (currentAdminEmail || '').split('@')[0] || 'Admin';
+    const pretty = name.replace(/[._]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    greeting.textContent = `Welcome back, ${pretty}`;
+  }
+
+  const now = new Date();
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
+  const prevMonthStart = new Date(now.getFullYear(), now.getMonth() - 1, 1).toISOString();
+  const prevMonthEnd = monthStart;
+  const weekStart = new Date(now);
+  weekStart.setHours(0,0,0,0);
+  weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7)); // Monday start
+  const days30Start = new Date(now);
+  days30Start.setHours(0,0,0,0);
+  days30Start.setDate(days30Start.getDate() - 29);
+
   const [
-    members, fic, news, albums, images, videos, sermons, events,
+    members, membersThisMonth, membersPrevMonth, membersWeek, members30, fic, news, albums, images, videos, sermons, events,
     subscribers, registrations, graceCards, pastors, branches, interests
   ] = await Promise.all([
     countTable('members'),
+    countTable('members', q => q.gte('created_at', monthStart)),
+    countTable('members', q => q.gte('created_at', prevMonthStart).lt('created_at', prevMonthEnd)),
+    countTable('members', q => q.gte('created_at', weekStart.toISOString())),
+    countTable('members', q => q.gte('created_at', days30Start.toISOString())),
     countTable('fic_authentications', q => q.eq('status', 'used')),
     countTable('news_posts'),
     countTable('gallery_albums'),
@@ -2529,6 +2747,10 @@ async function loadDashboardMetrics() {
   ]);
 
   popMetric($('dashMembers'), String(members));
+  popMetric($('dashMembersAll'), String(members));
+  popMetric($('dashMembersWeek'), String(membersWeek));
+  popMetric($('dashMembersMonth'), String(membersThisMonth));
+  popMetric($('dashMembers30'), String(members30));
   popMetric($('dashFic'), String(fic));
   popMetric($('dashNews'), String(news));
   popMetric($('dashAlbums'), String(albums));
@@ -2537,16 +2759,327 @@ async function loadDashboardMetrics() {
   popMetric($('dashSermons'), String(sermons));
   popMetric($('dashEvents'), String(events));
   popMetric($('dashSubscribers'), String(subscribers));
-  popMetric($('dashRegistrations'), String(registrations));
   popMetric($('dashGraceCards'), String(graceCards));
   popMetric($('dashPastors'), String(pastors));
   popMetric($('dashBranches'), String(branches));
   popMetric($('dashInterests'), String(interests));
 
+  const memSub = $('dashMembersSub');
+  if (memSub) memSub.textContent = `${membersThisMonth} new this month · ${membersWeek} this week`;
+  const trend = $('dashMembersTrend');
+  if (trend) {
+    const delta = membersThisMonth - membersPrevMonth;
+    trend.classList.remove('down', 'flat');
+    if (membersPrevMonth === 0 && membersThisMonth === 0) {
+      trend.textContent = 'No change';
+      trend.classList.add('flat');
+    } else if (delta > 0) {
+      trend.textContent = `↑ +${delta} vs last month`;
+    } else if (delta < 0) {
+      trend.textContent = `↓ ${delta} vs last month`;
+      trend.classList.add('down');
+    } else {
+      trend.textContent = 'Same as last month';
+      trend.classList.add('flat');
+    }
+  }
+
+  await loadMemberRegChart(window.__dashChartMode || 'week');
+
+  const mediaSub = $('dashMediaSub');
+  if (mediaSub) mediaSub.textContent = `${images + videos} gallery media files`;
+  const eventsSub = $('dashEventsSub');
+  if (eventsSub) eventsSub.textContent = `${events} events in calendar`;
+  const rsvp = $('dashRsvpPill');
+  if (rsvp) rsvp.textContent = `RSVPs ${registrations}`;
+
+  // Decorative sparkline based on media volume
+  const spark = $('dashSparkPath');
+  if (spark) {
+    const pts = [images, videos, sermons, news, albums, members % 40, fic % 30];
+    const max = Math.max(1, ...pts);
+    const d = pts.map((v, i) => {
+      const x = (i / (pts.length - 1)) * 120;
+      const y = 24 - (v / max) * 18;
+      return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
+    }).join(' ');
+    spark.setAttribute('d', d);
+  }
+
+  await Promise.all([loadDashUpcomingEvents(), loadDashActivityFeed()]);
+
   const upd = $('dashboardUpdated');
   if (upd) upd.textContent = 'Updated ' + new Date().toLocaleString();
   if (typeof feather !== 'undefined') feather.replace();
 }
+
+function relativeTime(iso) {
+  if (!iso) return '';
+  const t = new Date(iso).getTime();
+  if (isNaN(t)) return '';
+  const sec = Math.round((Date.now() - t) / 1000);
+  if (sec < 60) return 'Just now';
+  if (sec < 3600) return `${Math.floor(sec / 60)} mins ago`;
+  if (sec < 86400) return `${Math.floor(sec / 3600)} hours ago`;
+  if (sec < 172800) return 'Yesterday';
+  return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
+async function loadDashUpcomingEvents() {
+  const box = $('dashUpcomingEvents');
+  if (!box || !sb) return;
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const { data, error } = await sb.from('events')
+      .select('id, title, event_date, location')
+      .gte('event_date', today)
+      .order('event_date', { ascending: true })
+      .limit(4);
+    if (error) throw error;
+    const rows = data || [];
+    if (!rows.length) {
+      box.innerHTML = '<p class="text-sm text-ink/50 italic">No upcoming events scheduled.</p>';
+      return;
+    }
+    box.innerHTML = rows.map(ev => `
+      <div class="upcoming-row">
+        <div class="min-w-0">
+          <p class="text-sm font-medium text-royal-deep truncate">${esc(ev.title || 'Event')}</p>
+          <p class="text-[11px] text-ink/45">${esc(fmtDate(ev.event_date))}${ev.location ? ' · ' + esc(ev.location) : ''}</p>
+        </div>
+        <span class="pill-badge soft shrink-0">Upcoming</span>
+      </div>
+    `).join('');
+  } catch (e) {
+    box.innerHTML = `<p class="text-sm text-ink/50">Could not load events.</p>`;
+  }
+}
+
+async function loadDashActivityFeed() {
+  const box = $('dashActivityFeed');
+  if (!box || !sb) return;
+  try {
+    const [members, sermons, news, events, media, fic] = await Promise.all([
+      sb.from('members').select('full_name, membership_id, created_at').order('created_at', { ascending: false }).limit(5),
+      sb.from('sermons').select('title, preacher, created_at').order('created_at', { ascending: false }).limit(5),
+      sb.from('news_posts').select('title, updated_at, created_at').order('updated_at', { ascending: false }).limit(5),
+      sb.from('events').select('title, created_at').order('created_at', { ascending: false }).limit(5),
+      sb.from('gallery_media').select('media_type, caption, created_at').order('created_at', { ascending: false }).limit(5),
+      sb.from('fic_authentications').select('phone_normalized, display_name, used_at, status').eq('status', 'used').order('used_at', { ascending: false }).limit(5),
+    ]);
+
+    const items = [];
+    (members.data || []).forEach(m => items.push({
+      at: m.created_at, cat: 'Member', icon: 'M',
+      text: `<strong>${esc(m.full_name || 'Member')}</strong> joined the directory${m.membership_id ? ' as ' + esc(m.membership_id) : ''}`,
+      goto: 'panelMembers'
+    }));
+    (sermons.data || []).forEach(s => items.push({
+      at: s.created_at, cat: 'Sermon', icon: 'S',
+      text: `Sermon <strong>${esc(s.title || 'Untitled')}</strong>${s.preacher ? ' — ' + esc(s.preacher) : ''} added`,
+      goto: 'panelSermons'
+    }));
+    (news.data || []).forEach(n => items.push({
+      at: n.updated_at || n.created_at, cat: 'News', icon: 'N',
+      text: `News <strong>${esc(n.title || 'Post')}</strong> updated`,
+      goto: 'panelGallery'
+    }));
+    (events.data || []).forEach(e => items.push({
+      at: e.created_at, cat: 'Event', icon: 'E',
+      text: `Event <strong>${esc(e.title || 'Event')}</strong> created`,
+      goto: 'panelEvents'
+    }));
+    (media.data || []).forEach(m => items.push({
+      at: m.created_at, cat: m.media_type === 'video' ? 'Video' : 'Image', icon: m.media_type === 'video' ? 'V' : 'I',
+      text: `${m.media_type === 'video' ? 'Video' : 'Image'} uploaded${m.caption ? ' — ' + esc(m.caption) : ''}`,
+      goto: 'panelGallery'
+    }));
+    (fic.data || []).forEach(f => items.push({
+      at: f.used_at, cat: 'FIC', icon: 'F',
+      text: `FIC registered <strong>${esc(f.display_name || f.phone_normalized || 'member')}</strong>`,
+      goto: 'panelFic'
+    }));
+
+    items.sort((a, b) => new Date(b.at || 0) - new Date(a.at || 0));
+    const top = items.slice(0, 8);
+    if (!top.length) {
+      box.innerHTML = '<p class="text-sm text-ink/50 italic">No recent activity yet.</p>';
+      return;
+    }
+    box.innerHTML = top.map(it => `
+      <button type="button" class="activity-row w-full text-left dash-metric" data-goto="${esc(it.goto)}" style="background:transparent;border-left:none;border-right:none;border-top:none;border-radius:0;box-shadow:none;padding-left:0;padding-right:0">
+        <span class="activity-avatar">${esc(it.icon)}</span>
+        <div class="activity-body">
+          <p class="activity-text">${it.text}</p>
+          <p class="activity-time">${esc(relativeTime(it.at))}</p>
+        </div>
+        <span class="pill-badge soft shrink-0">${esc(it.cat)}</span>
+      </button>
+    `).join('');
+  } catch (e) {
+    console.warn('[dashboard activity]', e);
+    box.innerHTML = '<p class="text-sm text-ink/50">Activity feed unavailable.</p>';
+  }
+}
+
+
+let __dashChartMode = 'week';
+window.__dashChartMode = 'week';
+
+function startOfDay(d) {
+  const x = new Date(d);
+  x.setHours(0,0,0,0);
+  return x;
+}
+
+function eachDay(from, to) {
+  const out = [];
+  const cur = startOfDay(from);
+  const end = startOfDay(to);
+  while (cur <= end) {
+    out.push(new Date(cur));
+    cur.setDate(cur.getDate() + 1);
+  }
+  return out;
+}
+
+async function fetchMemberCreatedDates(sinceIso) {
+  try {
+    const { data, error } = await sb.from('members')
+      .select('created_at')
+      .gte('created_at', sinceIso)
+      .order('created_at', { ascending: true })
+      .limit(5000);
+    if (error) throw error;
+    return (data || []).map(r => r.created_at).filter(Boolean);
+  } catch (e) {
+    console.warn('[dashboard chart]', e.message || e);
+    return [];
+  }
+}
+
+function bucketDaily(dates, days) {
+  const map = {};
+  days.forEach(d => {
+    const key = d.toISOString().slice(0, 10);
+    map[key] = 0;
+  });
+  dates.forEach(iso => {
+    const key = new Date(iso).toISOString().slice(0, 10);
+    if (key in map) map[key] += 1;
+  });
+  return days.map(d => {
+    const key = d.toISOString().slice(0, 10);
+    return { key, label: d.toLocaleDateString(undefined, { weekday: 'short' }).slice(0, 2), full: d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }), count: map[key] || 0 };
+  });
+}
+
+function bucketByWeekOfMonth(dates, year, month) {
+  // weeks 1..5 of calendar month
+  const buckets = [0,0,0,0,0];
+  dates.forEach(iso => {
+    const d = new Date(iso);
+    if (d.getFullYear() !== year || d.getMonth() !== month) return;
+    const week = Math.min(4, Math.floor((d.getDate() - 1) / 7));
+    buckets[week] += 1;
+  });
+  return buckets.map((count, i) => ({
+    key: 'w' + (i + 1),
+    label: 'W' + (i + 1),
+    full: 'Week ' + (i + 1),
+    count
+  }));
+}
+
+function renderDashBars(series, title, totalLabel) {
+  const host = $('dashChartBars');
+  const titleEl = $('dashChartTitle');
+  const totalEl = $('dashChartTotal');
+  if (titleEl) titleEl.textContent = title;
+  if (totalEl) totalEl.textContent = totalLabel;
+  if (!host) return;
+  const max = Math.max(1, ...series.map(s => s.count));
+  host.innerHTML = series.map(s => {
+    const h = Math.max(4, Math.round((s.count / max) * 112));
+    return `<div class="dash-bar-col" title="${esc(s.full)}: ${s.count}">
+      <span class="dash-bar-count">${s.count}</span>
+      <div class="dash-bar" style="height:${h}px"></div>
+      <span class="dash-bar-label">${esc(s.label)}</span>
+    </div>`;
+  }).join('');
+}
+
+async function loadMemberRegChart(mode) {
+  __dashChartMode = mode || 'week';
+  window.__dashChartMode = __dashChartMode;
+  document.querySelectorAll('.chart-mode-btn').forEach(btn => {
+    const on = btn.getAttribute('data-mode') === __dashChartMode;
+    btn.classList.toggle('active', on);
+    if (btn.getAttribute('role') === 'tab') btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+
+  const now = new Date();
+  if (__dashChartMode === 'week') {
+    const start = startOfDay(now);
+    start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+    const days = eachDay(start, now);
+    // ensure 7 days Mon-Sun
+    while (days.length < 7) {
+      const n = new Date(days[days.length - 1]);
+      n.setDate(n.getDate() + 1);
+      days.push(n);
+    }
+    const dates = await fetchMemberCreatedDates(days[0].toISOString());
+    const series = bucketDaily(dates, days.slice(0, 7));
+    const total = series.reduce((a, b) => a + b.count, 0);
+    renderDashBars(series, 'Registrations this week', `${total} total this week`);
+  } else if (__dashChartMode === 'month') {
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const start = new Date(year, month, 1);
+    const dates = await fetchMemberCreatedDates(start.toISOString());
+    const series = bucketByWeekOfMonth(dates, year, month);
+    const total = series.reduce((a, b) => a + b.count, 0);
+    renderDashBars(series, 'Registrations this month (by week)', `${total} total this month`);
+  } else {
+    const start = startOfDay(now);
+    start.setDate(start.getDate() - 29);
+    const days = eachDay(start, now);
+    const dates = await fetchMemberCreatedDates(start.toISOString());
+    // group into 6 buckets of ~5 days for readability
+    const bucketCount = 6;
+    const size = Math.ceil(days.length / bucketCount);
+    const series = [];
+    for (let i = 0; i < bucketCount; i++) {
+      const slice = days.slice(i * size, (i + 1) * size);
+      if (!slice.length) continue;
+      const keys = new Set(slice.map(d => d.toISOString().slice(0, 10)));
+      let count = 0;
+      dates.forEach(iso => {
+        if (keys.has(new Date(iso).toISOString().slice(0, 10))) count += 1;
+      });
+      const a = slice[0];
+      const b = slice[slice.length - 1];
+      series.push({
+        key: 'b' + i,
+        label: a.toLocaleDateString(undefined, { day: 'numeric' }),
+        full: `${a.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} – ${b.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`,
+        count
+      });
+    }
+    const total = series.reduce((a, b) => a + b.count, 0);
+    renderDashBars(series, 'Registrations · last 30 days', `${total} total in 30 days`);
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const modeBtn = e.target.closest('.chart-mode-btn[data-mode]');
+  if (!modeBtn) return;
+  // don't hijack navigation for non-chart mini stats that also have dash-metric
+  e.preventDefault();
+  e.stopPropagation();
+  loadMemberRegChart(modeBtn.getAttribute('data-mode'));
+}, true);
 
 on('dashboardRefreshBtn', 'click', async () => {
   const btn = $('dashboardRefreshBtn');
