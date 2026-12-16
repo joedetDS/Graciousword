@@ -328,6 +328,40 @@ html{display:none !important}
   }
   .dash-metric:focus-visible{ outline:2px solid #00FFCF; outline-offset:2px; }
 
+  /* Compact quick actions in overview (icon → expand label on hover) */
+  .dash-quick-row{
+    display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.4rem;
+  }
+  .dash-quick.dash-metric{
+    width:auto; min-width:2.15rem; height:2.15rem; padding:0;
+    position:relative; display:inline-flex; align-items:center; justify-content:center;
+    border-radius:9999px; border:1px solid var(--border); background:var(--card-bg); color:var(--text);
+    box-shadow:0 2px 8px -4px rgba(0,0,0,.12); overflow:hidden; white-space:nowrap;
+    transition:min-width .28s cubic-bezier(.22,1,.36,1), padding .28s ease, background .2s ease,
+      border-color .2s ease, box-shadow .2s ease, transform .2s ease, color .2s ease;
+  }
+  .dash-quick.dash-metric:hover{
+    transform:translateY(-2px) scale(1); box-shadow:0 8px 20px -10px rgba(0,255,207,.45);
+    border-color:#00FFCF !important;
+  }
+  .dash-quick i{ width:14px; height:14px; flex-shrink:0; }
+  .dash-quick-label{
+    max-width:0; opacity:0; overflow:hidden; font-size:.7rem; font-weight:600;
+    margin-left:0; transition:max-width .28s cubic-bezier(.22,1,.36,1), opacity .2s ease, margin .2s ease;
+  }
+  .dash-quick:hover,
+  .dash-quick:focus-visible{
+    background:rgba(0,255,207,.15); border-color:#00FFCF; color:#041619;
+    transform:translateY(-2px); box-shadow:0 8px 20px -10px rgba(0,255,207,.45);
+    padding:0 .7rem 0 .55rem;
+  }
+  .dash-quick:hover .dash-quick-label,
+  .dash-quick:focus-visible .dash-quick-label{
+    max-width:10rem; opacity:1; margin-left:.4rem;
+  }
+  html.dark .dash-quick:hover,
+  html.dark .dash-quick:focus-visible{ color:#00FFCF; }
+
   /* Universal Pagination Styles matching index.html modal style */
   .sermon-perpage-select{
     font-size:12px; font-weight:600; padding:4px 10px; border-radius:8px;
@@ -504,9 +538,33 @@ html{display:none !important}
               <h2 class="font-display font-semibold text-xl sm:text-2xl text-royal-deep mt-1">Mission dashboard</h2>
               <p class="text-sm text-ink/60 mt-1 max-w-xl">Live counts across membership, media, content, and FIC authentication.</p>
             </div>
-            <button type="button" id="dashboardRefreshBtn" class="btn btn-ghost !py-2 !px-3 !text-sm relative z-10">
-              <i data-feather="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
-            </button>
+            <div class="relative z-10 flex flex-col items-end gap-2.5">
+              <button type="button" id="dashboardRefreshBtn" class="btn btn-ghost !py-2 !px-3 !text-sm">
+                <i data-feather="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
+              </button>
+              <div class="dash-quick-row" aria-label="Quick actions">
+                <button type="button" class="dash-quick dash-metric" data-goto="panelFic" data-label="FIC Authenticator" title="FIC Authenticator">
+                  <i data-feather="shield" class="w-3.5 h-3.5"></i>
+                  <span class="dash-quick-label">FIC Authenticator</span>
+                </button>
+                <button type="button" class="dash-quick dash-metric" data-goto="panelMembers" data-label="Members Directory" title="Members Directory">
+                  <i data-feather="credit-card" class="w-3.5 h-3.5"></i>
+                  <span class="dash-quick-label">Members Directory</span>
+                </button>
+                <button type="button" class="dash-quick dash-metric" data-goto="panelGallery" data-label="Gallery &amp; News" title="Gallery &amp; News">
+                  <i data-feather="image" class="w-3.5 h-3.5"></i>
+                  <span class="dash-quick-label">Gallery &amp; News</span>
+                </button>
+                <button type="button" class="dash-quick dash-metric" data-goto="panelSermons" data-label="Sermons" title="Sermons">
+                  <i data-feather="headphones" class="w-3.5 h-3.5"></i>
+                  <span class="dash-quick-label">Sermons</span>
+                </button>
+                <button type="button" class="dash-quick dash-metric" data-goto="panelEvents" data-label="Events" title="Events">
+                  <i data-feather="calendar" class="w-3.5 h-3.5"></i>
+                  <span class="dash-quick-label">Events</span>
+                </button>
+              </div>
+            </div>
           </div>
           <p id="dashboardUpdated" class="relative text-[11px] text-ink/40 mt-4">—</p>
         </div>
@@ -626,17 +684,6 @@ html{display:none !important}
           </button>
         </div>
 
-        <div class="card p-5 sm:p-6">
-          <h3 class="font-display font-semibold text-base text-royal-deep">Quick actions</h3>
-          <p class="text-sm text-ink/60 mt-0.5">Jump straight into common tasks.</p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <button type="button" class="btn btn-primary !text-sm dash-metric" data-goto="panelFic"><i data-feather="shield" class="w-3.5 h-3.5"></i> FIC Authenticator</button>
-            <button type="button" class="btn btn-ghost !text-sm dash-metric" data-goto="panelMembers"><i data-feather="credit-card" class="w-3.5 h-3.5"></i> Members</button>
-            <button type="button" class="btn btn-ghost !text-sm dash-metric" data-goto="panelGallery"><i data-feather="image" class="w-3.5 h-3.5"></i> Gallery &amp; News</button>
-            <button type="button" class="btn btn-ghost !text-sm dash-metric" data-goto="panelSermons"><i data-feather="headphones" class="w-3.5 h-3.5"></i> Sermons</button>
-            <button type="button" class="btn btn-ghost !text-sm dash-metric" data-goto="panelEvents"><i data-feather="calendar" class="w-3.5 h-3.5"></i> Events</button>
-          </div>
-        </div>
       </section>
 
       <!-- ==================== GRACE CARDS ==================== -->
