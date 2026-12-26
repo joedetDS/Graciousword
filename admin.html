@@ -5155,17 +5155,14 @@ async function logSystemAction(action, details) {
 
 async function loadSystemLog() {
   const body = $('systemLogBody');
-  if (body) body.innerHTML = Array.from({length:5},()=>'<tr><td colspan="5"><div class="skeleton skeleton-line" style="margin:0.4rem 0"></div></td></tr>').join('');
-  if (!navigator.onLine) { setOfflineBanner(true); if (body) body.innerHTML = '<tr><td colspan="5">' + offlineMessage('system log') + '</td></tr>'; return; }
-
-  const body = $('systemLogBody');
   const meta = $('systemLogMeta');
   if (!body) return;
+  body.innerHTML = Array.from({length:5},()=>'<tr><td colspan="5"><div class="skeleton skeleton-line" style="margin:0.4rem 0"></div></td></tr>').join('');
+  if (!navigator.onLine) { setOfflineBanner(true); body.innerHTML = '<tr><td colspan="5">' + offlineMessage('system log') + '</td></tr>'; return; }
   if (!isOwnerUser()) {
     body.innerHTML = '<tr><td colspan="5" class="text-red-600">Owner access only.</td></tr>';
     return;
   }
-  body.innerHTML = '<tr><td colspan="5" class="text-ink/50 italic">Loading…</td></tr>';
   try {
     const { data, error } = await sb.from('admin_system_logs')
       .select('*')
