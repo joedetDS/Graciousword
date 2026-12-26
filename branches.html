@@ -14,9 +14,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
   tailwind.config = {
@@ -346,19 +346,7 @@
   }
   .skip-link:focus{ left:0; }
 
-  /* ---------- Loader ---------- */
-  #pageLoader{
-    position:fixed; inset:0; z-index:200; background:var(--royal);
-    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1rem;
-    transition:opacity .5s ease, visibility .5s ease;
-  }
-  #pageLoader.done{ opacity:0; visibility:hidden; }
-  .loader-ring{
-    width:46px; height:46px; border-radius:50%;
-    border:3px solid rgba(0,255,207,.2); border-top-color:var(--teal);
-    animation:loader-spin .8s linear infinite;
-  }
-  @keyframes loader-spin{ to{ transform:rotate(360deg); } }
+  /* Full-page loader removed — use skeleton loaders instead */
 
   /* ---------- Countdown units ---------- */
   .countdown-unit{ background:rgba(4,22,25,.06); border-radius:.75rem; padding:.6rem .4rem; min-width:58px; text-align:center; }
@@ -738,7 +726,7 @@
   /* ---------- Print ---------- */
   @media print{
     #navbar,#mobileMenu,#scrollProgress,#backToTop,#floatingContact,#cookieBanner,
-    #searchOverlay,#pageLoader,#toastHost,.no-print,#graceCardModal,#allSermonsModal,
+    #searchOverlay,#toastHost,.no-print,#graceCardModal,#allSermonsModal,
     #eventRegModal,#confirmModal,#page404,#hero,.hero-floats{ display:none !important; }
     body{ background:#fff !important; color:#000 !important; }
     a[href]::after{ content:" (" attr(href) ")"; font-size:.75em; color:#555; }
@@ -880,6 +868,26 @@
   .img-zoom, .img-zoom-host { overflow: hidden; }
   .img-zoom img, .img-zoom-host > img { transition: transform .55s ease; }
   .img-zoom:hover img, .img-zoom-host:hover > img { transform: scale(1.08); }
+
+  /* —— Skeleton loaders (immediate render, no full-page spinner) —— */
+  .skeleton{
+    background:linear-gradient(90deg, rgba(4,22,25,.06) 25%, rgba(4,22,25,.12) 50%, rgba(4,22,25,.06) 75%);
+    background-size:200% 100%; animation:shimmer 1.4s ease infinite; border-radius:.65rem;
+  }
+  html.dark .skeleton{
+    background:linear-gradient(90deg, rgba(255,255,255,.06) 25%, rgba(255,255,255,.12) 50%, rgba(255,255,255,.06) 75%);
+    background-size:200% 100%;
+  }
+  @keyframes shimmer{ 0%{ background-position:200% 0; } 100%{ background-position:-200% 0; } }
+  .skeleton-line{ height:.85rem; margin-bottom:.55rem; }
+  .skeleton-line.w-2\/3{ width:66%; }
+  .skeleton-line.w-1\/2{ width:50%; }
+  .skeleton-line.w-1\/3{ width:33%; }
+  .skeleton-line.w-full{ width:100%; }
+  .skeleton-avatar{ width:2.5rem; height:2.5rem; border-radius:9999px; flex-shrink:0; }
+  .skeleton-card{ border-radius:1rem; overflow:hidden; }
+  .skeleton-media{ width:100%; aspect-ratio:16/9; border-radius:.75rem; }
+
 </style>
 </head>
 
@@ -887,9 +895,7 @@
 
 <a href="#main" class="skip-link">Skip to content</a>
 
-<div id="pageLoader" aria-hidden="true">
-  <div class="loader-ring"></div>
-  <p class="text-teal/70 text-xs tracking-[0.3em] uppercase">Graciousword</p>
+<p class="text-teal/70 text-xs tracking-[0.3em] uppercase">Graciousword</p>
 </div>
 
 <div id="scrollProgress"></div>
@@ -899,7 +905,7 @@
 <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
   <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16 md:h-20">
     <a href="index.html" class="flex items-center gap-3 shrink-0">
-      <img src="logo.png" data-site-key="logo_url" alt="Graciousword Global Mission Logo"
+      <img loading="lazy" src="logo.png" data-site-key="logo_url" alt="Graciousword Global Mission Logo"
            class="w-9 h-9 rounded-full object-contain p-1" style="background:var(--logo-bg)" />
       <span class="nav-brand-text font-display font-semibold tracking-wide text-sm sm:text-base">
         Graciousword <span class="brand-gradient">Global Mission</span>
@@ -996,10 +1002,10 @@
     <div class="branch-switcher mt-10 reveal">
       <!-- Visual + tabs -->
       <div class="branch-visual" id="branchVisual">
-        <img data-branch-img="0" class="is-active" src="land_image.jpg" data-site-key="land_image_url" alt="Uyo City Headquarters" />
-        <img data-branch-img="1" src="land_image.jpg" alt="Port Harcourt Branch" />
-        <img data-branch-img="2" src="land_image.jpg" alt="Eket Branch" />
-        <img data-branch-img="3" src="land_image.jpg" alt="AKSU Branch" />
+        <img loading="lazy" data-branch-img="0" class="is-active" src="land_image.jpg" data-site-key="land_image_url" alt="Uyo City Headquarters" />
+        <img loading="lazy" data-branch-img="1" src="land_image.jpg" alt="Port Harcourt Branch" />
+        <img loading="lazy" data-branch-img="2" src="land_image.jpg" alt="Eket Branch" />
+        <img loading="lazy" data-branch-img="3" src="land_image.jpg" alt="AKSU Branch" />
         <div class="branch-visual-shade"></div>
         <div class="branch-visual-body">
           <div class="branch-tabs" id="branchTabs" role="tablist">
@@ -1061,6 +1067,28 @@
     <p id="eventCountdownTitle"></p>
     <span id="cdDays"></span><span id="cdHours"></span><span id="cdMins"></span><span id="cdSecs"></span>
   </div>
+  
+  <div id="eventsSkeleton" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-6" aria-hidden="true">
+    <div class="skeleton skeleton-card p-6" style="min-height:200px">
+      <div class="skeleton skeleton-media mb-4"></div>
+      <div class="skeleton skeleton-line w-1/3 mb-3"></div>
+      <div class="skeleton skeleton-line w-2/3 mb-2"></div>
+      <div class="skeleton skeleton-line w-full"></div>
+    </div>
+    <div class="skeleton skeleton-card p-6" style="min-height:200px">
+      <div class="skeleton skeleton-media mb-4"></div>
+      <div class="skeleton skeleton-line w-1/3 mb-3"></div>
+      <div class="skeleton skeleton-line w-2/3 mb-2"></div>
+      <div class="skeleton skeleton-line w-full"></div>
+    </div>
+    <div class="skeleton skeleton-card p-6" style="min-height:200px">
+      <div class="skeleton skeleton-media mb-4"></div>
+      <div class="skeleton skeleton-line w-1/3 mb-3"></div>
+      <div class="skeleton skeleton-line w-2/3 mb-2"></div>
+      <div class="skeleton skeleton-line w-full"></div>
+    </div>
+  </div>
+
   <div id="eventsList"></div>
   <p id="eventsEmptyState" class="hidden"></p>
 </section>
@@ -1086,7 +1114,7 @@
   <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
     <div>
       <div class="flex items-center gap-3">
-        <img src="logo.png" data-site-key="logo_url" alt="Graciousword Global Mission Logo" class="w-9 h-9 rounded-full object-contain p-1 bg-[rgba(75,29,143,0.28)]" />
+        <img loading="lazy" src="logo.png" data-site-key="logo_url" alt="Graciousword Global Mission Logo" class="w-9 h-9 rounded-full object-contain p-1 bg-[rgba(75,29,143,0.28)]" />
         <span class="text-white font-display font-semibold">Graciousword <span class="brand-gradient">Global Mission</span></span>
       </div>
       <p class="mt-4 text-sm italic text-white/60">"...bringing the God‑life to men"</p>
@@ -1352,9 +1380,6 @@ backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior:
 /* =========================================================================
    6. PAGE LOADER
    ========================================================================= */
-window.addEventListener('load', () => document.getElementById('pageLoader').classList.add('done'));
-setTimeout(() => document.getElementById('pageLoader').classList.add('done'), 2500);
-
 /* =========================================================================
    7. SITE SEARCH
    ========================================================================= */
@@ -1443,7 +1468,7 @@ document.addEventListener('keydown', (e) => {
         <div class="hero-slide-inner">
           <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
             <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-royal-light/40 border-2 border-teal/60 halo-glow flex items-center justify-center mx-auto overflow-hidden shrink-0">
-              <img src="logo.png" data-site-key="logo_url" alt="Graciousword Global Mission Logo" class="w-20 h-20 sm:w-28 sm:h-28 object-contain" />
+              <img loading="lazy" src="logo.png" data-site-key="logo_url" alt="Graciousword Global Mission Logo" class="w-20 h-20 sm:w-28 sm:h-28 object-contain" />
             </div>
             <div class="text-center md:text-left">
               <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight tracking-tight">
@@ -2499,7 +2524,9 @@ let upcomingEvents = [];
 async function loadEvents() {
   const listEl = document.getElementById('eventsList');
   const emptyEl = document.getElementById('eventsEmptyState');
-  if (!gwgmClient) { emptyEl.classList.remove('hidden'); return; }
+  const evSkel = document.getElementById('eventsSkeleton');
+  const hideEvSkel = () => { if (evSkel) evSkel.classList.add('hidden'); };
+  if (!gwgmClient) { hideEvSkel(); emptyEl.classList.remove('hidden'); return; }
   try {
     const today = new Date().toISOString().slice(0, 10);
     const { data, error } = await gwgmClient
@@ -2513,7 +2540,7 @@ async function loadEvents() {
       return end && end >= today;
     });
     window.__gwgmEvents = upcomingEvents;
-    if (!upcomingEvents.length) { emptyEl.classList.remove('hidden'); feedHeroFromCache(); return; }
+    if (!upcomingEvents.length) { hideEvSkel(); emptyEl.classList.remove('hidden'); feedHeroFromCache(); return; }
     listEl.innerHTML = upcomingEvents.map(ev => {
       const startLabel = formatDate(ev.event_date, { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' });
       const endLabel = ev.end_date && ev.end_date !== ev.event_date
@@ -2537,6 +2564,7 @@ async function loadEvents() {
         </div>
       </article>`;
     }).join('');
+    hideEvSkel();
     listEl.querySelectorAll('.reveal').forEach(observeReveal);
     refreshIcons();
     const featured = upcomingEvents.find(e => e.is_featured) || upcomingEvents[0];
@@ -2544,6 +2572,7 @@ async function loadEvents() {
     feedHeroFromCache();
   } catch (err) {
     console.error('[GWGM] events load failed:', err);
+    hideEvSkel();
     emptyEl.classList.remove('hidden');
   }
 }
@@ -2768,7 +2797,7 @@ observeAllReveals();
   const isUnknownPath = !knownFiles.has(file);
   if (params.has('404') || isUnknownPath) {
     document.getElementById('page404').classList.remove('hidden');
-    document.getElementById('pageLoader').classList.add('done');
+    /* pageLoader removed */
     document.body.style.overflow = 'hidden';
   }
   document.getElementById('notFoundSearchBtn').addEventListener('click', () => {

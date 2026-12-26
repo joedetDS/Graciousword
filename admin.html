@@ -60,9 +60,9 @@ html{display:none !important}
 </script>
 
 <link rel="icon" href="/favicon.ico">
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
   tailwind.config = {
@@ -230,11 +230,11 @@ html{display:none !important}
   }
   @keyframes drawCheck{ to{ stroke-dashoffset:0; } }
 
-  .loader-ring{ width:36px; height:36px; border-radius:50%; border:3px solid rgba(0,255,207,.2); border-top-color:#00FFCF; animation:spin .8s linear infinite; }
-  @keyframes spin{ to{ transform:rotate(360deg); } }
+  
+   }
 
-  #appLoader{ position:fixed; inset:0; background:#041619; display:flex; align-items:center; justify-content:center; z-index:300; transition:opacity .4s ease, visibility .4s ease; }
-  #appLoader.done{ opacity:0; visibility:hidden; pointer-events:none; }
+  
+  
 
   .otp-input{ width:100%; text-align:center; font-size:1.75rem; letter-spacing:.6em; padding:.9rem; border-radius:.9rem; border:2px solid rgba(4,22,25,.15); font-weight:600; outline:none; transition:border-color .2s ease, box-shadow .2s ease; }
   .otp-input:focus{ border-color:#00FFCF; box-shadow:0 0 0 4px rgba(0,255,207,.18); }
@@ -558,15 +558,6 @@ html{display:none !important}
 
 <body class="min-h-screen">
 
-<div id="appLoader" aria-hidden="true">
-  <div style="display:flex;flex-direction:column;align-items:center;gap:1.25rem">
-    <div id="loaderLogoWrap" style="width:80px;height:80px;border-radius:9999px;background:rgba(0,255,207,0.12);border:1px solid rgba(0,255,207,0.35);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px">
-      <img id="loaderLogo" src="logo.png" alt="Graciousword Global Mission" style="width:100%;height:100%;object-fit:contain;display:block" />
-    </div>
-    <div class="loader-ring"></div>
-    <p style="color:rgba(0,255,207,0.7);font-size:11px;letter-spacing:0.3em;text-transform:uppercase;font-family:'Plus Jakarta Sans',sans-serif;margin:0">Graciousword</p>
-  </div>
-</div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <canvas id="confettiCanvas" width="1" height="1" aria-hidden="true"></canvas>
 
@@ -575,7 +566,7 @@ html{display:none !important}
   <div class="w-full max-w-md">
     <div class="text-center mb-8">
       <div class="w-16 h-16 mx-auto rounded-full bg-white/10 border border-teal/40 flex items-center justify-center mb-4 overflow-hidden p-2">
-        <img id="loginLogo" src="logo.png" alt="GWGM Logo" class="w-full h-full object-contain" />
+        <img loading="lazy" id="loginLogo" src="logo.png" alt="GWGM Logo" class="w-full h-full object-contain" />
       </div>
       <h1 class="font-display font-bold text-2xl text-white">Admin Access</h1>
       <p class="text-white/60 text-sm mt-2">Graciousword Global Mission</p>
@@ -618,7 +609,7 @@ html{display:none !important}
     <div class="p-5 border-b border-white/10">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-full bg-teal/20 flex items-center justify-center overflow-hidden p-1">
-          <img src="logo.png" alt="" class="w-full h-full object-contain" width="36" height="36" decoding="async" />
+          <img loading="lazy" src="logo.png" alt="" class="w-full h-full object-contain" width="36" height="36" decoding="async" />
         </div>
         <div class="min-w-0">
           <p class="font-display font-semibold text-sm truncate">GWGM Admin</p>
@@ -991,17 +982,17 @@ html{display:none !important}
           <div class="mt-5 grid sm:grid-cols-3 gap-5">
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Logo (logo_url)</label>
-              <img id="previewLogo" src="" alt="" class="w-full h-32 object-contain rounded-xl border border-royal/10 bg-lavender mb-2 p-2" />
+              <img loading="lazy" id="previewLogo" src="" alt="" class="w-full h-32 object-contain rounded-xl border border-royal/10 bg-lavender mb-2 p-2" />
               <input id="uploadLogo" type="file" accept="image/*" class="field text-xs" />
             </div>
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Landing Image (land_image_url)</label>
-              <img id="previewLand" src="" alt="" class="w-full h-32 object-cover rounded-xl border border-royal/10 bg-lavender mb-2" />
+              <img loading="lazy" id="previewLand" src="" alt="" class="w-full h-32 object-cover rounded-xl border border-royal/10 bg-lavender mb-2" />
               <input id="uploadLand" type="file" accept="image/*" class="field text-xs" />
             </div>
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Footer Image (footer_image_url)</label>
-              <img id="previewFooter" src="" alt="" class="w-full h-32 object-cover rounded-xl border border-royal/10 bg-lavender mb-2" />
+              <img loading="lazy" id="previewFooter" src="" alt="" class="w-full h-32 object-cover rounded-xl border border-royal/10 bg-lavender mb-2" />
               <input id="uploadFooter" type="file" accept="image/*" class="field text-xs" />
             </div>
           </div>
@@ -1335,7 +1326,7 @@ html{display:none !important}
               <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Cover image</label>
               <input id="newsCoverFile" type="file" accept="image/*" class="field" />
               <input id="newsCoverUrl" type="hidden" />
-              <img id="newsCoverPreview" src="" alt="" class="hidden mt-2 max-h-40 rounded-lg object-cover" />
+              <img loading="lazy" id="newsCoverPreview" src="" alt="" class="hidden mt-2 max-h-40 rounded-lg object-cover" />
             </div>
             <p class="text-[11px] text-ink/50 mb-2">Type <kbd class="px-1 rounded bg-lavender">/</kbd> for blocks · select text for bold/italic tips</p>
             <div class="relative">
@@ -2659,7 +2650,7 @@ async function enterDashboard() {
     c.classList.add('reveal-in');
     c.style.animationDelay = `${Math.min(i, 8) * 0.04}s`;
   });
-  $('appLoader').classList.add('done');
+  /* appLoader removed */
 }
 
 // Boot: load env-backed config, then restore short-lived session if still valid
@@ -2678,7 +2669,7 @@ async function enterDashboard() {
     initSupabaseClient();
   } catch (err) {
     console.error('[admin] config/init failed', err);
-    $('appLoader').classList.add('done');
+    /* appLoader removed */
     const errEl = $('loginError');
     if (errEl) {
       errEl.textContent = err.message || 'Admin config failed to load. Check Vercel environment variables.';
@@ -2689,7 +2680,7 @@ async function enterDashboard() {
     return;
   }
 
-  if (!sb) { $('appLoader').classList.add('done'); return; }
+  if (!sb) { /* appLoader removed */ return; }
   try {
     const { data: logoRows } = await sb.from('site_content').select('key, value').eq('key', 'logo_url').maybeSingle();
     if (logoRows && logoRows.value) applyBrandLogo(logoRows.value);
@@ -2711,7 +2702,7 @@ async function enterDashboard() {
       try { await sb.auth.signOut({ scope: 'local' }); } catch (err) { /* ignore */ }
     }
   }
-  $('appLoader').classList.add('done');
+  /* appLoader removed */
 })();
 
 /* Theme (synced via gwgm_dark_mode) */
@@ -3753,7 +3744,7 @@ const pastorsPaginator = new UniversalPaginator({
     list.innerHTML = pageItems.map(p => `
       <div class="list-item">
         ${p.photo_url
-          ? `<img src="${esc(p.photo_url)}" class="w-14 h-14 rounded-full object-cover shrink-0 bg-lavender" alt="" />`
+          ? `<img loading="lazy" src="${esc(p.photo_url)}" class="w-14 h-14 rounded-full object-cover shrink-0 bg-lavender" alt="" />`
           : `<div class="w-14 h-14 rounded-full bg-lavender flex items-center justify-center shrink-0"><i data-feather="user" class="w-5 h-5 text-ink/40"></i></div>`}
         <div class="min-w-0 flex-1">
           <p class="font-medium text-royal-deep truncate">${esc(p.name)}</p>
@@ -5479,7 +5470,7 @@ on('adminForm', 'submit', async (e) => {
         if (!f) return;
         try {
           const url = await uploadFile(GWGM_CONFIG.buckets.media, f, 'news');
-          document.execCommand('insertHTML', false, `<img src="${url}" alt="" style="max-width:100%;border-radius:12px;margin:12px 0" />`);
+          document.execCommand('insertHTML', false, `<img loading="lazy" src="${url}" alt="" style="max-width:100%;border-radius:12px;margin:12px 0" />`);
         } catch (err) { toast(err.message || 'Image upload failed', true); }
       };
       input.click();
