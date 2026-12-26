@@ -3348,28 +3348,24 @@ observeAllReveals();
    ========================================================================= */
 (function handle404() {
   const params = new URLSearchParams(window.location.search);
-  const path = window.location.pathname;
-  const file = (path.split('/').pop() || '').toLowerCase();
-  const knownFiles = new Set([
-    '', 'index', 'index.html',
-    'sermons', 'sermons.html',
-    'events', 'events.html',
-    'giving', 'giving.html',
-    'branches', 'branches.html',
-    'register', 'register.html',
-    'gallery', 'gallery.html'
-  ]);
-  const isUnknownPath = !knownFiles.has(file);
-  if (params.has('404') || isUnknownPath) {
-    document.getElementById('page404').classList.remove('hidden');
-    /* pageLoader removed */
-    document.body.style.overflow = 'hidden';
+  // Only show the in-page 404 overlay when the host explicitly signals a miss
+  // (e.g. Vercel rewrite of missing paths to index.html?404). Never guess from
+  // pathname on a multi-page static site — if this file loaded, the route exists.
+  if (!params.has('404')) return;
+
+  const page404 = document.getElementById('page404');
+  if (!page404) return;
+  page404.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+
+  const searchBtn = document.getElementById('notFoundSearchBtn');
+  if (searchBtn) {
+    searchBtn.addEventListener('click', () => {
+      page404.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (typeof openSearch === 'function') openSearch();
+    });
   }
-  document.getElementById('notFoundSearchBtn').addEventListener('click', () => {
-    document.getElementById('page404').classList.add('hidden');
-    document.body.style.overflow = '';
-    openSearch();
-  });
 })();
 
 /* Force active nav link based on current page (multi-page split) */
