@@ -60,9 +60,9 @@ html{display:none !important}
 </script>
 
 <link rel="icon" href="/favicon.ico">
-<script defer src="https://cdn.tailwindcss.com"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
   tailwind.config = {
@@ -230,11 +230,7 @@ html{display:none !important}
   }
   @keyframes drawCheck{ to{ stroke-dashoffset:0; } }
 
-  
-   }
-
-  
-  
+  }
 
   .otp-input{ width:100%; text-align:center; font-size:1.75rem; letter-spacing:.6em; padding:.9rem; border-radius:.9rem; border:2px solid rgba(4,22,25,.15); font-weight:600; outline:none; transition:border-color .2s ease, box-shadow .2s ease; }
   .otp-input:focus{ border-color:#00FFCF; box-shadow:0 0 0 4px rgba(0,255,207,.18); }
@@ -558,6 +554,12 @@ html{display:none !important}
 
 <body class="min-h-screen">
 
+<!-- Offline / no-connection banner -->
+<div id="offlineBanner" class="fixed top-0 left-0 right-0 z-[250] hidden bg-[#7f1016] text-white text-center text-sm font-medium px-4 py-2.5 shadow-lg" role="alert">
+  <span class="inline-flex items-center gap-2"><i data-feather="wifi-off" class="w-4 h-4"></i> No internet connection — data cannot load. Reconnect and refresh.</span>
+</div>
+
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <canvas id="confettiCanvas" width="1" height="1" aria-hidden="true"></canvas>
 
@@ -566,7 +568,7 @@ html{display:none !important}
   <div class="w-full max-w-md">
     <div class="text-center mb-8">
       <div class="w-16 h-16 mx-auto rounded-full bg-white/10 border border-teal/40 flex items-center justify-center mb-4 overflow-hidden p-2">
-        <img loading="lazy" id="loginLogo" src="logo.png" alt="GWGM Logo" class="w-full h-full object-contain" />
+        <img id="loginLogo" src="logo.png" alt="GWGM Logo" class="w-full h-full object-contain" />
       </div>
       <h1 class="font-display font-bold text-2xl text-white">Admin Access</h1>
       <p class="text-white/60 text-sm mt-2">Graciousword Global Mission</p>
@@ -609,7 +611,7 @@ html{display:none !important}
     <div class="p-5 border-b border-white/10">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-full bg-teal/20 flex items-center justify-center overflow-hidden p-1">
-          <img loading="lazy" src="logo.png" alt="" class="w-full h-full object-contain" width="36" height="36" decoding="async" />
+          <img src="logo.png" alt="" class="w-full h-full object-contain" width="36" height="36" decoding="async" />
         </div>
         <div class="min-w-0">
           <p class="font-display font-semibold text-sm truncate">GWGM Admin</p>
@@ -982,17 +984,17 @@ html{display:none !important}
           <div class="mt-5 grid sm:grid-cols-3 gap-5">
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Logo (logo_url)</label>
-              <img loading="lazy" id="previewLogo" src="" alt="" class="w-full h-32 object-contain rounded-xl border border-royal/10 bg-lavender mb-2 p-2" />
+              <img id="previewLogo" src="" alt="" class="w-full h-32 object-contain rounded-xl border border-royal/10 bg-lavender mb-2 p-2" />
               <input id="uploadLogo" type="file" accept="image/*" class="field text-xs" />
             </div>
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Landing Image (land_image_url)</label>
-              <img loading="lazy" id="previewLand" src="" alt="" class="w-full h-32 object-cover rounded-xl border border-royal/10 bg-lavender mb-2" />
+              <img id="previewLand" src="" alt="" class="w-full h-32 object-cover rounded-xl border border-royal/10 bg-lavender mb-2" />
               <input id="uploadLand" type="file" accept="image/*" class="field text-xs" />
             </div>
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Footer Image (footer_image_url)</label>
-              <img loading="lazy" id="previewFooter" src="" alt="" class="w-full h-32 object-cover rounded-xl border border-royal/10 bg-lavender mb-2" />
+              <img id="previewFooter" src="" alt="" class="w-full h-32 object-cover rounded-xl border border-royal/10 bg-lavender mb-2" />
               <input id="uploadFooter" type="file" accept="image/*" class="field text-xs" />
             </div>
           </div>
@@ -1326,7 +1328,7 @@ html{display:none !important}
               <label class="block text-xs font-semibold uppercase tracking-wide text-ink/60 mb-1.5">Cover image</label>
               <input id="newsCoverFile" type="file" accept="image/*" class="field" />
               <input id="newsCoverUrl" type="hidden" />
-              <img loading="lazy" id="newsCoverPreview" src="" alt="" class="hidden mt-2 max-h-40 rounded-lg object-cover" />
+              <img id="newsCoverPreview" src="" alt="" class="hidden mt-2 max-h-40 rounded-lg object-cover" />
             </div>
             <p class="text-[11px] text-ink/50 mb-2">Type <kbd class="px-1 rounded bg-lavender">/</kbd> for blocks · select text for bold/italic tips</p>
             <div class="relative">
@@ -2086,6 +2088,55 @@ function skeletonList(n = 4) {
   `).join('');
 }
 
+function skeletonCards(n = 4) {
+  return Array.from({ length: n }, (_, i) => `
+    <div class="list-item reveal-in" style="animation-delay:${i * 0.05}s">
+      <div class="skeleton" style="width:3rem;height:3rem;border-radius:.75rem;flex-shrink:0"></div>
+      <div class="flex-1 min-w-0">
+        <div class="skeleton skeleton-line w-2/3"></div>
+        <div class="skeleton skeleton-line w-1/2"></div>
+        <div class="skeleton skeleton-line" style="width:40%;margin-top:.35rem"></div>
+      </div>
+      <div class="skeleton" style="width:4.5rem;height:1.75rem;border-radius:9999px;flex-shrink:0"></div>
+    </div>
+  `).join('');
+}
+
+function skeletonMetrics() {
+  return Array.from({ length: 4 }, () => `
+    <div class="stat-card">
+      <div class="skeleton skeleton-line" style="width:45%;height:.7rem"></div>
+      <div class="skeleton" style="width:3.5rem;height:1.75rem;margin-top:.5rem;border-radius:.5rem"></div>
+      <div class="skeleton skeleton-line w-1/2" style="margin-top:.55rem;height:.65rem"></div>
+    </div>
+  `).join('');
+}
+
+function isNetworkError(err) {
+  if (!navigator.onLine) return true;
+  const msg = String((err && err.message) || err || '').toLowerCase();
+  return /failed to fetch|networkerror|network request failed|load failed|err_internet|offline|timeout/i.test(msg);
+}
+
+function offlineMessage(context) {
+  return `<div class="rounded-xl border border-red-200 bg-red-50 dark:bg-red-950/30 dark:border-red-900/50 p-4 text-center err-shake">
+    <p class="font-semibold text-sm text-red-700 dark:text-red-300">No internet connection</p>
+    <p class="text-xs text-red-600/80 dark:text-red-400/80 mt-1">Could not load ${context || 'data'}. Check your connection and try again.</p>
+  </div>`;
+}
+
+function setOfflineBanner(show) {
+  const banner = document.getElementById('offlineBanner');
+  if (!banner) return;
+  banner.classList.toggle('hidden', !show);
+  if (show && typeof feather !== 'undefined') try { feather.replace(); } catch (e) {}
+}
+
+window.addEventListener('online', () => setOfflineBanner(false));
+window.addEventListener('offline', () => setOfflineBanner(true));
+if (!navigator.onLine) setOfflineBanner(true);
+
+
 /** Input clear-with-dissolve for fields that opt in via data-clearable */
 function enhanceClearableFields(root) {
   (root || document).querySelectorAll('input.field[data-clearable], input.search-field').forEach(input => {
@@ -2650,8 +2701,7 @@ async function enterDashboard() {
     c.classList.add('reveal-in');
     c.style.animationDelay = `${Math.min(i, 8) * 0.04}s`;
   });
-  /* appLoader removed */
-}
+  }
 
 // Boot: load env-backed config, then restore short-lived session if still valid
 (async () => {
@@ -2669,7 +2719,6 @@ async function enterDashboard() {
     initSupabaseClient();
   } catch (err) {
     console.error('[admin] config/init failed', err);
-    /* appLoader removed */
     const errEl = $('loginError');
     if (errEl) {
       errEl.textContent = err.message || 'Admin config failed to load. Check Vercel environment variables.';
@@ -2680,7 +2729,7 @@ async function enterDashboard() {
     return;
   }
 
-  if (!sb) { /* appLoader removed */ return; }
+  if (!sb) { return; }
   try {
     const { data: logoRows } = await sb.from('site_content').select('key, value').eq('key', 'logo_url').maybeSingle();
     if (logoRows && logoRows.value) applyBrandLogo(logoRows.value);
@@ -2702,8 +2751,7 @@ async function enterDashboard() {
       try { await sb.auth.signOut({ scope: 'local' }); } catch (err) { /* ignore */ }
     }
   }
-  /* appLoader removed */
-})();
+  })();
 
 /* Theme (synced via gwgm_dark_mode) */
 (function initAdminTheme() {
@@ -2768,6 +2816,7 @@ async function countTable(table, filterFn) {
 
 async function loadDashboardMetrics() {
   if (!sb) return;
+  if (!navigator.onLine) { setOfflineBanner(true); return; }
   const ids = ['dashMembers','dashFic','dashNews','dashAlbums','dashImages','dashVideos','dashSermons','dashEvents','dashSubscribers','dashGraceCards','dashPastors','dashBranches','dashInterests'];
   ids.forEach(id => { const el = $(id); if (el) el.textContent = '…'; });
 
@@ -3744,7 +3793,7 @@ const pastorsPaginator = new UniversalPaginator({
     list.innerHTML = pageItems.map(p => `
       <div class="list-item">
         ${p.photo_url
-          ? `<img loading="lazy" src="${esc(p.photo_url)}" class="w-14 h-14 rounded-full object-cover shrink-0 bg-lavender" alt="" />`
+          ? `<img src="${esc(p.photo_url)}" class="w-14 h-14 rounded-full object-cover shrink-0 bg-lavender" alt="" />`
           : `<div class="w-14 h-14 rounded-full bg-lavender flex items-center justify-center shrink-0"><i data-feather="user" class="w-5 h-5 text-ink/40"></i></div>`}
         <div class="min-w-0 flex-1">
           <p class="font-medium text-royal-deep truncate">${esc(p.name)}</p>
@@ -3770,6 +3819,10 @@ const pastorsPaginator = new UniversalPaginator({
 });
 
 async function loadPastorsAdmin() {
+  const __list = $('pastorList');
+  if (__list) __list.innerHTML = skeletonList(3);
+  if (!navigator.onLine) { setOfflineBanner(true); if (__list) __list.innerHTML = offlineMessage('pastors'); return; }
+
   const { data, error } = await sb.from('pastors').select('*').order('sort_order', { ascending: true });
   if (error) { console.error(error); return; }
   allPastPastors = data || [];
@@ -3901,8 +3954,11 @@ const sermonsPaginator = new UniversalPaginator({
 });
 
 async function loadSermonsAdmin() {
+  const list = $('sermonList');
+  if (list) list.innerHTML = skeletonCards(4);
+  if (!navigator.onLine) { setOfflineBanner(true); if (list) list.innerHTML = offlineMessage('sermons'); return; }
   const { data, error } = await sb.from('sermons').select('*').order('sermon_date', { ascending: false });
-  if (error) { console.error(error); return; }
+  if (error) { console.error(error); if (list) list.innerHTML = isNetworkError(error) ? offlineMessage('sermons') : `<p class="text-sm text-red-600">Could not load sermons.</p>`; if (isNetworkError(error)) setOfflineBanner(true); return; }
   allSermonsAdmin = data || [];
   $('sermonCount').textContent = `${allSermonsAdmin.length} sermon${allSermonsAdmin.length === 1 ? '' : 's'}`;
   sermonsPaginator.setItems(allSermonsAdmin);
@@ -4037,8 +4093,11 @@ const eventsPaginator = new UniversalPaginator({
 });
 
 async function loadEventsAdmin() {
+  const list = $('eventList');
+  if (list) list.innerHTML = skeletonCards(4);
+  if (!navigator.onLine) { setOfflineBanner(true); if (list) list.innerHTML = offlineMessage('events'); return; }
   const { data, error } = await sb.from('events').select('*').order('event_date', { ascending: false });
-  if (error) { console.error(error); return; }
+  if (error) { console.error(error); if (list) list.innerHTML = isNetworkError(error) ? offlineMessage('events') : `<p class="text-sm text-red-600">Could not load events.</p>`; if (isNetworkError(error)) setOfflineBanner(true); return; }
   allEventsAdmin = data || [];
   $('eventCount').textContent = `${allEventsAdmin.length} event${allEventsAdmin.length === 1 ? '' : 's'}`;
   eventsPaginator.setItems(allEventsAdmin);
@@ -4205,6 +4264,10 @@ const graceCardsPaginator = new UniversalPaginator({
 });
 
 async function loadGraceCards() {
+  const __list = $('gcList');
+  if (__list) __list.innerHTML = skeletonCards(3);
+  if (!navigator.onLine) { setOfflineBanner(true); if (__list) __list.innerHTML = offlineMessage('grace cards'); return; }
+
   const { data, error } = await sb.from('grace_cards').select('*').order('created_at', { ascending: false });
   if (error) { toast('Could not load grace cards', true); return; }
   allGraceCardsAdmin = data || [];
@@ -4338,6 +4401,10 @@ const subscribersPaginator = new UniversalPaginator({
 });
 
 async function loadSubscribers() {
+  const __list = $('subList');
+  if (__list) __list.innerHTML = skeletonList(5);
+  if (!navigator.onLine) { setOfflineBanner(true); if (__list) __list.innerHTML = offlineMessage('subscribers'); return; }
+
   const { data, error } = await sb.from('newsletter_subscribers').select('*').order('created_at', { ascending: false });
   if (error) { console.error(error); return; }
   allSubscribers = data || [];
@@ -4386,6 +4453,10 @@ const registrationsPaginator = new UniversalPaginator({
 });
 
 async function loadRegistrations() {
+  const __list = $('regList');
+  if (__list) __list.innerHTML = skeletonList(5);
+  if (!navigator.onLine) { setOfflineBanner(true); if (__list) __list.innerHTML = offlineMessage('registrations'); return; }
+
   const { data, error } = await sb.from('event_registrations')
     .select('*, events(title, event_date)')
     .order('created_at', { ascending: false });
@@ -4520,10 +4591,12 @@ function renderMemberList(list) {
 async function loadMembers() {
   const listEl = $('memberList');
   if (listEl) listEl.innerHTML = skeletonList(5);
+  if (!navigator.onLine) { setOfflineBanner(true); if (listEl) listEl.innerHTML = offlineMessage('members'); return; }
   const { data, error } = await sb.from('members').select('*').order('created_at', { ascending: false });
   if (error) {
     console.error(error);
-    if (listEl) listEl.innerHTML = `<p class="text-sm text-red-600 err-shake">Could not load members: ${esc(error.message)}</p>`;
+    if (listEl) listEl.innerHTML = isNetworkError(error) ? offlineMessage('members') : `<p class="text-sm text-red-600 err-shake">Could not load members: ${esc(error.message)}</p>`;
+    if (isNetworkError(error)) setOfflineBanner(true);
     return;
   }
   allMembersCache = data || [];
@@ -4563,6 +4636,10 @@ on('exportMembers', 'click', () => {
    BRANCHES & AREAS OF INTEREST (driven by Supabase; used on register.html)
    ========================================================================= */
 async function loadBranchesAdmin() {
+  const __list = $('branchAdminList');
+  if (__list) __list.innerHTML = skeletonList(4);
+  if (!navigator.onLine) { setOfflineBanner(true); if (__list) __list.innerHTML = offlineMessage('branches'); return; }
+
   if (!sb) return;
   const list = $('branchAdminList');
   if (!list) return;
@@ -4634,6 +4711,10 @@ async function loadBranchesAdmin() {
 }
 
 async function loadInterestsAdmin() {
+  const __list = $('interestAdminList');
+  if (__list) __list.innerHTML = skeletonList(4);
+  if (!navigator.onLine) { setOfflineBanner(true); if (__list) __list.innerHTML = offlineMessage('areas of interest'); return; }
+
   if (!sb) return;
   const list = $('interestAdminList');
   if (!list) return;
@@ -4818,6 +4899,10 @@ function hideFicActive() {
 
 /** Permanent log: registered only */
 async function loadFicList() {
+  const __list = $('ficList');
+  if (__list) __list.innerHTML = skeletonList(4);
+  if (!navigator.onLine) { setOfflineBanner(true); if (__list) __list.innerHTML = offlineMessage('FIC numbers'); return; }
+
   if (!sb) return;
   const list = $('ficList');
   if (!list) return;
@@ -5070,6 +5155,10 @@ async function logSystemAction(action, details) {
 
 async function loadSystemLog() {
   const body = $('systemLogBody');
+  if (body) body.innerHTML = Array.from({length:5},()=>'<tr><td colspan="5"><div class="skeleton skeleton-line" style="margin:0.4rem 0"></div></td></tr>').join('');
+  if (!navigator.onLine) { setOfflineBanner(true); if (body) body.innerHTML = '<tr><td colspan="5">' + offlineMessage('system log') + '</td></tr>'; return; }
+
+  const body = $('systemLogBody');
   const meta = $('systemLogMeta');
   if (!body) return;
   if (!isOwnerUser()) {
@@ -5198,6 +5287,10 @@ on('wipeMembersBtn', 'click', async () => {
 });
 
 async function loadAdmins() {
+  const __list = $('adminList');
+  if (__list) __list.innerHTML = skeletonList(3);
+  if (!navigator.onLine) { setOfflineBanner(true); if (__list) __list.innerHTML = offlineMessage('admins'); return; }
+
   const { data, error } = await sb.from('admin_users').select('*').order('created_at', { ascending: true });
   if (error) { console.error(error); return; }
 
@@ -5329,6 +5422,10 @@ on('adminForm', 'submit', async (e) => {
 
   // ----- Albums -----
   async function loadAlbumsAdmin() {
+    const __list = document.getElementById('albumAdminList');
+    if (__list) __list.innerHTML = skeletonList(3);
+    if (!navigator.onLine) { setOfflineBanner(true); if (__list) __list.innerHTML = offlineMessage('albums'); return; }
+
     if (!sb) return;
     const { data, error } = await sb.from('gallery_albums')
       .select('*, gallery_media(id)')
@@ -5470,7 +5567,7 @@ on('adminForm', 'submit', async (e) => {
         if (!f) return;
         try {
           const url = await uploadFile(GWGM_CONFIG.buckets.media, f, 'news');
-          document.execCommand('insertHTML', false, `<img loading="lazy" src="${url}" alt="" style="max-width:100%;border-radius:12px;margin:12px 0" />`);
+          document.execCommand('insertHTML', false, `<img src="${url}" alt="" style="max-width:100%;border-radius:12px;margin:12px 0" />`);
         } catch (err) { toast(err.message || 'Image upload failed', true); }
       };
       input.click();
@@ -5557,6 +5654,10 @@ on('adminForm', 'submit', async (e) => {
   });
 
   async function loadNewsAdmin() {
+    const __list = document.getElementById('newsAdminList');
+    if (__list) __list.innerHTML = skeletonList(3);
+    if (!navigator.onLine) { setOfflineBanner(true); if (__list) __list.innerHTML = offlineMessage('news'); return; }
+
     if (!sb) return;
     const { data, error } = await sb.from('news_posts').select('*').order('updated_at', { ascending: false });
     if (error) { console.error(error); return; }

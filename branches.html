@@ -14,9 +14,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<script defer src="https://cdn.tailwindcss.com"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
   tailwind.config = {
@@ -346,7 +346,7 @@
   }
   .skip-link:focus{ left:0; }
 
-  /* Full-page loader removed — use skeleton loaders instead */
+  /* Full-page spinner removed — content shows with section skeletons */ }
 
   /* ---------- Countdown units ---------- */
   .countdown-unit{ background:rgba(4,22,25,.06); border-radius:.75rem; padding:.6rem .4rem; min-width:58px; text-align:center; }
@@ -868,30 +868,16 @@
   .img-zoom, .img-zoom-host { overflow: hidden; }
   .img-zoom img, .img-zoom-host > img { transition: transform .55s ease; }
   .img-zoom:hover img, .img-zoom-host:hover > img { transform: scale(1.08); }
-
-  /* —— Skeleton loaders (immediate render, no full-page spinner) —— */
-  .skeleton{
-    background:linear-gradient(90deg, rgba(4,22,25,.06) 25%, rgba(4,22,25,.12) 50%, rgba(4,22,25,.06) 75%);
-    background-size:200% 100%; animation:shimmer 1.4s ease infinite; border-radius:.65rem;
-  }
-  html.dark .skeleton{
-    background:linear-gradient(90deg, rgba(255,255,255,.06) 25%, rgba(255,255,255,.12) 50%, rgba(255,255,255,.06) 75%);
-    background-size:200% 100%;
-  }
-  @keyframes shimmer{ 0%{ background-position:200% 0; } 100%{ background-position:-200% 0; } }
-  .skeleton-line{ height:.85rem; margin-bottom:.55rem; }
-  .skeleton-line.w-2\/3{ width:66%; }
-  .skeleton-line.w-1\/2{ width:50%; }
-  .skeleton-line.w-1\/3{ width:33%; }
-  .skeleton-line.w-full{ width:100%; }
-  .skeleton-avatar{ width:2.5rem; height:2.5rem; border-radius:9999px; flex-shrink:0; }
-  .skeleton-card{ border-radius:1rem; overflow:hidden; }
-  .skeleton-media{ width:100%; aspect-ratio:16/9; border-radius:.75rem; }
-
 </style>
 </head>
 
 <body class="antialiased">
+
+<!-- Offline / no-connection banner -->
+<div id="offlineBanner" class="fixed top-0 left-0 right-0 z-[90] hidden bg-[#7f1016] text-white text-center text-sm font-medium px-4 py-2.5 shadow-lg" role="alert">
+  <span class="inline-flex items-center gap-2"><i data-feather="wifi-off" class="w-4 h-4"></i> No internet connection — some content may be unavailable. Reconnect to refresh.</span>
+</div>
+
 
 <a href="#main" class="skip-link">Skip to content</a>
 
@@ -905,7 +891,7 @@
 <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
   <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16 md:h-20">
     <a href="index.html" class="flex items-center gap-3 shrink-0">
-      <img loading="lazy" src="logo.png" data-site-key="logo_url" alt="Graciousword Global Mission Logo"
+      <img src="logo.png" data-site-key="logo_url" alt="Graciousword Global Mission Logo"
            class="w-9 h-9 rounded-full object-contain p-1" style="background:var(--logo-bg)" />
       <span class="nav-brand-text font-display font-semibold tracking-wide text-sm sm:text-base">
         Graciousword <span class="brand-gradient">Global Mission</span>
@@ -1002,10 +988,10 @@
     <div class="branch-switcher mt-10 reveal">
       <!-- Visual + tabs -->
       <div class="branch-visual" id="branchVisual">
-        <img loading="lazy" data-branch-img="0" class="is-active" src="land_image.jpg" data-site-key="land_image_url" alt="Uyo City Headquarters" />
-        <img loading="lazy" data-branch-img="1" src="land_image.jpg" alt="Port Harcourt Branch" />
-        <img loading="lazy" data-branch-img="2" src="land_image.jpg" alt="Eket Branch" />
-        <img loading="lazy" data-branch-img="3" src="land_image.jpg" alt="AKSU Branch" />
+        <img data-branch-img="0" class="is-active" src="land_image.jpg" data-site-key="land_image_url" alt="Uyo City Headquarters" />
+        <img data-branch-img="1" src="land_image.jpg" alt="Port Harcourt Branch" />
+        <img data-branch-img="2" src="land_image.jpg" alt="Eket Branch" />
+        <img data-branch-img="3" src="land_image.jpg" alt="AKSU Branch" />
         <div class="branch-visual-shade"></div>
         <div class="branch-visual-body">
           <div class="branch-tabs" id="branchTabs" role="tablist">
@@ -1067,28 +1053,6 @@
     <p id="eventCountdownTitle"></p>
     <span id="cdDays"></span><span id="cdHours"></span><span id="cdMins"></span><span id="cdSecs"></span>
   </div>
-  
-  <div id="eventsSkeleton" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-6" aria-hidden="true">
-    <div class="skeleton skeleton-card p-6" style="min-height:200px">
-      <div class="skeleton skeleton-media mb-4"></div>
-      <div class="skeleton skeleton-line w-1/3 mb-3"></div>
-      <div class="skeleton skeleton-line w-2/3 mb-2"></div>
-      <div class="skeleton skeleton-line w-full"></div>
-    </div>
-    <div class="skeleton skeleton-card p-6" style="min-height:200px">
-      <div class="skeleton skeleton-media mb-4"></div>
-      <div class="skeleton skeleton-line w-1/3 mb-3"></div>
-      <div class="skeleton skeleton-line w-2/3 mb-2"></div>
-      <div class="skeleton skeleton-line w-full"></div>
-    </div>
-    <div class="skeleton skeleton-card p-6" style="min-height:200px">
-      <div class="skeleton skeleton-media mb-4"></div>
-      <div class="skeleton skeleton-line w-1/3 mb-3"></div>
-      <div class="skeleton skeleton-line w-2/3 mb-2"></div>
-      <div class="skeleton skeleton-line w-full"></div>
-    </div>
-  </div>
-
   <div id="eventsList"></div>
   <p id="eventsEmptyState" class="hidden"></p>
 </section>
@@ -1114,7 +1078,7 @@
   <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
     <div>
       <div class="flex items-center gap-3">
-        <img loading="lazy" src="logo.png" data-site-key="logo_url" alt="Graciousword Global Mission Logo" class="w-9 h-9 rounded-full object-contain p-1 bg-[rgba(75,29,143,0.28)]" />
+        <img src="logo.png" data-site-key="logo_url" alt="Graciousword Global Mission Logo" class="w-9 h-9 rounded-full object-contain p-1 bg-[rgba(75,29,143,0.28)]" />
         <span class="text-white font-display font-semibold">Graciousword <span class="brand-gradient">Global Mission</span></span>
       </div>
       <p class="mt-4 text-sm italic text-white/60">"...bringing the God‑life to men"</p>
@@ -1468,7 +1432,7 @@ document.addEventListener('keydown', (e) => {
         <div class="hero-slide-inner">
           <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
             <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-royal-light/40 border-2 border-teal/60 halo-glow flex items-center justify-center mx-auto overflow-hidden shrink-0">
-              <img loading="lazy" src="logo.png" data-site-key="logo_url" alt="Graciousword Global Mission Logo" class="w-20 h-20 sm:w-28 sm:h-28 object-contain" />
+              <img src="logo.png" data-site-key="logo_url" alt="Graciousword Global Mission Logo" class="w-20 h-20 sm:w-28 sm:h-28 object-contain" />
             </div>
             <div class="text-center md:text-left">
               <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight tracking-tight">
@@ -2436,8 +2400,17 @@ document.getElementById('sermonsPerPage').addEventListener('change', (e) => {
   scrollSermonModalTop();
 });
 
+
+function gwgmIsOffline() { return !navigator.onLine; }
+function gwgmOfflineMsg(target) {
+  const el = typeof target === 'string' ? document.getElementById(target) : target;
+  if (!el) return;
+  el.innerHTML = '<div class="rounded-xl border border-red-200 bg-red-50 dark:bg-red-950/40 p-5 text-center"><p class="font-semibold text-sm text-red-700 dark:text-red-300">No internet connection</p><p class="text-xs text-red-600/80 mt-1">Please reconnect and refresh the page.</p></div>';
+}
+
 async function loadSermons() {
   const skeleton = document.getElementById('latestSermonSkeleton');
+  if (gwgmIsOffline()) { const __ob = document.getElementById('offlineBanner'); if (__ob) __ob.classList.remove('hidden'); const empty = document.getElementById('sermonsEmptyState'); if (skeleton) skeleton.classList.add('hidden'); if (empty) { empty.classList.remove('hidden'); empty.textContent = 'No internet connection — reconnect to load sermons.'; } return; }
   const card = document.getElementById('latestSermonCard');
   const empty = document.getElementById('sermonsEmptyState');
   if (!gwgmClient) { skeleton.classList.add('hidden'); empty.classList.remove('hidden'); return; }
@@ -2523,10 +2496,9 @@ let upcomingEvents = [];
 
 async function loadEvents() {
   const listEl = document.getElementById('eventsList');
+  if (typeof gwgmIsOffline === 'function' && gwgmIsOffline()) { const emptyEl = document.getElementById('eventsEmptyState'); if (emptyEl) { emptyEl.classList.remove('hidden'); emptyEl.textContent = 'No internet connection — reconnect to load events.'; } return; }
   const emptyEl = document.getElementById('eventsEmptyState');
-  const evSkel = document.getElementById('eventsSkeleton');
-  const hideEvSkel = () => { if (evSkel) evSkel.classList.add('hidden'); };
-  if (!gwgmClient) { hideEvSkel(); emptyEl.classList.remove('hidden'); return; }
+  if (!gwgmClient) { emptyEl.classList.remove('hidden'); return; }
   try {
     const today = new Date().toISOString().slice(0, 10);
     const { data, error } = await gwgmClient
@@ -2540,7 +2512,7 @@ async function loadEvents() {
       return end && end >= today;
     });
     window.__gwgmEvents = upcomingEvents;
-    if (!upcomingEvents.length) { hideEvSkel(); emptyEl.classList.remove('hidden'); feedHeroFromCache(); return; }
+    if (!upcomingEvents.length) { emptyEl.classList.remove('hidden'); feedHeroFromCache(); return; }
     listEl.innerHTML = upcomingEvents.map(ev => {
       const startLabel = formatDate(ev.event_date, { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' });
       const endLabel = ev.end_date && ev.end_date !== ev.event_date
@@ -2564,7 +2536,6 @@ async function loadEvents() {
         </div>
       </article>`;
     }).join('');
-    hideEvSkel();
     listEl.querySelectorAll('.reveal').forEach(observeReveal);
     refreshIcons();
     const featured = upcomingEvents.find(e => e.is_featured) || upcomingEvents[0];
@@ -2572,7 +2543,6 @@ async function loadEvents() {
     feedHeroFromCache();
   } catch (err) {
     console.error('[GWGM] events load failed:', err);
-    hideEvSkel();
     emptyEl.classList.remove('hidden');
   }
 }
@@ -2784,24 +2754,26 @@ observeAllReveals();
    ========================================================================= */
 (function handle404() {
   const params = new URLSearchParams(window.location.search);
-  // Only show the in-page 404 overlay when the host explicitly signals a miss
-  // (e.g. Vercel rewrite of missing paths to index.html?404). Never guess from
-  // pathname on a multi-page static site — if this file loaded, the route exists.
-  if (!params.has('404')) return;
-
-  const page404 = document.getElementById('page404');
-  if (!page404) return;
-  page404.classList.remove('hidden');
-  document.body.style.overflow = 'hidden';
-
-  const searchBtn = document.getElementById('notFoundSearchBtn');
-  if (searchBtn) {
-    searchBtn.addEventListener('click', () => {
-      page404.classList.add('hidden');
-      document.body.style.overflow = '';
-      if (typeof openSearch === 'function') openSearch();
-    });
+  const path = window.location.pathname;
+  const file = (path.split('/').pop() || '').toLowerCase();
+  const knownFiles = new Set([
+    '', 'index', 'index.html',
+    'sermons', 'sermons.html',
+    'events', 'events.html',
+    'giving', 'giving.html',
+    'branches', 'branches.html',
+    'register', 'register.html'
+  ]);
+  const isUnknownPath = !knownFiles.has(file);
+  if (params.has('404') || isUnknownPath) {
+    document.getElementById('page404').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
   }
+  document.getElementById('notFoundSearchBtn').addEventListener('click', () => {
+    document.getElementById('page404').classList.add('hidden');
+    document.body.style.overflow = '';
+    openSearch();
+  });
 })();
 
 /* Force active nav link based on current page (multi-page split) */
@@ -2915,6 +2887,21 @@ observeAllReveals();
   document.querySelectorAll('#navbar .nav-link[data-section]').forEach(l => {
     l.classList.toggle('active', l.dataset.section === section);
   });
+})();
+
+
+/* Offline detection */
+(function() {
+  const banner = document.getElementById('offlineBanner');
+  function sync() {
+    if (!banner) return;
+    const offline = !navigator.onLine;
+    banner.classList.toggle('hidden', !offline);
+    if (offline && window.feather) try { feather.replace(); } catch(e) {}
+  }
+  window.addEventListener('online', sync);
+  window.addEventListener('offline', sync);
+  sync();
 })();
 
 </script>
